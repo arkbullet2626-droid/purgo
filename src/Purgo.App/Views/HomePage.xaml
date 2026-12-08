@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Purgo.App.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="40,32,40,40" Spacing="20" MaxWidth="1040" HorizontalAlignment="Stretch">
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="Welcome to Purgo" Style="{StaticResource PageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
+                <TextBlock Style="{StaticResource SecondaryTextStyle}"
+                           Text="Clean up your PC safely. Nothing changes until you've seen exactly what will happen, and everything Purgo does can be undone." />
+            </StackPanel>
+
+            <!-- Warnings -->
+            <InfoBar IsOpen="{x:Bind ViewModel.ShowNotElevated, Mode=OneWay}" IsClosable="False" Severity="Error"
+                     Title="Purgo isn't running as administrator"
+                     Message="Purgo needs administrator rights to clean up Windows. Close it and open it again, then choose Yes when Windows asks for permission." />
+            <InfoBar IsOpen="{x:Bind ViewModel.ShowDifferentUser, Mode=OneWay}" IsClosable="False" Severity="Warning"
+                     Title="Purgo is running as a different account"
+                     Message="Windows asked for another account's password, so Purgo is running as that account, not as you. Changes to your own apps, startup items and privacy settings would go to the wrong account. For best results, sign in with an administrator account and open Purgo from there." />
+            <InfoBar IsOpen="{x:Bind ViewModel.ShowUnsupported, Mode=OneWay}" IsClosable="False" Severity="Warning"
+                     Title="This version of Windows isn't fully supported"
+                     Message="{x:Bind ViewModel.UnsupportedText, Mode=OneWay}" />
+            <InfoBar IsOpen="{x:Bind ViewModel.ShowWindowsUpdated, Mode=OneWay}" IsClosable="True" Severity="Informational"
+                     Title="Windows updated"
+                     Message="Big Windows updates sometimes bring back apps you removed. Re-scanning for junk arrives in a later preview." />
+            <InfoBar IsOpen="{x:Bind ViewModel.ShowFallbackFolder, Mode=OneWay}" IsClosable="False" Severity="Warning"
+                     Title="Purgo couldn't create its data folder"
+                     Message="Settings and logs are being kept in a temporary folder for now, so they may be lost. Check Settings to see where." />
+
+            <!-- Clean my PC -->
+            <Border Style="{StaticResource CardBorderStyle}" Padding="28">
+                <Grid ColumnSpacing="24" RowSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="8" VerticalAlignment="Center">
+                        <TextBlock Text="Clean my PC" Style="{StaticResource SectionTitleTextStyle}" FontSize="22" AutomationProperties.HeadingLevel="Level2" />
+                        <TextBlock Style="{StaticResource SecondaryTextStyle}"
+                                   Text="Removes apps that are safe to remove, switches on recommended privacy settings and helps you tidy the apps that start with Windows. You'll see a full list of changes first." />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <Button Content="Clean my PC" Style="{StaticResource HeroButtonStyle}" IsEnabled="False"
+                                AutomationProperties.Name="Clean my PC (not available in this preview)" />
+                        <TextBlock Text="Coming in a later preview" FontSize="12" HorizontalAlignment="Center"
+                                   Foreground="{ThemeResource OpifexSecondaryTextBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- This PC -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="16">
+                    <Grid>
+                        <TextBlock Text="This PC" Style="{StaticResource SectionTitleTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                        <ProgressRing IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Width="20" Height="20" HorizontalAlignment="Right"
+                                      AutomationProperties.Name="Loading system details" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="16" RowSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource InnerPanelBorderStyle}">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="WINDOWS" Style="{StaticResource LabelTextStyle}" />
+                                <TextBlock Text="{x:Bind ViewModel.WindowsName, Mode=OneWay}" Style="{StaticResource BodyTextStyle}" FontSize="16" FontWeight="SemiBold" IsTextSelectionEnabled="True" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource InnerPanelBorderStyle}">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="EDITION" Style="{StaticResource LabelTextStyle}" />
+                                <TextBlock Text="{x:Bind ViewModel.EditionText, Mode=OneWay}" Style="{StaticResource BodyTextStyle}" FontSize="16" FontWeight="SemiBold" IsTextSelectionEnabled="True" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource InnerPanelBorderStyle}">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="VERSION" Style="{StaticResource LabelTextStyle}" />
+                                <TextBlock Text="{x:Bind ViewModel.VersionText, Mode=OneWay}" Style="{StaticResource BodyTextStyle}" FontSize="16" FontWeight="SemiBold" IsTextSelectionEnabled="True" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource InnerPanelBorderStyle}">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="FREE SPACE" Style="{StaticResource LabelTextStyle}" />
+                                <TextBlock Text="{x:Bind ViewModel.FreeSpaceText, Mode=OneWay}" Style="{StaticResource BodyTextStyle}" FontSize="16" FontWeight="SemiBold" IsTextSelectionEnabled="True" />
+                                <ProgressBar Value="{x:Bind ViewModel.FreeSpacePercentUsed, Mode=OneWay}" Maximum="100"
+                                             Visibility="{x:Bind ViewModel.ShowDiskBar, Mode=OneWay}"
+                                             AutomationProperties.Name="Disk space used, percent" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource InnerPanelBorderStyle}">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="LAST PURGO SESSION" Style="{StaticResource LabelTextStyle}" />
+                                <TextBlock Text="{x:Bind ViewModel.LastSessionText, Mode=OneWay}" Style="{StaticResource BodyTextStyle}" FontSize="16" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

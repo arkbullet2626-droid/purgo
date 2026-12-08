@@ -1,0 +1,47 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Purgo.App.Services;
+
+namespace Purgo.App.ViewModels;
+
+public sealed partial class SettingsViewModel : ObservableObject
+{
+    private readonly AppServices _services;
+
+    public SettingsViewModel(AppServices services)
+    {
+        _services = services;
+        ShowProtectedItems = services.Settings.ShowProtectedItems;
+        CheckForUpdates = services.Settings.CheckForUpdates;
+    }
+
+    public string DataFolder => _services.Paths.Root;
+    public string VersionText => AppInfo.DisplayVersion;
+
+    /// <summary>Saved now; used by the Apps page from M2.</summary>
+    [ObservableProperty] public partial bool ShowProtectedItems { get; set; }
+
+    /// <summary>Saved now; the GitHub Releases check itself arrives in a later milestone.</summary>
+    [ObservableProperty] public partial bool CheckForUpdates { get; set; }
+
+    partial void OnShowProtectedItemsChanged(bool value)
+    {
+        _services.Settings.ShowProtectedItems = value;
+        _services.SaveSettings();
+    }
+
+    partial void OnCheckForUpdatesChanged(bool value)
+    {
+        _services.Settings.CheckForUpdates = value;
+        _services.SaveSettings();
+    }
+
+    [RelayCommand]
+    private void OpenDataFolder() => ShellLauncher.OpenFolder(_services.Paths.Root, _services.Log);
+
+    [RelayCommand]
+    private void OpenLogsFolder() => ShellLauncher.OpenFolder(_services.Paths.LogsDirectory, _services.Log);
+
+    [RelayCommand]
+    private void OpenDiscord() => ShellLauncher.OpenUrl(AppInfo.DiscordUrl, _services.Log);
+}

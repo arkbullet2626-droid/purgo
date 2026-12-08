@@ -1,0 +1,21 @@
+<Project>
+  <!-- Shared settings for every Purgo project. Bump the version here for each milestone/release. -->
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <InformationalVersion>0.1.0-m0</InformationalVersion>
+    <Product>Purgo</Product>
+    <Company>Opifex Studios</Company>
+    <Authors>Opifex Studios</Authors>
+    <Copyright>Copyright (c) 2026 Opifex Studios</Copyright>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- One Windows target for all projects. 26100 = Windows 11 24H2 SDK; min 19041 keeps Windows 10 22H2 (19045) working. -->
+    <PurgoWindowsTfm>net10.0-windows10.0.26100.0</PurgoWindowsTfm>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <!-- Lets Core and Tests build (and the tests run) on Linux CI/dev machines too. The App still needs Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

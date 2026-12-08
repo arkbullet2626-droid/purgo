@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="Purgo.App.Views.WelcomeDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    Title="Welcome to Purgo"
+    PrimaryButtonText="Got it"
+    DefaultButton="Primary">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxWidth="480">
+        <StackPanel Spacing="14">
+            <TextBlock Text="Why did Windows ask for permission?" Style="{StaticResource SectionTitleTextStyle}" FontSize="16" />
+            <TextBlock Style="{StaticResource BodyTextStyle}"
+                       Text="Removing apps and changing Windows settings needs administrator rights, so Windows asks &quot;Do you want to allow this app to make changes to your device?&quot; every time Purgo opens. That's normal." />
+            <TextBlock Style="{StaticResource BodyTextStyle}"
+                       Text="Purgo still won't change anything on its own. You'll always see a plain-English list of exactly what will happen first, and you can undo it later." />
+            <TextBlock Text="Your privacy" Style="{StaticResource SectionTitleTextStyle}" FontSize="16" Margin="0,6,0,0" />
+            <TextBlock Style="{StaticResource BodyTextStyle}"
+                       Text="Purgo collects no data: no accounts, no analytics, no telemetry. It only goes online to install apps you choose and to check for Purgo updates." />
+            <TextBlock Style="{StaticResource SecondaryTextStyle}" FontSize="12"
+                       Text="Purgo is for people aged 13 and over." />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

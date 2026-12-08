@@ -1,0 +1,109 @@
+name: Build
+
+# The repo is private until v1.0, and Windows runner minutes count double on private repos.
+# So: tests run on cheap Linux runners for every push/PR; the Windows app build only runs on
+# main, on version tags and when started by hand (Actions tab > Build > Run workflow).
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Core tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Test
+        run: dotnet test --project tests/Purgo.Tests -c Release
+
+  windows:
+    name: App, zip and installer (Windows)
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          [xml]$props = Get-Content Directory.Build.props
+          $v = ($props.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
+          $iv = ($props.Project.PropertyGroup | Where-Object { $_.InformationalVersion } | Select-Object -First 1).InformationalVersion
+          "version=$v" >> $env:GITHUB_OUTPUT
+          "label=$iv" >> $env:GITHUB_OUTPUT
+
+      - name: Publish app (self-contained, x64)
+        run: dotnet publish src/Purgo.App/Purgo.App.csproj -c Release -r win-x64 -p:Platform=x64 -o out/Purgo
+
+      - name: Portable zip
+        shell: pwsh
+        run: Compress-Archive -Path out/Purgo/* -DestinationPath "out/Purgo-${{ steps.version.outputs.label }}-portable-x64.zip"
+
+      - name: Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "/DAppVersion=${{ steps.version.outputs.label }}" "/DSourceDir=$PWD\out\Purgo" "/DOutputDir=$PWD\out" installer\Purgo.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem out -File | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+          } | Set-Content out/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: Purgo-${{ steps.version.outputs.label }}
+          path: |
+            out/*.exe
+            out/*.zip
+            out/SHA256SUMS.txt
+          retention-days: 30
+
+  release:
+    name: GitHub Release
+    needs: windows
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Purgo ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            --prerelease
