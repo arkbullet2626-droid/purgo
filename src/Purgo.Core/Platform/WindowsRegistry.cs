@@ -78,4 +78,14 @@ public sealed class WindowsRegistry : IRegistry
         using var k = b.OpenSubKey(keyPath, writable: false);
         return k?.GetSubKeyNames() ?? [];
     }
+
+    public void DeleteKeyIfEmpty(RegistryRoot root, string keyPath)
+    {
+        using var b = OpenBase(root);
+        using (var k = b.OpenSubKey(keyPath, writable: false))
+        {
+            if (k is null || k.ValueCount > 0 || k.SubKeyCount > 0) return;
+        }
+        b.DeleteSubKey(keyPath, throwOnMissingSubKey: false);
+    }
 }

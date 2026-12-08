@@ -13,6 +13,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         _services = services;
         ShowProtectedItems = services.Settings.ShowProtectedItems;
         CheckForUpdates = services.Settings.CheckForUpdates;
+        DryRun = services.Settings.DryRun;
     }
 
     public string DataFolder => _services.Paths.Root;
@@ -23,6 +24,16 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     /// <summary>Saved now; the GitHub Releases check itself arrives in a later milestone.</summary>
     [ObservableProperty] public partial bool CheckForUpdates { get; set; }
+
+    /// <summary>Developer setting: record what would happen without changing anything.</summary>
+    [ObservableProperty] public partial bool DryRun { get; set; }
+
+    partial void OnDryRunChanged(bool value)
+    {
+        _services.Settings.DryRun = value;
+        _services.SaveSettings();
+        _services.Log.Info($"Dry run {(value ? "on" : "off")}.");
+    }
 
     partial void OnShowProtectedItemsChanged(bool value)
     {

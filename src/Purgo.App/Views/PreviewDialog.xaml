@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="Purgo.App.Views.PreviewDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:changes="using:Purgo.Core.Changes"
+    xmlns:local="using:Purgo.App.Views"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    Title="Review the changes"
+    CloseButtonText="Cancel"
+    DefaultButton="Close">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="520">
+        <StackPanel Spacing="14" MaxWidth="500">
+            <InfoBar x:Name="DryRunBar" IsOpen="False" IsClosable="False" Severity="Informational"
+                     Title="Dry run is on"
+                     Message="Nothing will actually change. Purgo will only record what it would have done." />
+
+            <TextBlock x:Name="IntroText" Style="{StaticResource BodyTextStyle}" />
+            <TextBlock x:Name="RestorePointText" Style="{StaticResource SecondaryTextStyle}" />
+
+            <ItemsControl x:Name="ChangesList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="changes:PlannedChange">
+                        <Border Style="{StaticResource InnerPanelBorderStyle}" Margin="0,0,0,8" Padding="14,10">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                                <TextBlock Text="{x:Bind Description}" Style="{StaticResource SecondaryTextStyle}" />
+                                <TextBlock Text="{x:Bind CannotUndoReason}" Visibility="{x:Bind local:PreviewDialog.NotUndoableVisibility(CanUndo)}"
+                                           Style="{StaticResource BodyTextStyle}" Foreground="{ThemeResource OpifexDeepOrangeBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

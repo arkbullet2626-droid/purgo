@@ -8,4 +8,8 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Purgo.Tests" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- WMI, used only for System Restore (root\default:SystemRestore). -->
+    <PackageReference Include="System.Management" Version="10.0.16" />
+  </ItemGroup>
 </Project>

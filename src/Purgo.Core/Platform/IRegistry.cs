@@ -47,6 +47,9 @@ public interface IRegistry
     IReadOnlyList<string> GetValueNames(RegistryRoot root, string keyPath);
 
     IReadOnlyList<string> GetSubKeyNames(RegistryRoot root, string keyPath);
+
+    /// <summary>Deletes the key only if it has no values and no subkeys. Used by undo to remove keys Purgo created.</summary>
+    void DeleteKeyIfEmpty(RegistryRoot root, string keyPath);
 }
 
 public static class RegistryExtensions

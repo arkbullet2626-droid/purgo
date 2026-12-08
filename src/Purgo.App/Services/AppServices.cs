@@ -1,6 +1,9 @@
 using Purgo.Core;
+using Purgo.Core.Changes;
+using Purgo.Core.Journal;
 using Purgo.Core.Logging;
 using Purgo.Core.Platform;
+using Purgo.Core.RestorePoints;
 using Purgo.Core.Settings;
 using Purgo.Core.SystemInfo;
 
@@ -20,11 +23,31 @@ public sealed class AppServices
         UsingFallbackDataFolder = usingFallbackFolder;
         Settings = settingsStore.Load();
         Registry = new WindowsRegistry();
+        VersionReader = new WindowsVersionReader(Registry);
         SystemSummary = new SystemSummaryService(
-            new WindowsVersionReader(Registry),
+            VersionReader,
             new SystemDriveSpaceProvider(),
             new WindowsElevationInfoProvider(),
             log);
+
+        Journal = new ChangeJournal(paths.JournalDirectory, log);
+        Engine = new ChangeEngine(new ChangeHandlerSet([new RegistryValueHandler(Registry)]), Journal, log: log);
+        RestorePoints = new RestorePointService(
+            new WindowsSystemRestoreApi(Registry),
+            Registry,
+            Path.Combine(paths.Root, "restorepoint-pending.json"),
+            log);
+
+        // Tidy up after a crash or power cut during a previous run.
+        try
+        {
+            RestorePoints.RecoverAfterCrash();
+            Journal.MarkInterruptedSessions();
+        }
+        catch (Exception ex)
+        {
+            log.Error("Startup recovery failed.", ex);
+        }
     }
 
     public AppPaths Paths { get; }
@@ -32,7 +55,11 @@ public sealed class AppServices
     public SettingsStore SettingsStore { get; }
     public PurgoSettings Settings { get; }
     public IRegistry Registry { get; }
+    public WindowsVersionReader VersionReader { get; }
     public SystemSummaryService SystemSummary { get; }
+    public ChangeJournal Journal { get; }
+    public ChangeEngine Engine { get; }
+    public RestorePointService RestorePoints { get; }
 
     /// <summary>True if %AppData%\Opifex\Purgo couldn't be created and we fell back to a temp folder.</summary>
     public bool UsingFallbackDataFolder { get; }

@@ -25,6 +25,10 @@ public sealed class FakeRegistry : IRegistry
 
     public void SetValue(RegistryRoot root, string keyPath, string valueName, RegValueKind kind, object data)
     {
+        if (FailWritesTo is not null && string.Equals(FailWritesTo, valueName, StringComparison.OrdinalIgnoreCase))
+            throw new UnauthorizedAccessException("Access is denied.");
+        if (IgnoreWritesTo is not null && string.Equals(IgnoreWritesTo, valueName, StringComparison.OrdinalIgnoreCase))
+            return;
         var key = K(root, keyPath);
         if (!_keys.TryGetValue(key, out var values))
             _keys[key] = values = new Dictionary<string, (RegValueKind, object)>(StringComparer.OrdinalIgnoreCase);
@@ -33,12 +37,27 @@ public sealed class FakeRegistry : IRegistry
 
     public void DeleteValue(RegistryRoot root, string keyPath, string valueName)
     {
+        if (FailWritesTo is not null && string.Equals(FailWritesTo, valueName, StringComparison.OrdinalIgnoreCase))
+            throw new UnauthorizedAccessException("Access is denied.");
         if (_keys.TryGetValue(K(root, keyPath), out var values))
             values.Remove(valueName);
     }
 
     public IReadOnlyList<string> GetValueNames(RegistryRoot root, string keyPath) =>
         _keys.TryGetValue(K(root, keyPath), out var values) ? values.Keys.ToList() : [];
+
+    public void DeleteKeyIfEmpty(RegistryRoot root, string keyPath)
+    {
+        var key = K(root, keyPath);
+        if (_keys.TryGetValue(key, out var values) && values.Count == 0 && GetSubKeyNames(root, keyPath).Count == 0)
+            _keys.Remove(key);
+    }
+
+    /// <summary>Makes the next SetValue on this value name throw, to simulate access denied.</summary>
+    public string? FailWritesTo { get; set; }
+
+    /// <summary>Makes writes silently not stick (like a policy reverting them).</summary>
+    public string? IgnoreWritesTo { get; set; }
 
     public IReadOnlyList<string> GetSubKeyNames(RegistryRoot root, string keyPath)
     {

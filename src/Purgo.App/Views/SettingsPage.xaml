@@ -46,6 +46,42 @@
                 </StackPanel>
             </Border>
 
+            <!-- Testing -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Testing" Style="{StaticResource SectionTitleTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Dry run" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                            <TextBlock Style="{StaticResource SecondaryTextStyle}"
+                                       Text="Go through every step and record what would happen, without changing anything on this PC. For testing." />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.DryRun, Mode=TwoWay}"
+                                      OnContent="" OffContent="" MinWidth="0"
+                                      AutomationProperties.Name="Dry run" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Safety test" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                            <TextBlock Style="{StaticResource SecondaryTextStyle}"
+                                       Text="Runs the full preview, restore point and undo process on two harmless test values that nothing else uses. Safe to run any time." />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Run safety test" VerticalAlignment="Center"
+                                Style="{StaticResource SecondaryButtonStyle}" Click="RunSafetyTest_Click" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
             <!-- Data -->
             <Border Style="{StaticResource CardBorderStyle}">
                 <StackPanel Spacing="12">
