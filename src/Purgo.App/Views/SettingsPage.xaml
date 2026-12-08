@@ -76,6 +76,9 @@
                                Text="• check GitHub for a newer version of Purgo, if Check for updates is on" />
                     <TextBlock Style="{StaticResource BodyTextStyle}"
                                Text="Everything Purgo records stays on this PC in the folder above. Purgo is for people aged 13 and over." />
+                    <Button Content="Read the full Opifex Studios privacy policy" Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{x:Bind ViewModel.OpenPrivacyPolicyCommand}"
+                            ToolTipService.ToolTip="https://opifexstudios.ca/privacy/" />
                 </StackPanel>
             </Border>
 

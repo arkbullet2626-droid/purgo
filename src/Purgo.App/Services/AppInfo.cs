@@ -5,6 +5,7 @@ namespace Purgo.App.Services;
 public static class AppInfo
 {
     public const string DiscordUrl = "https://discord.gg/u6D34HzhQx";
+    public const string PrivacyPolicyUrl = "https://opifexstudios.ca/privacy/";
     public const string Milestone = "M0 preview";
 
     public static string Version { get; } =

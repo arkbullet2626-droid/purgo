@@ -12,7 +12,7 @@ First preview: the skeleton. Nothing on the PC is changed yet.
 - Home: Windows name, edition, version/build, free disk space and last Purgo session.
 - Warnings for: not running as admin, running as a different account than the signed-in one, unsupported Windows version.
 - First-run note explaining the Windows permission (UAC) prompt and Purgo's privacy promise.
-- Settings: show protected items, check for updates (saved for later milestones), open data/logs folders, privacy note, about.
+- Settings: link to the Opifex Studios privacy policy, show protected items, check for updates (saved for later milestones), open data/logs folders, privacy note, about.
 - Data folder `%AppData%\Opifex\Purgo` with settings, rolling logs (14 days) and folders for the journal and reports.
 - Only one copy of Purgo runs at a time; opening it again brings the existing window forward.
 - Discord link (opens in your normal browser, not as admin).

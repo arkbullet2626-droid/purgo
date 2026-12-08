@@ -66,6 +66,7 @@ Uninstalling asks whether to delete this folder; keeping it lets a reinstalled P
 
 Purgo collects no data. The only network calls are winget installs you choose in Fresh PC and an optional check of
 GitHub Releases for a newer Purgo. Purgo is for people aged 13 and over.
+Full policy: [opifexstudios.ca/privacy](https://opifexstudios.ca/privacy/).
 
 ## Build it yourself
 

@@ -43,5 +43,8 @@ public sealed partial class SettingsViewModel : ObservableObject
     private void OpenLogsFolder() => ShellLauncher.OpenFolder(_services.Paths.LogsDirectory, _services.Log);
 
     [RelayCommand]
+    private void OpenPrivacyPolicy() => ShellLauncher.OpenUrl(AppInfo.PrivacyPolicyUrl, _services.Log);
+
+    [RelayCommand]
     private void OpenDiscord() => ShellLauncher.OpenUrl(AppInfo.DiscordUrl, _services.Log);
 }
