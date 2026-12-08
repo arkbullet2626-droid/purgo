@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Purgo.App.Services;
+using Purgo.Core.Logging;
 
 namespace Purgo.App.ViewModels;
 
