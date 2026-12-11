@@ -14,34 +14,6 @@
                            Text="Everything Purgo has changed on this PC, newest first. You can put back one change, a whole session, or everything." />
             </StackPanel>
 
-            <!-- Safety net -->
-            <Border Style="{StaticResource CardBorderStyle}">
-                <Grid ColumnSpacing="20" RowSpacing="12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Spacing="6">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <Ellipse Width="10" Height="10" Fill="{ThemeResource OpifexGreenBrush}" VerticalAlignment="Center"
-                                     Visibility="{x:Bind ViewModel.ProtectionOn, Mode=OneWay}" />
-                            <Ellipse Width="10" Height="10" Fill="{ThemeResource OpifexDeepOrangeBrush}" VerticalAlignment="Center"
-                                     Visibility="{x:Bind ViewModel.ProtectionOff, Mode=OneWay}" />
-                            <TextBlock Text="System Protection (restore points)" Style="{StaticResource SectionTitleTextStyle}"
-                                       AutomationProperties.HeadingLevel="Level2" />
-                        </StackPanel>
-                        <TextBlock Text="{x:Bind ViewModel.ProtectionText, Mode=OneWay}" Style="{StaticResource SecondaryTextStyle}" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center">
-                        <Button Content="Turn on System Protection" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Stretch"
-                                Visibility="{x:Bind ViewModel.ProtectionOff, Mode=OneWay}" Click="EnableProtection_Click" />
-                        <Button Content="Open Windows System Restore" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Stretch"
-                                Click="OpenSystemRestore_Click"
-                                ToolTipService.ToolTip="Windows' own tool for going back to a restore point. A last resort if something isn't right." />
-                    </StackPanel>
-                </Grid>
-            </Border>
-
             <!-- History header -->
             <Grid>
                 <TextBlock Text="Change history" Style="{StaticResource SectionTitleTextStyle}" VerticalAlignment="Center"
@@ -75,7 +47,6 @@
                                         <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" FontSize="15" />
                                         <TextBlock Text="{x:Bind WhenText}" Style="{StaticResource SecondaryTextStyle}" FontSize="12" />
                                         <TextBlock Text="{x:Bind SummaryText}" Style="{StaticResource SecondaryTextStyle}" FontSize="12" />
-                                        <TextBlock Text="{x:Bind RestorePointText}" Style="{StaticResource SecondaryTextStyle}" FontSize="12" />
                                     </StackPanel>
                                     <Button Grid.Column="1" Content="Undo this session" VerticalAlignment="Center"
                                             Style="{StaticResource SecondaryButtonStyle}"

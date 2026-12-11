@@ -42,23 +42,13 @@ public sealed partial class UndoCenterViewModel : ObservableObject
     [ObservableProperty] public partial bool IsEmpty { get; set; }
     [ObservableProperty] public partial bool HasSessions { get; set; }
     [ObservableProperty] public partial bool CanUndoEverything { get; set; }
-    [ObservableProperty] public partial bool ProtectionOn { get; set; }
-    [ObservableProperty] public partial bool ProtectionOff { get; set; }
-    [ObservableProperty] public partial string ProtectionText { get; set; } = "Checking…";
 
     public async Task LoadAsync()
     {
         IsLoading = true;
         try
         {
-            var (sessions, protection) = await Task.Run(() =>
-                (_services.Journal.LoadAll(), _services.RestorePoints.IsProtectionEnabled()));
-
-            ProtectionOn = protection;
-            ProtectionOff = !protection;
-            ProtectionText = protection
-                ? $"On for drive {_services.RestorePoints.SystemDrive}. Purgo creates a restore point before every set of changes."
-                : $"Off for drive {_services.RestorePoints.SystemDrive}. Windows can't make restore points until it's turned on. Purgo can still undo its own changes below.";
+            var sessions = await Task.Run(() => _services.Journal.LoadAll());
 
             Sessions.Clear();
             foreach (var s in sessions)

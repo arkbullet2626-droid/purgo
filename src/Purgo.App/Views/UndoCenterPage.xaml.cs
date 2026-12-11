@@ -4,7 +4,6 @@ using Purgo.App.Services;
 using Purgo.App.ViewModels;
 using Purgo.Core.Changes;
 using Purgo.Core.Logging;
-using Purgo.Core.RestorePoints;
 
 namespace Purgo.App.Views;
 
@@ -92,36 +91,5 @@ public sealed partial class UndoCenterPage : Page
             await Dialogs.TellAsync(XamlRoot, result.AllOk ? "Undone" : "Some things couldn't be undone", text);
         }
         await ViewModel.LoadAsync();
-    }
-
-    private async void EnableProtection_Click(object sender, RoutedEventArgs e)
-    {
-        var rps = App.Services.RestorePoints;
-        var ok = await Dialogs.AskAsync(XamlRoot, "Turn on System Protection?",
-            "System Protection lets Windows save restore points: snapshots of system files and settings you can go back to if something goes wrong. " +
-            $"It doesn't touch your personal files. Purgo will turn it on for drive {rps.SystemDrive} and limit it to {RestorePointService.DefaultMaxSizePercent}% of the drive.",
-            primary: "Turn on", close: "Cancel", defaultButton: ContentDialogButton.Primary);
-        if (ok != ContentDialogResult.Primary) return;
-
-        var busy = new BusyDialog(XamlRoot, "Turning on System Protection");
-        busy.Show("This usually takes a few seconds…");
-        var error = await Task.Run(() => rps.EnableProtection());
-        await busy.CloseAsync();
-
-        if (error is not null)
-            await Dialogs.TellAsync(XamlRoot, "Couldn't turn on System Protection", error);
-        await ViewModel.LoadAsync();
-    }
-
-    private void OpenSystemRestore_Click(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            WindowsSystemRestoreApi.OpenSystemRestoreWizard();
-        }
-        catch (Exception ex)
-        {
-            App.Services.Log.Error("Could not open System Restore.", ex);
-        }
     }
 }

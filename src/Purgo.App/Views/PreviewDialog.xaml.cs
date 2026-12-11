@@ -21,8 +21,8 @@ public sealed partial class PreviewDialog : ContentDialog
             ? "Purgo will make this change. Nothing has changed yet."
             : $"Purgo will make these {n} changes. Nothing has changed yet.";
         RestorePointText.Text = dryRun
-            ? "In a dry run Purgo doesn't create a restore point, because nothing changes."
-            : "First, Purgo creates a Windows restore point. Every change is recorded in the Undo Center so you can put it back later.";
+            ? "Nothing will change, so there will be nothing to undo."
+            : "Every change is recorded in the Undo Center so you can put it back later.";
         PrimaryButtonText = dryRun ? "Run dry run" : (n == 1 ? "Make this change" : "Make these changes");
 
         var notUndoable = plan.Count(p => !p.CanUndo);

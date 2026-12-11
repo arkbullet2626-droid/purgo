@@ -9,7 +9,7 @@ namespace Purgo.App.Services;
 
 /// <summary>
 /// The one path every change in Purgo goes through:
-/// preview → (turn on System Protection?) → restore point → apply → summary.
+/// preview → quiet restore point (only if System Protection is already on) → apply → summary.
 /// Each step that can go wrong explains itself and lets the person stop.
 /// </summary>
 public static class ApplyCoordinator
@@ -29,66 +29,25 @@ public static class ApplyCoordinator
             return null;
         }
 
-        // 2. Restore point
+        // 2. Restore point (quiet extra safety net). Purgo never turns System Protection on or asks about it;
+        //    if it's already on, a restore point is made, otherwise Purgo's own journal is the undo.
         var restorePoint = new RestorePointRecord { Description = "Purgo: " + label };
         if (!dryRun)
         {
             var rps = services.RestorePoints;
-            var protectionOn = await Task.Run(rps.IsProtectionEnabled);
-            if (!protectionOn)
+            if (await Task.Run(rps.IsProtectionEnabled))
             {
-                var choice = await Dialogs.AskAsync(root,
-                    "System Protection is turned off",
-                    "System Protection is the Windows feature that saves restore points: snapshots of your system settings you can go back to if something goes wrong. " +
-                    $"It's off for drive {rps.SystemDrive}, so Windows can't make one right now.\n\n" +
-                    $"Purgo recommends turning it on. It uses up to {Core.RestorePoints.RestorePointService.DefaultMaxSizePercent}% of the drive and doesn't touch your personal files.\n\n" +
-                    "Without it, Purgo can still undo each change itself from the Undo Center.",
-                    primary: "Turn on and continue",
-                    secondary: "Continue without a restore point",
-                    close: "Cancel",
-                    defaultButton: ContentDialogButton.Primary);
-
-                if (choice == ContentDialogResult.None) return null;
-                if (choice == ContentDialogResult.Primary)
-                {
-                    var busyEnable = new BusyDialog(root, "Turning on System Protection");
-                    busyEnable.Show("This usually takes a few seconds…");
-                    var error = await Task.Run(() => rps.EnableProtection());
-                    await busyEnable.CloseAsync();
-                    if (error is not null)
-                    {
-                        var go = await Dialogs.AskAsync(root, "Couldn't turn on System Protection",
-                            error + "\n\nYou can still continue. Purgo will undo each change itself if you need it to.",
-                            primary: "Continue anyway", close: "Cancel");
-                        if (go != ContentDialogResult.Primary) return null;
-                        restorePoint.Message = error;
-                    }
-                    else
-                    {
-                        protectionOn = true;
-                    }
-                }
-                else
-                {
-                    restorePoint.Message = "You chose to continue without a restore point.";
-                }
-            }
-
-            if (protectionOn)
-            {
-                var busy = new BusyDialog(root, "Creating a restore point");
-                busy.Show("Windows is saving a restore point. This can take a minute…");
+                var busy = new BusyDialog(root, "Getting ready");
+                busy.Show("Saving a Windows restore point first. This can take a minute…");
                 restorePoint = await Task.Run(() => rps.Create("Purgo: " + label));
                 await busy.CloseAsync();
-
                 if (!restorePoint.Created)
-                {
-                    var go = await Dialogs.AskAsync(root, "No restore point was made",
-                        (restorePoint.Message ?? "Windows couldn't create a restore point.") +
-                        "\n\nYou can still continue: Purgo records every change and can put each one back from the Undo Center.",
-                        primary: "Continue anyway", close: "Cancel");
-                    if (go != ContentDialogResult.Primary) return null;
-                }
+                    log.Warn("No restore point this session: " + restorePoint.Message);
+            }
+            else
+            {
+                restorePoint.Message = "System Protection is off on this PC.";
+                log.Info("System Protection is off; skipping the restore point.");
             }
         }
 
@@ -139,7 +98,6 @@ public static class ApplyCoordinator
         else
         {
             lines.Add($"{Count(EntryStatus.Applied)} change(s) made.");
-            if (s.RestorePoint.Created) lines.Add("A restore point was created first.");
         }
         if (Count(EntryStatus.AlreadySet) > 0) lines.Add($"{Count(EntryStatus.AlreadySet)} were already set the way you wanted, so they were left alone.");
         if (Count(EntryStatus.Failed) > 0) lines.Add($"{Count(EntryStatus.Failed)} didn't work. Purgo left those as they were.");
