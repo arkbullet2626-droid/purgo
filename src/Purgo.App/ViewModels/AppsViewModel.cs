@@ -76,7 +76,8 @@ public sealed partial class AppGroup : ObservableObject
     {
         var visible = Rows.Count(r => r.IsVisible);
         var picked = Rows.Count(r => r.IsSelected);
-        CountText = picked > 0 ? $"{visible} apps · {picked} picked" : $"{visible} apps";
+        var apps = visible == 1 ? "1 app" : $"{visible} apps";
+        CountText = picked > 0 ? $"{apps} · {picked} picked" : apps;
         IsVisible = visible > 0;
     }
 }
@@ -145,6 +146,7 @@ public sealed partial class AppsViewModel : ObservableObject
         finally
         {
             IsScanning = false;
+            UpdateSelection(); // the Remove button depends on IsScanning too
         }
     }
 

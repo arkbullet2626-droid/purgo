@@ -155,9 +155,6 @@
       "risk": "safe",
       "selectNew": true,
       "selectUsed": true,
-      "reinstall": {
-        "storeId": "9NBLGGH42THS"
-      },
       "source": "WinUtil"
     },
     {
@@ -172,9 +169,6 @@
       "risk": "safe",
       "selectNew": true,
       "selectUsed": true,
-      "reinstall": {
-        "storeId": "9NBLGGH5FV99"
-      },
       "source": "WinUtil"
     },
     {
@@ -381,9 +375,6 @@
       "risk": "probablyJunk",
       "selectNew": true,
       "selectUsed": false,
-      "reinstall": {
-        "storeId": "9WZDNCRFHWD2"
-      },
       "source": "WinUtil"
     },
     {
@@ -432,9 +423,6 @@
       "risk": "probablyJunk",
       "selectNew": true,
       "selectUsed": false,
-      "reinstall": {
-        "storeId": "9WZDNCRDTBVB"
-      },
       "source": "WinUtil"
     },
     {
@@ -886,9 +874,6 @@
       "risk": "yourCall",
       "selectNew": false,
       "selectUsed": false,
-      "reinstall": {
-        "storeId": "9WZDNCRFHVJL"
-      },
       "source": "WinUtil"
     },
     {

@@ -48,7 +48,7 @@
                     </Grid>
                 </Border>
 
-                <InfoBar IsOpen="{x:Bind ViewModel.HasProblem, Mode=OneWay}" Severity="Warning" IsClosable="False"
+                <InfoBar IsOpen="{x:Bind ViewModel.HasProblem, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasProblem, Mode=OneWay}" Severity="Warning" IsClosable="False"
                          Title="Part of the scan didn't work" Message="{x:Bind ViewModel.ProblemText, Mode=OneWay}" />
 
                 <!-- Preset + search -->
