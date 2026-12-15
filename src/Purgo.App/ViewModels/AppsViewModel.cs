@@ -3,6 +3,7 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Purgo.App.Services;
 using Purgo.Core.Apps;
+using Purgo.Core.Logging;
 using Purgo.Core.Settings;
 using Purgo.Core.SystemInfo;
 
