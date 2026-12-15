@@ -19,20 +19,20 @@
             </StackPanel>
 
             <!-- Warnings: grouped so hidden ones don't leave gaps -->
-            <StackPanel Margin="0,0,0,-8">
-                <InfoBar Margin="0,0,0,8" IsOpen="{x:Bind ViewModel.ShowNotElevated, Mode=OneWay}" IsClosable="False" Severity="Error"
+            <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.HasWarnings, Mode=OneWay}">
+                <InfoBar IsOpen="{x:Bind ViewModel.ShowNotElevated, Mode=OneWay}" Visibility="{x:Bind ViewModel.ShowNotElevated, Mode=OneWay}" IsClosable="False" Severity="Error"
                          Title="Purgo isn't running as administrator"
                          Message="Purgo needs administrator rights to clean up Windows. Close it and open it again, then choose Yes when Windows asks for permission." />
-                <InfoBar Margin="0,0,0,8" IsOpen="{x:Bind ViewModel.ShowDifferentUser, Mode=OneWay}" IsClosable="False" Severity="Warning"
+                <InfoBar IsOpen="{x:Bind ViewModel.ShowDifferentUser, Mode=OneWay}" Visibility="{x:Bind ViewModel.ShowDifferentUser, Mode=OneWay}" IsClosable="False" Severity="Warning"
                          Title="Purgo is running as a different account"
                          Message="Windows asked for another account's password, so Purgo is running as that account, not as you. Changes to your own apps, startup items and privacy settings would go to the wrong account. For best results, sign in with an administrator account and open Purgo from there." />
-                <InfoBar Margin="0,0,0,8" IsOpen="{x:Bind ViewModel.ShowUnsupported, Mode=OneWay}" IsClosable="False" Severity="Warning"
+                <InfoBar IsOpen="{x:Bind ViewModel.ShowUnsupported, Mode=OneWay}" Visibility="{x:Bind ViewModel.ShowUnsupported, Mode=OneWay}" IsClosable="False" Severity="Warning"
                          Title="This version of Windows isn't fully supported"
                          Message="{x:Bind ViewModel.UnsupportedText, Mode=OneWay}" />
-                <InfoBar Margin="0,0,0,8" IsOpen="{x:Bind ViewModel.ShowWindowsUpdated, Mode=OneWay}" IsClosable="True" Severity="Informational"
+                <InfoBar IsOpen="{x:Bind ViewModel.ShowWindowsUpdated, Mode=OneWay}" Visibility="{x:Bind ViewModel.ShowWindowsUpdated, Mode=OneWay}" IsClosable="True" Severity="Informational"
                          Title="Windows updated"
                          Message="Big Windows updates sometimes bring back apps you removed. Re-scanning for junk arrives in a later preview." />
-                <InfoBar Margin="0,0,0,8" IsOpen="{x:Bind ViewModel.ShowFallbackFolder, Mode=OneWay}" IsClosable="False" Severity="Warning"
+                <InfoBar IsOpen="{x:Bind ViewModel.ShowFallbackFolder, Mode=OneWay}" Visibility="{x:Bind ViewModel.ShowFallbackFolder, Mode=OneWay}" IsClosable="False" Severity="Warning"
                          Title="Purgo couldn't create its data folder"
                          Message="Settings and logs are being kept in a temporary folder for now, so they may be lost. Check Settings to see where." />
             </StackPanel>

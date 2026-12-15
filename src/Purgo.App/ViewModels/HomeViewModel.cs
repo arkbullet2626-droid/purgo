@@ -27,6 +27,7 @@ public sealed partial class HomeViewModel : ObservableObject
     [ObservableProperty] public partial string UnsupportedText { get; set; } = "";
     [ObservableProperty] public partial bool ShowWindowsUpdated { get; set; }
     [ObservableProperty] public partial bool ShowFallbackFolder { get; set; }
+    [ObservableProperty] public partial bool HasWarnings { get; set; }
 
     public async Task LoadAsync()
     {
@@ -85,6 +86,7 @@ public sealed partial class HomeViewModel : ObservableObject
         UnsupportedText = w.UnsupportedReason ?? "";
         ShowWindowsUpdated = summary.BuildChangedSinceLastSession;
         ShowFallbackFolder = _services.UsingFallbackDataFolder;
+        HasWarnings = ShowNotElevated || ShowDifferentUser || ShowUnsupported || ShowWindowsUpdated || ShowFallbackFolder;
         IsLoading = false;
     }
 }
