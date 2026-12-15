@@ -141,7 +141,7 @@ public sealed class ChangeEngine
             {
                 // Something (Windows, policy, another app) didn't let the change stick.
                 entry.Status = EntryStatus.Failed;
-                entry.Error = "Windows didn't keep this change. It may be controlled by your organisation or another app.";
+                entry.Error = "The change didn't stick. If an uninstaller opened, it may have been cancelled; otherwise Windows or another app may be controlling this.";
                 TryRestore(handler, entry);
             }
         }
@@ -158,7 +158,7 @@ public sealed class ChangeEngine
     /// <summary>After a failed apply, put back the before-state so nothing is left half-changed.</summary>
     private void TryRestore(IChangeHandler handler, JournalEntry entry)
     {
-        if (entry.Before is null) return;
+        if (entry.Before is null || !handler.RestoreAfterFailedApply) return;
         try
         {
             handler.Write(entry.Target, entry.Before);

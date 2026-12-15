@@ -86,7 +86,7 @@ public class ChangeEngineTests : IDisposable
         _reg.IgnoreWritesTo = "Sticky";
         var s = _engine.Apply([Set("Sticky", 1)], Options(), Rp());
         Assert.Equal(EntryStatus.Failed, s.Entries[0].Status);
-        Assert.Contains("didn't keep", s.Entries[0].Error);
+        Assert.Contains("didn't stick", s.Entries[0].Error);
     }
 
     [Fact]

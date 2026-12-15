@@ -26,6 +26,13 @@ public interface IChangeHandler
 
     /// <summary>Short text for logs and the report, e.g. @"HKCU\Software\...\Enabled". No personal data.</summary>
     string DescribeTarget(JsonObject target);
+
+    /// <summary>
+    /// If a change fails halfway, should the engine write the before-state back straight away?
+    /// True for settings. False for apps: putting an app back means a download, which should only happen
+    /// when the person asks for it in the Undo Center.
+    /// </summary>
+    bool RestoreAfterFailedApply => true;
 }
 
 /// <summary>

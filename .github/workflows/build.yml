@@ -72,6 +72,26 @@ jobs:
           $r = Get-Content "$out\results.json" | ConvertFrom-Json
           if (-not $r.passed) { Write-Error "Smoke test failed"; exit 1 }
 
+      # Checks every Store/winget ID in catalog/apps.json still exists, so "Reinstall" works. Report only.
+      - name: Check catalog reinstall IDs
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $out = "$PWD\smoke"; New-Item -ItemType Directory -Force $out | Out-Null
+          $cat = Get-Content catalog/apps.json -Raw | ConvertFrom-Json
+          $lines = @()
+          foreach ($a in $cat.apps) {
+            foreach ($pair in @(@($a.reinstall.storeId, 'msstore'), @($a.reinstall.wingetId, 'winget'))) {
+              $id = $pair[0]; if (-not $id) { continue }
+              $res = winget show --id $id --source $pair[1] --exact --accept-source-agreements --disable-interactivity 2>&1 | Out-String
+              $ok = $LASTEXITCODE -eq 0
+              $lines += "{0}`t{1}`t{2}`t{3}" -f ($(if ($ok) {'OK'} else {'MISSING'})), $pair[1], $id, $a.name
+            }
+          }
+          $lines | Set-Content "$out\catalog-check.txt"
+          $lines | Where-Object { $_ -like 'MISSING*' } | ForEach-Object { Write-Warning $_ }
+
       - name: Publish smoke screenshots
         if: always() && github.event_name != 'pull_request'
         shell: pwsh

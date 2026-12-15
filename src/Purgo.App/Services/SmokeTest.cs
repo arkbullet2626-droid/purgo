@@ -2,6 +2,8 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text.Json;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media.Imaging;
+using Purgo.App.Views;
+using Purgo.Core.Apps;
 using Purgo.Core.Changes;
 using Purgo.Core.Journal;
 using Purgo.Core.Logging;
@@ -53,6 +55,44 @@ public static class SmokeTest
                 await Task.Delay(item.Key == "home" ? 2500 : 1200);
                 var file = await CaptureAsync(root, $"page-{item.Key}.png");
                 Check($"page {item.Label} renders", file is not null);
+            }
+
+            // Apps: scan only. Nothing is removed on the CI machine; removal is checked as a dry run.
+            window.NavigateTo("apps");
+            await Task.Delay(800);
+            if (window.CurrentPage is AppsPage apps)
+            {
+                await apps.ScanAsync();
+                await Task.Delay(1200);
+                await CaptureAsync(root, "page-apps-scanned.png");
+                var vm = apps.ViewModel;
+                var scan = await Task.Run(services.AppScanner.Scan);
+                Check("app scan finds apps", scan.Apps.Count > 0, $"{scan.Apps.Count} apps; problems: {string.Join(" ", scan.Problems)}");
+                Check("protected apps are never ticked", !vm.Selected.Any(a => a.Risk == RiskLevel.Protected));
+                Check("store and settings apps are protected",
+                    scan.Apps.Where(a => a.App.Id.StartsWith("Microsoft.WindowsStore", StringComparison.OrdinalIgnoreCase)
+                                      || a.App.Id.StartsWith("Microsoft.DesktopAppInstaller", StringComparison.OrdinalIgnoreCase))
+                        .All(a => a.Risk == RiskLevel.Protected));
+
+                var plan = AppRemovalPlanner.Plan(vm.Selected);
+                var dry = await Task.Run(() => services.Engine.Apply(plan,
+                    new ApplyOptions("Remove apps (smoke dry run)", true, 0, AppInfo.Version), new RestorePointRecord()));
+                Check("removal dry run is clean", dry.Entries.All(e => e.Status is EntryStatus.DryRun or EntryStatus.AlreadySet),
+                    $"{plan.Count} planned: " + string.Join(", ", dry.Entries.GroupBy(e => e.Status).Select(g => $"{g.Key}={g.Count()}")));
+
+                // What a real Windows install looks like, so the catalog can be checked against it. Names and IDs only.
+                var list = scan.Apps.Select(a => new
+                {
+                    risk = a.Risk.ToString(), source = a.App.Source.ToString(), id = a.App.Id, name = a.App.DisplayName,
+                    known = a.IsKnown, ticksNew = a.SelectForNewPc, ticksUsed = a.SelectForUsedPc,
+                    a.App.IsSystemPackage, a.App.IsNonRemovable, a.App.Provisioned,
+                });
+                await File.WriteAllTextAsync(Path.Combine(OutputFolder!, "scan.json"),
+                    JsonSerializer.Serialize(list, new JsonSerializerOptions { WriteIndented = true }));
+            }
+            else
+            {
+                Check("apps page opens", false);
             }
 
             // Real safety test, no dialogs.

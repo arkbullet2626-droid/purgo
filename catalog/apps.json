@@ -1,0 +1,1184 @@
+{
+  "$comment": "Purgo app catalog. Ships inside Purgo; never downloaded. See CONTRIBUTING.md before editing. Several entries were informed by Chris Titus Tech's WinUtil (MIT), marked \"source\": \"WinUtil\". Store IDs are checked by CI (winget show).",
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "id": "bing-news",
+      "match": {
+        "store": "Microsoft.BingNews"
+      },
+      "name": "Microsoft News",
+      "description": "A news feed app from Microsoft.",
+      "ifRemoved": "You lose the News app. News in your browser still works.",
+      "category": "News & info",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9WZDNCRFHVFW"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "tips",
+      "match": {
+        "store": "Microsoft.Getstarted"
+      },
+      "name": "Tips",
+      "description": "Shows tips about Windows features.",
+      "ifRemoved": "You won't see Windows tips pop up. Nothing else changes.",
+      "category": "Windows extras",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "source": "WinUtil"
+    },
+    {
+      "id": "feedback-hub",
+      "match": {
+        "store": "Microsoft.WindowsFeedbackHub"
+      },
+      "name": "Feedback Hub",
+      "description": "Lets you send feedback and bug reports to Microsoft.",
+      "ifRemoved": "You can't send feedback to Microsoft from this app.",
+      "category": "Windows extras",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9NBLGGH4R32N"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "office-hub",
+      "match": {
+        "store": "Microsoft.MicrosoftOfficeHub"
+      },
+      "name": "Microsoft 365 (Office) hub",
+      "description": "A launcher that advertises Microsoft 365. It isn't Word, Excel or PowerPoint themselves.",
+      "ifRemoved": "Installed Office apps keep working. Only the launcher and its ads go.",
+      "category": "Promotions",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9WZDNCRD29V9"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "cortana",
+      "match": {
+        "store": "Microsoft.549981C3F5F10"
+      },
+      "name": "Cortana",
+      "description": "Microsoft's old voice assistant, retired by Microsoft.",
+      "ifRemoved": "Nothing you use is affected; Microsoft has shut Cortana down.",
+      "category": "Windows extras",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "source": "WinUtil"
+    },
+    {
+      "id": "bing-search",
+      "match": {
+        "store": "Microsoft.BingSearch"
+      },
+      "name": "Bing Search",
+      "description": "Adds Bing web search to parts of Windows.",
+      "ifRemoved": "Windows search still finds your files and apps.",
+      "category": "Windows extras",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "source": "WinUtil"
+    },
+    {
+      "id": "power-automate",
+      "match": {
+        "store": "Microsoft.PowerAutomateDesktop"
+      },
+      "name": "Power Automate",
+      "description": "A tool for building automated workflows, mostly used by businesses.",
+      "ifRemoved": "You lose the automation app. Most home users never open it.",
+      "category": "Productivity",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9NFTCH6J7FHV"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "skype",
+      "match": {
+        "store": "Microsoft.SkypeApp"
+      },
+      "name": "Skype",
+      "description": "Microsoft's old video-calling app, now shut down.",
+      "ifRemoved": "Nothing; Skype no longer works.",
+      "category": "Chat",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "source": "WinUtil"
+    },
+    {
+      "id": "mixed-reality",
+      "match": {
+        "store": "Microsoft.MixedReality.Portal"
+      },
+      "name": "Mixed Reality Portal",
+      "description": "Sets up Windows virtual-reality headsets.",
+      "ifRemoved": "You'd need it only for a Windows Mixed Reality headset.",
+      "category": "Windows extras",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9NG1H8B3ZC7M"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "3d-viewer",
+      "match": {
+        "store": "Microsoft.Microsoft3DViewer"
+      },
+      "name": "3D Viewer",
+      "description": "Opens 3D model files.",
+      "ifRemoved": "3D model files won't open with a double-click.",
+      "category": "Media",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9NBLGGH42THS"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "paint-3d",
+      "match": {
+        "store": "Microsoft.MSPaint"
+      },
+      "name": "Paint 3D",
+      "description": "Microsoft's discontinued 3D drawing app (not regular Paint).",
+      "ifRemoved": "Regular Paint is a separate app and isn't affected.",
+      "category": "Media",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9NBLGGH5FV99"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "family",
+      "match": {
+        "store": "MicrosoftCorporationII.MicrosoftFamily"
+      },
+      "name": "Microsoft Family Safety",
+      "description": "Parental controls app.",
+      "ifRemoved": "Keep it if you use it to manage a child's account.",
+      "category": "Family",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9PDJDJS743XF"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "devhome",
+      "match": {
+        "store": "Microsoft.Windows.DevHome"
+      },
+      "name": "Dev Home",
+      "description": "A dashboard for programmers, retired by Microsoft.",
+      "ifRemoved": "Nothing for most people.",
+      "category": "Windows extras",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "source": "WinUtil"
+    },
+    {
+      "id": "disney",
+      "match": {
+        "store": "Disney.37853FC22B2CE"
+      },
+      "name": "Disney+",
+      "description": "A shortcut to the Disney+ streaming service that came with the PC.",
+      "ifRemoved": "You can still watch in a browser or reinstall it.",
+      "category": "Promotions",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9NXQXXLFST89"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "tiktok",
+      "match": {
+        "store": "BytedancePte.Ltd.TikTok"
+      },
+      "name": "TikTok",
+      "description": "A shortcut to TikTok that came with the PC.",
+      "ifRemoved": "You can still use TikTok in a browser or reinstall it.",
+      "category": "Promotions",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9NH2GPH4JZS4"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "linkedin",
+      "match": {
+        "store": "7EE7776C.LinkedInforWindows"
+      },
+      "name": "LinkedIn",
+      "description": "The LinkedIn app that came with the PC.",
+      "ifRemoved": "LinkedIn still works in a browser.",
+      "category": "Promotions",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9WZDNCRFJ4Q7"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "candycrush",
+      "match": {
+        "store": "king.com.*"
+      },
+      "name": "King games (Candy Crush and others)",
+      "description": "Games preinstalled as advertising.",
+      "ifRemoved": "You lose these games and any progress kept only on this PC.",
+      "category": "Games",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "source": "WinUtil"
+    },
+    {
+      "id": "facebook",
+      "match": {
+        "store": "Facebook.Facebook*"
+      },
+      "name": "Facebook",
+      "description": "The Facebook app that came with the PC.",
+      "ifRemoved": "Facebook still works in a browser.",
+      "category": "Promotions",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "source": "WinUtil"
+    },
+    {
+      "id": "instagram",
+      "match": {
+        "store": "Facebook.Instagram*"
+      },
+      "name": "Instagram",
+      "description": "The Instagram app that came with the PC.",
+      "ifRemoved": "Instagram still works in a browser.",
+      "category": "Promotions",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9NBLGGH5L9XT"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "primevideo",
+      "match": {
+        "store": "AmazonVideo.PrimeVideo"
+      },
+      "name": "Prime Video",
+      "description": "A shortcut to Amazon's streaming service that came with the PC.",
+      "ifRemoved": "You can still watch in a browser or reinstall it.",
+      "category": "Promotions",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "reinstall": {
+        "storeId": "9P6RC76MSMMJ"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "wildtangent",
+      "match": {
+        "program": "^WildTangent"
+      },
+      "name": "WildTangent Games",
+      "description": "Trial games added by the PC maker.",
+      "ifRemoved": "You lose the trial games.",
+      "category": "Games",
+      "risk": "safe",
+      "selectNew": true,
+      "selectUsed": true,
+      "source": "WinUtil"
+    },
+    {
+      "id": "weather",
+      "match": {
+        "store": "Microsoft.BingWeather"
+      },
+      "name": "Weather",
+      "description": "Microsoft's weather app.",
+      "ifRemoved": "Keep it if you check the weather here.",
+      "category": "News & info",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRFJ3Q2"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "get-help",
+      "match": {
+        "store": "Microsoft.GetHelp"
+      },
+      "name": "Get Help",
+      "description": "Microsoft's support chat app.",
+      "ifRemoved": "Windows troubleshooters may point to it; you can reinstall it if needed.",
+      "category": "Windows extras",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9PKDZBMV1H3T"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "solitaire",
+      "match": {
+        "store": "Microsoft.MicrosoftSolitaireCollection"
+      },
+      "name": "Solitaire & Casual Games",
+      "description": "Card games with ads.",
+      "ifRemoved": "Keep it if you play Solitaire.",
+      "category": "Games",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRFHWD2"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "movies-tv",
+      "match": {
+        "store": "Microsoft.ZuneVideo"
+      },
+      "name": "Movies & TV",
+      "description": "Plays videos and old Microsoft Store movie purchases.",
+      "ifRemoved": "Videos will open in Media Player or another app instead.",
+      "category": "Media",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRFJ3P2"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "todo",
+      "match": {
+        "store": "Microsoft.Todos"
+      },
+      "name": "Microsoft To Do",
+      "description": "A to-do list app.",
+      "ifRemoved": "Keep it if you use it; your lists stay in your Microsoft account.",
+      "category": "Productivity",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9NBLGGH5R558"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "maps",
+      "match": {
+        "store": "Microsoft.WindowsMaps"
+      },
+      "name": "Maps",
+      "description": "Microsoft's maps app.",
+      "ifRemoved": "Keep it if you use it for offline maps.",
+      "category": "News & info",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRDTBVB"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "mail-calendar",
+      "match": {
+        "store": "microsoft.windowscommunicationsapps"
+      },
+      "name": "Mail and Calendar (old)",
+      "description": "Microsoft's old Mail and Calendar apps, now replaced by the new Outlook.",
+      "ifRemoved": "Keep it if you still read email in it.",
+      "category": "Chat",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "clipchamp",
+      "match": {
+        "store": "Clipchamp.Clipchamp"
+      },
+      "name": "Clipchamp",
+      "description": "A video editor from Microsoft.",
+      "ifRemoved": "Keep it if you edit videos with it.",
+      "category": "Media",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9P1J8S7CCWWT"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "teams-personal",
+      "match": {
+        "store": "MSTeams"
+      },
+      "name": "Microsoft Teams",
+      "description": "Microsoft's chat and meetings app.",
+      "ifRemoved": "Keep it if you use Teams for work, school or family.",
+      "category": "Chat",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "XP8BT8DW290MPQ"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "teams-old",
+      "match": {
+        "store": "MicrosoftTeams"
+      },
+      "name": "Microsoft Teams (personal, old)",
+      "description": "The older built-in Teams chat app.",
+      "ifRemoved": "Keep it if you use it.",
+      "category": "Chat",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "phone-link",
+      "match": {
+        "store": "Microsoft.YourPhone"
+      },
+      "name": "Phone Link",
+      "description": "Connects your Android phone or iPhone to the PC.",
+      "ifRemoved": "Keep it if you use your phone's texts or photos on the PC.",
+      "category": "Windows extras",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9NMPJ99VJBWV"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "copilot",
+      "match": {
+        "store": "Microsoft.Copilot"
+      },
+      "name": "Copilot app",
+      "description": "Microsoft's AI chat assistant app.",
+      "ifRemoved": "Keep it if you use Copilot.",
+      "category": "Windows extras",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9NHT9RB2F4HD"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "copilot-old",
+      "match": {
+        "store": "Microsoft.Windows.Ai.Copilot.Provider"
+      },
+      "name": "Copilot (built-in)",
+      "description": "An older built-in version of Copilot.",
+      "ifRemoved": "Keep it if you use Copilot.",
+      "category": "Windows extras",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "spotify",
+      "match": {
+        "store": "SpotifyAB.SpotifyMusic"
+      },
+      "name": "Spotify",
+      "description": "The Spotify music app.",
+      "ifRemoved": "Keep it if you use Spotify; you'd sign in again after reinstalling.",
+      "category": "Promotions",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9NCBCSZSJRSB"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "netflix",
+      "match": {
+        "store": "4DF9E0F8.Netflix"
+      },
+      "name": "Netflix",
+      "description": "The Netflix app.",
+      "ifRemoved": "Keep it if you watch Netflix here; downloads for offline viewing are lost.",
+      "category": "Promotions",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRFJ3TJ"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "mcafee-store",
+      "match": {
+        "store": "5A894077.McAfeeSecurity"
+      },
+      "name": "McAfee (Store version)",
+      "description": "Trial antivirus added by the PC maker.",
+      "ifRemoved": "Windows Security keeps protecting you. Keep it if you pay for McAfee.",
+      "category": "Security trials",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "mcafee",
+      "match": {
+        "program": "^McAfee",
+        "publisher": "McAfee"
+      },
+      "name": "McAfee",
+      "description": "Trial antivirus added by the PC maker.",
+      "ifRemoved": "Windows Security keeps protecting you. Keep it if you pay for McAfee.",
+      "category": "Security trials",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "norton",
+      "match": {
+        "program": "^Norton",
+        "publisher": "Gen Digital|NortonLifeLock|Symantec"
+      },
+      "name": "Norton",
+      "description": "Antivirus, often a trial added by the PC maker.",
+      "ifRemoved": "Windows Security keeps protecting you. Keep it if you pay for Norton.",
+      "category": "Security trials",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "expressvpn",
+      "match": {
+        "program": "^ExpressVPN"
+      },
+      "name": "ExpressVPN",
+      "description": "A VPN app, often a preinstalled trial.",
+      "ifRemoved": "Keep it if you pay for ExpressVPN.",
+      "category": "Promotions",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "booking",
+      "match": {
+        "program": "^Booking\\.com"
+      },
+      "name": "Booking.com",
+      "description": "A travel shortcut added by the PC maker.",
+      "ifRemoved": "Nothing; the website still works.",
+      "category": "Promotions",
+      "risk": "probablyJunk",
+      "selectNew": true,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "media-player",
+      "match": {
+        "store": "Microsoft.ZuneMusic"
+      },
+      "name": "Media Player",
+      "description": "Windows' music and video player.",
+      "ifRemoved": "Music and video files will need another app to open them.",
+      "category": "Media",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRFJ3PT"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "sticky-notes",
+      "match": {
+        "store": "Microsoft.MicrosoftStickyNotes"
+      },
+      "name": "Sticky Notes",
+      "description": "Quick notes on your desktop.",
+      "ifRemoved": "Notes are kept in your Microsoft account if you signed in.",
+      "category": "Productivity",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9NBLGGH4QGHW"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "clock",
+      "match": {
+        "store": "Microsoft.WindowsAlarms"
+      },
+      "name": "Clock",
+      "description": "Alarms, timers and Focus sessions.",
+      "ifRemoved": "Alarms and timers stop working.",
+      "category": "Productivity",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRFJ3PR"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "sound-recorder",
+      "match": {
+        "store": "Microsoft.WindowsSoundRecorder"
+      },
+      "name": "Sound Recorder",
+      "description": "Records audio from your microphone.",
+      "ifRemoved": "You'd need another app to record audio.",
+      "category": "Media",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRFHWKN"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "camera",
+      "match": {
+        "store": "Microsoft.WindowsCamera"
+      },
+      "name": "Camera",
+      "description": "Takes photos and videos with your webcam.",
+      "ifRemoved": "Video calls still work; only this app goes.",
+      "category": "Media",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRFJBBG"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "outlook-new",
+      "match": {
+        "store": "Microsoft.OutlookForWindows"
+      },
+      "name": "Outlook (new)",
+      "description": "Microsoft's new free email and calendar app.",
+      "ifRemoved": "Keep it if you read email here.",
+      "category": "Chat",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9NRX63209R7B"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "quick-assist",
+      "match": {
+        "store": "MicrosoftCorporationII.QuickAssist"
+      },
+      "name": "Quick Assist",
+      "description": "Lets someone you trust control your PC to help you.",
+      "ifRemoved": "Keep it if someone helps you with your PC remotely.",
+      "category": "Windows extras",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9P7BP5VNWKX5"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "paint",
+      "match": {
+        "store": "Microsoft.Paint"
+      },
+      "name": "Paint",
+      "description": "Simple drawing and image editing.",
+      "ifRemoved": "You'd need another app to edit pictures.",
+      "category": "Media",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9PCFS5B6T72H"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "photos",
+      "match": {
+        "store": "Microsoft.Windows.Photos"
+      },
+      "name": "Photos",
+      "description": "Views and edits your photos and videos.",
+      "ifRemoved": "Pictures will need another app to open them.",
+      "category": "Media",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRFJBH4"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "calculator",
+      "match": {
+        "store": "Microsoft.WindowsCalculator"
+      },
+      "name": "Calculator",
+      "description": "Windows' calculator.",
+      "ifRemoved": "You'd lose the calculator.",
+      "category": "Productivity",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRFHVN5"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "notepad",
+      "match": {
+        "store": "Microsoft.WindowsNotepad"
+      },
+      "name": "Notepad",
+      "description": "Simple text editor.",
+      "ifRemoved": "Text files will need another app to open them.",
+      "category": "Productivity",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9MSMLRH6LZF3"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "snipping-tool",
+      "match": {
+        "store": "Microsoft.ScreenSketch"
+      },
+      "name": "Snipping Tool",
+      "description": "Takes screenshots (Win+Shift+S).",
+      "ifRemoved": "The screenshot shortcut stops working.",
+      "category": "Productivity",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9MZ95KL8MR0L"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "terminal",
+      "match": {
+        "store": "Microsoft.WindowsTerminal"
+      },
+      "name": "Terminal",
+      "description": "A command-line window for advanced users.",
+      "ifRemoved": "Command Prompt still works without it.",
+      "category": "Productivity",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9N0DX20HK701"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "onenote",
+      "match": {
+        "store": "Microsoft.Office.OneNote"
+      },
+      "name": "OneNote",
+      "description": "Microsoft's note-taking app.",
+      "ifRemoved": "Notes stay in your Microsoft account.",
+      "category": "Productivity",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9WZDNCRFHVJL"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "xbox-app",
+      "match": {
+        "store": "Microsoft.GamingApp"
+      },
+      "name": "Xbox app",
+      "description": "Browse and play PC Game Pass games.",
+      "ifRemoved": "Keep it if you use Game Pass or buy PC games from Microsoft.",
+      "category": "Gaming",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9MV0B5HZVK9Z"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "xbox-old",
+      "match": {
+        "store": "Microsoft.XboxApp"
+      },
+      "name": "Xbox Console Companion",
+      "description": "Microsoft's old Xbox app.",
+      "ifRemoved": "Keep it if you use it with an Xbox console.",
+      "category": "Gaming",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "game-bar",
+      "match": {
+        "store": "Microsoft.XboxGamingOverlay"
+      },
+      "name": "Xbox Game Bar",
+      "description": "Overlay for recording clips and chatting while gaming (Win+G).",
+      "ifRemoved": "Clip recording and the Win+G overlay stop working.",
+      "category": "Gaming",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9NZKPSTSNW4P"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "xbox-speech",
+      "match": {
+        "store": "Microsoft.XboxSpeechToTextOverlay"
+      },
+      "name": "Xbox speech-to-text overlay",
+      "description": "Turns voice chat into text in some games.",
+      "ifRemoved": "Only affects games that use it.",
+      "category": "Gaming",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "xbox-tcui",
+      "match": {
+        "store": "Microsoft.Xbox.TCUI"
+      },
+      "name": "Xbox Live in-game screens",
+      "description": "Shows Xbox friends and profile screens inside some games.",
+      "ifRemoved": "Some games may show errors when opening Xbox screens.",
+      "category": "Gaming",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "widgets",
+      "match": {
+        "store": "MicrosoftWindows.Client.WebExperience"
+      },
+      "name": "Widgets",
+      "description": "The Widgets board with news and weather on the taskbar.",
+      "ifRemoved": "The Widgets button and board go away.",
+      "category": "Windows extras",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "reinstall": {
+        "storeId": "9MSSGKG348SP"
+      },
+      "source": "WinUtil"
+    },
+    {
+      "id": "crossdevice",
+      "match": {
+        "store": "MicrosoftWindows.CrossDevice"
+      },
+      "name": "Cross Device Experience",
+      "description": "Lets your phone work with File Explorer and Start.",
+      "ifRemoved": "Phone features in Explorer and Start stop working.",
+      "category": "Windows extras",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false,
+      "source": "WinUtil"
+    },
+    {
+      "id": "oem-store-dell",
+      "match": {
+        "store": "DellInc.*"
+      },
+      "name": "Dell app",
+      "description": "An app from the company that made your PC.",
+      "ifRemoved": "Some Dell apps handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-store-hp",
+      "match": {
+        "store": "AD2F1837.*"
+      },
+      "name": "HP app",
+      "description": "An app from the company that made your PC.",
+      "ifRemoved": "Some HP apps handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-store-lenovo",
+      "match": {
+        "store": "E046963F.*"
+      },
+      "name": "Lenovo app",
+      "description": "An app from the company that made your PC.",
+      "ifRemoved": "Some Lenovo apps handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-store-asus",
+      "match": {
+        "store": "B9ECED6F.*"
+      },
+      "name": "ASUS app",
+      "description": "An app from the company that made your PC.",
+      "ifRemoved": "Some ASUS apps handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-store-acer",
+      "match": {
+        "store": "AcerIncorporated.*"
+      },
+      "name": "Acer app",
+      "description": "An app from the company that made your PC.",
+      "ifRemoved": "Some Acer apps handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-store-msi",
+      "match": {
+        "store": "MSICo.Ltd.*"
+      },
+      "name": "MSI app",
+      "description": "An app from the company that made your PC.",
+      "ifRemoved": "Some MSI apps handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-store-samsung",
+      "match": {
+        "store": "SAMSUNGELECTRONICSCO.LTD.*"
+      },
+      "name": "Samsung app",
+      "description": "An app from the company that made your PC.",
+      "ifRemoved": "Some Samsung apps handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-program-dell",
+      "match": {
+        "program": "^(Dell|Alienware)"
+      },
+      "name": "Dell program",
+      "description": "A program from the company that made your PC.",
+      "ifRemoved": "Some Dell programs handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-program-hp",
+      "match": {
+        "program": "^(HP |HP$|Hewlett)"
+      },
+      "name": "HP program",
+      "description": "A program from the company that made your PC.",
+      "ifRemoved": "Some HP programs handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-program-lenovo",
+      "match": {
+        "program": "^Lenovo"
+      },
+      "name": "Lenovo program",
+      "description": "A program from the company that made your PC.",
+      "ifRemoved": "Some Lenovo programs handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-program-asus",
+      "match": {
+        "program": "^(ASUS|Armoury|MyASUS)"
+      },
+      "name": "ASUS program",
+      "description": "A program from the company that made your PC.",
+      "ifRemoved": "Some ASUS programs handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-program-acer",
+      "match": {
+        "program": "^Acer"
+      },
+      "name": "Acer program",
+      "description": "A program from the company that made your PC.",
+      "ifRemoved": "Some Acer programs handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-program-msi",
+      "match": {
+        "program": "^MSI "
+      },
+      "name": "MSI program",
+      "description": "A program from the company that made your PC.",
+      "ifRemoved": "Some MSI programs handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    },
+    {
+      "id": "oem-program-samsung",
+      "match": {
+        "program": "^Samsung"
+      },
+      "name": "Samsung program",
+      "description": "A program from the company that made your PC.",
+      "ifRemoved": "Some Samsung programs handle driver, BIOS or battery updates. Only remove it if you know you don't need it.",
+      "category": "PC maker",
+      "risk": "yourCall",
+      "selectNew": false,
+      "selectUsed": false
+    }
+  ]
+}

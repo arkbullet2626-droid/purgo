@@ -1,4 +1,5 @@
 using Purgo.Core;
+using Purgo.Core.Apps;
 using Purgo.Core.Changes;
 using Purgo.Core.Journal;
 using Purgo.Core.Logging;
@@ -31,7 +32,26 @@ public sealed class AppServices
             log);
 
         Journal = new ChangeJournal(paths.JournalDirectory, log);
-        Engine = new ChangeEngine(new ChangeHandlerSet([new RegistryValueHandler(Registry)]), Journal, log: log);
+        ProcessRunner = new ProcessRunner();
+        Winget = new Winget(ProcessRunner);
+        StoreApi = new WindowsStorePackageApi();
+        Engine = new ChangeEngine(
+            new ChangeHandlerSet([
+                new RegistryValueHandler(Registry),
+                new StorePackageHandler(StoreApi, Winget),
+                new ProgramHandler(Registry, ProcessRunner, Winget),
+            ]),
+            Journal,
+            guard: new ProtectedAppsGuard(),
+            log: log);
+        AppCatalog catalog;
+        try { catalog = AppCatalog.LoadEmbedded(); }
+        catch (Exception ex)
+        {
+            log.Error("The app list inside Purgo couldn't be read.", ex);
+            catalog = AppCatalog.Empty;
+        }
+        AppScanner = new AppScanner(StoreApi, new UninstallRegistryReader(Registry), catalog, log);
         RestorePoints = new RestorePointService(
             new WindowsSystemRestoreApi(Registry),
             Registry,
@@ -60,6 +80,10 @@ public sealed class AppServices
     public ChangeJournal Journal { get; }
     public ChangeEngine Engine { get; }
     public RestorePointService RestorePoints { get; }
+    public IProcessRunner ProcessRunner { get; }
+    public Winget Winget { get; }
+    public IStorePackageApi StoreApi { get; }
+    public AppScanner AppScanner { get; }
 
     /// <summary>True if %AppData%\Opifex\Purgo couldn't be created and we fell back to a temp folder.</summary>
     public bool UsingFallbackDataFolder { get; }

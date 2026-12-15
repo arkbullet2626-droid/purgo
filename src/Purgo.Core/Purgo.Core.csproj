@@ -6,6 +6,10 @@
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Catalogs ship inside the app (never downloaded). -->
+    <EmbeddedResource Include="..\..\catalog\apps.json" LogicalName="Purgo.Core.catalog.apps.json" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="Purgo.Tests" />
   </ItemGroup>
   <ItemGroup>

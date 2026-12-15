@@ -2,6 +2,29 @@
 
 All notable changes to Purgo are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.0-m2] - 2026-12-15
+
+Apps: find and remove preinstalled apps.
+
+### Added
+- Apps page: scans Microsoft Store apps and regular programs and sorts them into Safe to remove, Probably junk, Your call, Other apps and Protected.
+- Plain-English notes for 76 common preinstalled apps (Microsoft extras, games, trials, PC-maker tools), shipped inside Purgo.
+- "What kind of PC is this?": a new PC ticks Safe to remove and Probably junk; a PC you've been using ticks only Safe to remove. Your call and unknown apps are never ticked for you.
+- Store apps are removed for your account and Windows stops adding them for new accounts.
+- Programs are removed with their own uninstaller, one at a time; Purgo checks each one is really gone.
+- Undo reinstalls a removed app with winget when Purgo knows where it comes from; the preview says when an app can't be put back.
+- A hard-coded never-touch list (Store, App Installer, WebView2, Edge, Windows Security and Update, Xbox sign-in and Gaming Services, runtimes, codecs, drivers, typing and accessibility) that nothing can override.
+- CI: the Windows smoke test now scans apps, checks protected apps are never ticked and dry-runs the removal; every reinstall ID in the catalog is checked with winget.
+
+### Changed
+- If a removal fails halfway, Purgo doesn't reinstall anything by itself; that only happens when you ask in the Undo Center.
+
+## [0.3.0-m1b] - 2026-12-15
+
+### Changed
+- New purple look with bubble icons and a new app icon.
+- System Protection is no longer shown or offered. Purgo makes a restore point quietly only if System Protection is already on.
+
 ## [0.2.0-m1] - 2026-12-08
 
 The safety engine. Purgo still doesn't clean anything; the only changes it can make are two harmless test values.

@@ -38,12 +38,7 @@ public sealed partial class MainWindow : Window
     public static IReadOnlyList<NavItem> NavItems { get; } =
     [
         new("home", "Home", "\uE80F", "#9D85FF", typeof(HomePage)),
-        new("apps", "Apps", "\uE71D", "#2DD4BF", typeof(PlaceholderPage),
-            "Find and remove apps that came preinstalled and that you don't use.", "M2",
-            ["Scans Store apps and regular programs on this PC",
-             "Labels each one: Safe to remove, Probably junk, Your call or Protected",
-             "Shows exactly what will be removed before anything happens",
-             "Can reinstall what you removed"]),
+        new("apps", "Apps", "\uE71D", "#2DD4BF", typeof(AppsPage)),
         new("privacy", "Privacy", "\uE72E", "#7C9CFF", typeof(PlaceholderPage),
             "Turn off tracking, ads and suggestions built into Windows.", "M3",
             ["Diagnostic data, advertising ID, tailored experiences",
@@ -127,6 +122,9 @@ public sealed partial class MainWindow : Window
         if (ContentFrame.Content is Page page)
             page.Tag = item.Key;
     }
+
+    /// <summary>The page on screen now (used by the smoke test).</summary>
+    public Page? CurrentPage => ContentFrame.Content as Page;
 
     /// <summary>Lets other pages jump to a section (e.g. Home → Settings).</summary>
     public void NavigateTo(string key)

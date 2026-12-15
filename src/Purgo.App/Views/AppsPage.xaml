@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Purgo.App.Views.AppsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Purgo.App.Controls"
+    xmlns:vm="using:Purgo.App.ViewModels"
+    Background="Transparent">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto">
+            <StackPanel Padding="40,32,40,24" Spacing="20" MaxWidth="1040" HorizontalAlignment="Stretch">
+                <StackPanel Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                        <controls:BubbleIcon Glyph="&#xE71D;" ColorHex="#2DD4BF" Size="44" />
+                        <TextBlock Text="Apps" Style="{StaticResource PageTitleTextStyle}" VerticalAlignment="Center"
+                                   AutomationProperties.HeadingLevel="Level1" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource SecondaryTextStyle}"
+                               Text="Find apps that came with your PC and that you don't use, and remove them. You'll see exactly what will happen before anything changes, and you can bring apps back from the Undo Center." />
+                </StackPanel>
+
+                <!-- Scan card -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <Grid ColumnSpacing="16" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="4" VerticalAlignment="Center">
+                            <TextBlock Text="Look at the apps on this PC" Style="{StaticResource SectionTitleTextStyle}"
+                                       Visibility="{x:Bind ViewModel.NotScanned, Mode=OneWay}" />
+                            <TextBlock Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap"
+                                       Text="Scanning only reads your app list. Nothing is changed."
+                                       Visibility="{x:Bind ViewModel.NotScanned, Mode=OneWay}" />
+                            <TextBlock Text="{x:Bind ViewModel.StatusText, Mode=OneWay}" Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <ProgressRing IsActive="{x:Bind ViewModel.IsScanning, Mode=OneWay}" Width="22" Height="22"
+                                          AutomationProperties.Name="Scanning apps" />
+                            <Button x:Name="ScanButton" Content="Scan apps" Style="{StaticResource PrimaryButtonStyle}" Click="Scan_Click" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <InfoBar IsOpen="{x:Bind ViewModel.HasProblem, Mode=OneWay}" Severity="Warning" IsClosable="False"
+                         Title="Part of the scan didn't work" Message="{x:Bind ViewModel.ProblemText, Mode=OneWay}" />
+
+                <!-- Preset + search -->
+                <Border Style="{StaticResource CardBorderStyle}" Visibility="{x:Bind ViewModel.HasScanned, Mode=OneWay}">
+                    <StackPanel Spacing="14">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="What kind of PC is this?" Style="{StaticResource SectionTitleTextStyle}"
+                                       AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap"
+                                       Text="This decides which apps Purgo ticks for you. You can change any tick yourself." />
+                        </StackPanel>
+                        <RadioButtons x:Name="PresetButtons" MaxColumns="2" SelectionChanged="Preset_SelectionChanged"
+                                      AutomationProperties.Name="What kind of PC is this">
+                            <RadioButton Content="A new PC: tick Safe to remove and Probably junk" />
+                            <RadioButton Content="A PC I've been using: tick only Safe to remove" />
+                        </RadioButtons>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="SearchBox" PlaceholderText="Search by name or maker"
+                                     Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="Search apps" />
+                            <Button Grid.Column="1" Content="Untick everything" Style="{StaticResource SecondaryButtonStyle}" Click="SelectNone_Click" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Groups -->
+                <ItemsControl ItemsSource="{x:Bind ViewModel.Groups}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AppGroup">
+                            <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,0,0,12"
+                                      Visibility="{x:Bind IsVisible, Mode=OneWay}" IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                                      Background="{ThemeResource PurgoCardBrush}" BorderBrush="{ThemeResource PurgoBorderBrush}"
+                                      CornerRadius="18" AutomationProperties.Name="{x:Bind Title}">
+                                <Expander.Header>
+                                    <Grid ColumnSpacing="14" Padding="0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <controls:BubbleIcon Glyph="{x:Bind Glyph}" ColorHex="{x:Bind ColorHex}" Size="34" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                                <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" FontSize="15"
+                                                           AutomationProperties.HeadingLevel="Level2" />
+                                                <TextBlock Text="{x:Bind CountText, Mode=OneWay}" Style="{StaticResource SecondaryTextStyle}" FontSize="12"
+                                                           VerticalAlignment="Center" />
+                                            </StackPanel>
+                                            <TextBlock Text="{x:Bind Explanation}" Style="{StaticResource SecondaryTextStyle}" FontSize="12" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
+                                                    Visibility="{x:Bind CanSelectAll}">
+                                            <Button Content="Tick all" Style="{StaticResource SecondaryButtonStyle}" Click="GroupAll_Click" />
+                                            <Button Content="Untick all" Style="{StaticResource SecondaryButtonStyle}" Click="GroupNone_Click" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Expander.Header>
+                                <ItemsControl ItemsSource="{x:Bind Rows}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:AppRow">
+                                            <Border Style="{StaticResource InnerPanelBorderStyle}" Margin="0,0,0,8"
+                                                    Visibility="{x:Bind IsVisible, Mode=OneWay}">
+                                                <Grid ColumnSpacing="12">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <CheckBox IsChecked="{x:Bind IsSelected, Mode=OneWay}" IsEnabled="{x:Bind CanSelect}"
+                                                              Click="Row_Click" MinWidth="0" VerticalAlignment="Top" Margin="0,2,0,0"
+                                                              AutomationProperties.Name="{x:Bind AutomationName}" />
+                                                    <StackPanel Grid.Column="1" Spacing="3">
+                                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{x:Bind Description}" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{x:Bind IfRemoved}" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap"
+                                                                   FontStyle="Italic" />
+                                                        <TextBlock Text="{x:Bind Facts}" Style="{StaticResource SecondaryTextStyle}" FontSize="12" TextWrapping="Wrap" />
+                                                    </StackPanel>
+                                                    <Border Grid.Column="2" VerticalAlignment="Top" CornerRadius="12" Padding="10,3"
+                                                            BorderThickness="1" BorderBrush="{ThemeResource PurgoBorderBrush}"
+                                                            Background="{ThemeResource PurgoPanelBrush}">
+                                                        <TextBlock Text="{x:Bind RiskText}" FontSize="12" Foreground="{ThemeResource PurgoSubtleTextBrush}" />
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Expander>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Action bar, always visible after a scan -->
+        <Border Grid.Row="1" Background="{ThemeResource PurgoPanelBrush}" BorderBrush="{ThemeResource PurgoBorderBrush}"
+                BorderThickness="0,1,0,0" Padding="40,14" Visibility="{x:Bind ViewModel.HasScanned, Mode=OneWay}">
+            <Grid MaxWidth="1040" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind ViewModel.SelectionText, Mode=OneWay}" Style="{StaticResource BodyTextStyle}"
+                           VerticalAlignment="Center" TextWrapping="Wrap" />
+                <Button Grid.Column="1" x:Name="RemoveButton" Content="Remove picked apps…" Style="{StaticResource PrimaryButtonStyle}"
+                        IsEnabled="{x:Bind ViewModel.CanRemove, Mode=OneWay}" Click="Remove_Click" />
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
