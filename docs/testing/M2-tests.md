@@ -30,7 +30,7 @@ If anything fails: screenshot, plus the newest log from Settings > Open logs fol
     The summary says the changes "would have been made". The apps are all still in the Start menu. Turn Dry run **off**.
 
 ## Real removal of one app and putting it back
-Pick **one** app you don't care about that says "can be reinstalled from the Undo Center", ideally **Microsoft News**, **Weather** or **Solitaire**.
+Pick **one** app you don't care about that says "can be reinstalled from the Undo Center", ideally **Microsoft News**, **Weather** or **Feedback Hub**.
 
 14. Untick everything, tick only that app, **Remove picked apps…** > confirm in the preview.
     It finishes in a few seconds with "1 change(s) made." The page scans again and the app is gone from the list and from the Start menu.
