@@ -116,7 +116,7 @@ jobs:
             out/*.exe
             out/*.zip
             out/SHA256SUMS.txt
-          retention-days: 30
+          retention-days: 7
 
   release:
     name: GitHub Release
