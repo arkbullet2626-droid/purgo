@@ -109,7 +109,27 @@ jobs:
             "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
           } | Set-Content out/SHA256SUMS.txt
 
+      # Latest installer also goes to the "builds" branch (one copy, replaced each time). Private-repo artifact
+      # storage is small, and this gives a stable download link: github.com/<owner>/purgo/tree/builds
+      - name: Publish installer to builds branch
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        run: |
+          Get-ChildItem out -File | Format-Table Name, Length
+          $dest = "$env:RUNNER_TEMP\builds"
+          git clone --quiet --no-checkout "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $dest
+          Push-Location $dest
+          git checkout --quiet --orphan builds
+          git rm -rf --quiet . 2>$null
+          Copy-Item "$env:GITHUB_WORKSPACE\out\*.exe" .
+          Copy-Item "$env:GITHUB_WORKSPACE\out\SHA256SUMS.txt" .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit --quiet -m "Build ${{ steps.version.outputs.label }} (${{ github.sha }})"
+          git push --quiet --force origin builds
+          Pop-Location
+
       - uses: actions/upload-artifact@v5
+        continue-on-error: true   # artifact quota on private repos is small; the builds branch has the installer
         with:
           name: Purgo-${{ steps.version.outputs.label }}
           path: |
