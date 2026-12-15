@@ -37,31 +37,31 @@ public sealed partial class MainWindow : Window
 
     public static IReadOnlyList<NavItem> NavItems { get; } =
     [
-        new("home", "Home", "\uE80F", typeof(HomePage)),
-        new("apps", "Apps", "\uE71D", typeof(PlaceholderPage),
+        new("home", "Home", "\uE80F", "#9D85FF", typeof(HomePage)),
+        new("apps", "Apps", "\uE71D", "#2DD4BF", typeof(PlaceholderPage),
             "Find and remove apps that came preinstalled and that you don't use.", "M2",
             ["Scans Store apps and regular programs on this PC",
              "Labels each one: Safe to remove, Probably junk, Your call or Protected",
              "Shows exactly what will be removed before anything happens",
              "Can reinstall what you removed"]),
-        new("privacy", "Privacy", "\uE72E", typeof(PlaceholderPage),
+        new("privacy", "Privacy", "\uE72E", "#7C9CFF", typeof(PlaceholderPage),
             "Turn off tracking, ads and suggestions built into Windows.", "M3",
             ["Diagnostic data, advertising ID, tailored experiences",
              "Start menu ads, lock screen tips, Bing results in Start search",
              "Activity history, Copilot and Recall where your PC has them",
              "Every setting can be put back exactly how it was"]),
-        new("startup", "Startup", "\uE7E8", typeof(PlaceholderPage),
+        new("startup", "Startup", "\uE7E8", "#F5A524", typeof(PlaceholderPage),
             "Choose which apps start when you sign in, so your PC starts faster.", "M4",
             ["Lists everything that launches at sign-in",
              "Turns items off the same way Task Manager does, so nothing is deleted",
              "Plain-English hints for well-known apps"]),
-        new("freshpc", "Fresh PC", "\uE896", typeof(PlaceholderPage),
+        new("freshpc", "Fresh PC", "\uE896", "#5EE08A", typeof(PlaceholderPage),
             "Install popular free apps in one go on a new PC.", "M5",
             ["Browsers, chat, game launchers, media and handy utilities",
              "Installs through Windows Package Manager (winget), Microsoft's own installer",
              "Shows progress and clear errors for each app"]),
-        new("undo", "Undo Center", "\uE7A7", typeof(UndoCenterPage)),
-        new("settings", "Settings", "\uE713", typeof(SettingsPage)),
+        new("undo", "Undo Center", "\uE7A7", "#FF7A66", typeof(UndoCenterPage)),
+        new("settings", "Settings", "\uE713", "#B9B2CC", typeof(SettingsPage)),
     ];
 
     private void ConfigureTitleBar()
@@ -73,12 +73,12 @@ public sealed partial class MainWindow : Window
         tb.PreferredHeightOption = TitleBarHeightOption.Tall;
         tb.ButtonBackgroundColor = Colors.Transparent;
         tb.ButtonInactiveBackgroundColor = Colors.Transparent;
-        tb.ButtonForegroundColor = Color.FromArgb(0xFF, 0xF2, 0xEB, 0xDD);
-        tb.ButtonInactiveForegroundColor = Color.FromArgb(0xFF, 0xA3, 0x96, 0x7E);
-        tb.ButtonHoverBackgroundColor = Color.FromArgb(0xFF, 0x2E, 0x26, 0x17);
-        tb.ButtonHoverForegroundColor = Color.FromArgb(0xFF, 0xF2, 0xEB, 0xDD);
-        tb.ButtonPressedBackgroundColor = Color.FromArgb(0xFF, 0x1C, 0x17, 0x0F);
-        tb.ButtonPressedForegroundColor = Color.FromArgb(0xFF, 0xF2, 0xEB, 0xDD);
+        tb.ButtonForegroundColor = Color.FromArgb(0xFF, 0xEF, 0xEB, 0xF7);
+        tb.ButtonInactiveForegroundColor = Color.FromArgb(0xFF, 0xA3, 0x9C, 0xB8);
+        tb.ButtonHoverBackgroundColor = Color.FromArgb(0xFF, 0x2E, 0x25, 0x41);
+        tb.ButtonHoverForegroundColor = Color.FromArgb(0xFF, 0xEF, 0xEB, 0xF7);
+        tb.ButtonPressedBackgroundColor = Color.FromArgb(0xFF, 0x1E, 0x18, 0x29);
+        tb.ButtonPressedForegroundColor = Color.FromArgb(0xFF, 0xEF, 0xEB, 0xF7);
 
         AppWindow.Title = "Purgo";
         try
@@ -142,6 +142,12 @@ public sealed partial class MainWindow : Window
     {
         if (_welcomeChecked) return;
         _welcomeChecked = true;
+
+        if (SmokeTest.IsActive)
+        {
+            await SmokeTest.RunAsync(this, RootGrid);
+            return;
+        }
 
         var services = App.Services;
         if (services.Settings.WelcomeShown) return;

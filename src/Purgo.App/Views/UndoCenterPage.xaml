@@ -3,13 +3,17 @@
     x:Class="Purgo.App.Views.UndoCenterPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Purgo.App.Controls"
     xmlns:vm="using:Purgo.App.ViewModels"
     Background="Transparent">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Padding="40,32,40,40" Spacing="20" MaxWidth="1040" HorizontalAlignment="Stretch">
             <StackPanel Spacing="6">
-                <TextBlock Text="Undo Center" Style="{StaticResource PageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
+                <StackPanel Orientation="Horizontal" Spacing="14">
+                <controls:BubbleIcon Glyph="&#xE7A7;" ColorHex="#FF7A66" Size="44" />
+                <TextBlock Text="Undo Center" Style="{StaticResource PageTitleTextStyle}" VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level1" />
+            </StackPanel>
                 <TextBlock Style="{StaticResource SecondaryTextStyle}"
                            Text="Everything Purgo has changed on this PC, newest first. You can put back one change, a whole session, or everything." />
             </StackPanel>
@@ -35,8 +39,8 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:SessionItem">
                         <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,0,0,12"
-                                  Background="{ThemeResource OpifexCardBrush}" BorderBrush="{ThemeResource OpifexBorderBrush}"
-                                  CornerRadius="12" AutomationProperties.Name="{x:Bind Title}">
+                                  Background="{ThemeResource PurgoCardBrush}" BorderBrush="{ThemeResource PurgoBorderBrush}"
+                                  CornerRadius="18" AutomationProperties.Name="{x:Bind Title}">
                             <Expander.Header>
                                 <Grid ColumnSpacing="16" Padding="0,10">
                                     <Grid.ColumnDefinitions>
@@ -69,7 +73,7 @@
                                                                FontFamily="Consolas" IsTextSelectionEnabled="True" />
                                                     <TextBlock Text="{x:Bind Problem}" Visibility="{x:Bind HasProblem}"
                                                                Style="{StaticResource BodyTextStyle}" FontSize="12"
-                                                               Foreground="{ThemeResource OpifexDeepOrangeBrush}" />
+                                                               Foreground="{ThemeResource PurgoCoralBrush}" />
                                                 </StackPanel>
                                                 <Button Grid.Column="1" Content="Undo" VerticalAlignment="Center"
                                                         Style="{StaticResource SecondaryButtonStyle}"

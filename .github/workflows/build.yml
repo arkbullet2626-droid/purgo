@@ -37,6 +37,8 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: windows-latest
     timeout-minutes: 30
+    permissions:
+      contents: write   # only to publish smoke-test screenshots to the ci-screenshots branch
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-dotnet@v5
@@ -55,6 +57,36 @@ jobs:
 
       - name: Publish app (self-contained, x64)
         run: dotnet publish src/Purgo.App/Purgo.App.csproj -c Release -r win-x64 -p:Platform=x64 -o out/Purgo
+
+      # Smoke test on this Windows VM: opens every page, screenshots it, runs the harmless safety test
+      # (two test registry values Purgo owns), undoes it and checks everything went back.
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          $out = "$PWD\smoke"
+          $p = Start-Process -FilePath "out\Purgo\Purgo.exe" -ArgumentList "--smoke-test", "`"$out`"" -PassThru
+          if (-not $p.WaitForExit(240000)) { $p.Kill(); Write-Error "Smoke test timed out" }
+          Get-ChildItem "$env:APPDATA\Opifex\Purgo\logs" -ErrorAction SilentlyContinue | Copy-Item -Destination $out
+          if (-not (Test-Path "$out\results.json")) { Write-Error "No results.json"; exit 1 }
+          Get-Content "$out\results.json"
+          $r = Get-Content "$out\results.json" | ConvertFrom-Json
+          if (-not $r.passed) { Write-Error "Smoke test failed"; exit 1 }
+
+      - name: Publish smoke screenshots
+        if: always() && github.event_name != 'pull_request'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path smoke)) { exit 0 }
+          $dest = "$env:RUNNER_TEMP\shots"
+          git clone --quiet --no-checkout "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $dest
+          Push-Location $dest
+          git checkout --quiet --orphan ci-screenshots
+          git rm -rf --quiet . 2>$null
+          Copy-Item "$env:GITHUB_WORKSPACE\smoke\*" .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit --quiet -m "Smoke test ${{ github.sha }}"
+          git push --quiet --force origin ci-screenshots
+          Pop-Location
 
       - name: Portable zip
         shell: pwsh

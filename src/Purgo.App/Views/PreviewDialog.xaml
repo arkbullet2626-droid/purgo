@@ -27,7 +27,7 @@
                                 <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
                                 <TextBlock Text="{x:Bind Description}" Style="{StaticResource SecondaryTextStyle}" />
                                 <TextBlock Text="{x:Bind CannotUndoReason}" Visibility="{x:Bind local:PreviewDialog.NotUndoableVisibility(CanUndo)}"
-                                           Style="{StaticResource BodyTextStyle}" Foreground="{ThemeResource OpifexDeepOrangeBrush}" />
+                                           Style="{StaticResource BodyTextStyle}" Foreground="{ThemeResource PurgoCoralBrush}" />
                             </StackPanel>
                         </Border>
                     </DataTemplate>

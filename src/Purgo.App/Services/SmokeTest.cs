@@ -1,0 +1,123 @@
+using System.Runtime.InteropServices.WindowsRuntime;
+using System.Text.Json;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Media.Imaging;
+using Purgo.Core.Changes;
+using Purgo.Core.Journal;
+using Purgo.Core.Logging;
+using Purgo.Core.Platform;
+using Windows.Graphics.Imaging;
+using Windows.Storage.Streams;
+
+namespace Purgo.App.Services;
+
+/// <summary>
+/// Automated check used by CI on a Windows virtual machine:  Purgo.exe --smoke-test &lt;folder&gt;
+/// Opens every page and saves a screenshot, runs the harmless safety test for real (no dialogs),
+/// checks the registry values appeared, undoes the session, checks they're gone, writes results.json and exits.
+/// Only ever touches Purgo's own test values (see <see cref="SafetyTest"/>).
+/// </summary>
+public static class SmokeTest
+{
+    public static string? OutputFolder { get; private set; }
+    public static bool IsActive => OutputFolder is not null;
+
+    /// <summary>Reads --smoke-test &lt;folder&gt; from the command line.</summary>
+    public static void ParseArgs(string[] args)
+    {
+        var i = Array.FindIndex(args, a => string.Equals(a, "--smoke-test", StringComparison.OrdinalIgnoreCase));
+        if (i < 0) return;
+        OutputFolder = i + 1 < args.Length ? Path.GetFullPath(args[i + 1]) : Path.Combine(AppContext.BaseDirectory, "smoke");
+        Directory.CreateDirectory(OutputFolder);
+    }
+
+    public static async Task RunAsync(MainWindow window, UIElement root)
+    {
+        var services = App.Services;
+        var results = new List<object>();
+        var ok = true;
+
+        void Check(string name, bool passed, string? detail = null)
+        {
+            ok &= passed;
+            results.Add(new { name, passed, detail });
+            services.Log.Info($"[smoke] {(passed ? "PASS" : "FAIL")} {name} {detail}");
+        }
+
+        try
+        {
+            await Task.Delay(1500);
+            foreach (var item in MainWindow.NavItems)
+            {
+                window.NavigateTo(item.Key);
+                await Task.Delay(item.Key == "home" ? 2500 : 1200);
+                var file = await CaptureAsync(root, $"page-{item.Key}.png");
+                Check($"page {item.Label} renders", file is not null);
+            }
+
+            // Real safety test, no dialogs.
+            var restore = await Task.Run(() => services.RestorePoints.IsProtectionEnabled()
+                ? services.RestorePoints.Create("Purgo: smoke test")
+                : new RestorePointRecord { Message = "System Protection is off (normal on Windows Server)." });
+            Check("restore point step completes", true, restore.Created ? $"created #{restore.SequenceNumber}" : restore.Message);
+
+            var session = await Task.Run(() => services.Engine.Apply(SafetyTest.Plan(),
+                new ApplyOptions("Safety test (smoke)", false, 0, AppInfo.Version), restore));
+            Check("safety test applied", session.Entries.All(e => e.Status == EntryStatus.Applied),
+                string.Join(", ", session.Entries.Select(e => e.Status)));
+            Check("HKCU test value exists", services.Registry.GetInt(RegistryRoot.CurrentUser, SafetyTest.UserKey, SafetyTest.ValueName) == 1);
+            Check("HKLM test value exists", services.Registry.GetInt(RegistryRoot.LocalMachine, SafetyTest.MachineKey, SafetyTest.ValueName) == 1);
+            Check("journal saved", services.Journal.Load(session.Id) is not null);
+
+            window.NavigateTo("settings");
+            window.NavigateTo("undo");
+            await Task.Delay(1500);
+            await CaptureAsync(root, "page-undo-after-apply.png");
+
+            var undo = await Task.Run(() => services.Engine.UndoSession(session.Id));
+            Check("undo session", undo.AllOk && undo.Undone == 2, $"undone={undo.Undone} failed={undo.Failed}");
+            Check("HKCU test key removed", !services.Registry.KeyExists(RegistryRoot.CurrentUser, SafetyTest.UserKey));
+            Check("HKLM test key removed", !services.Registry.KeyExists(RegistryRoot.LocalMachine, SafetyTest.MachineKey));
+
+            window.NavigateTo("home");
+            window.NavigateTo("undo");
+            await Task.Delay(1500);
+            await CaptureAsync(root, "page-undo-after-undo.png");
+        }
+        catch (Exception ex)
+        {
+            Check("smoke test ran without crashing", false, ex.ToString());
+        }
+
+        var json = JsonSerializer.Serialize(new { passed = ok, version = AppInfo.Version, results },
+            new JsonSerializerOptions { WriteIndented = true });
+        await File.WriteAllTextAsync(Path.Combine(OutputFolder!, "results.json"), json);
+        services.Log.Info($"[smoke] finished, passed={ok}");
+        Application.Current.Exit();
+    }
+
+    private static async Task<string?> CaptureAsync(UIElement element, string name)
+    {
+        try
+        {
+            var rtb = new RenderTargetBitmap();
+            await rtb.RenderAsync(element);
+            var pixels = (await rtb.GetPixelsAsync()).ToArray();
+            using var stream = new InMemoryRandomAccessStream();
+            var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, stream);
+            encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied,
+                (uint)rtb.PixelWidth, (uint)rtb.PixelHeight, 96, 96, pixels);
+            await encoder.FlushAsync();
+            stream.Seek(0);
+            var path = Path.Combine(OutputFolder!, name);
+            await using (var fs = File.Create(path))
+                await stream.AsStreamForRead().CopyToAsync(fs);
+            return path;
+        }
+        catch (Exception ex)
+        {
+            App.Services.Log.Error($"[smoke] screenshot {name} failed.", ex);
+            return null;
+        }
+    }
+}

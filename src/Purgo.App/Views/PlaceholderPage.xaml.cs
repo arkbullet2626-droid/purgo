@@ -15,6 +15,8 @@ public sealed partial class PlaceholderPage : Page
         if (e.Parameter is not NavItem item) return;
 
         TitleText.Text = item.Label;
+        TitleBubble.Glyph = item.Glyph;
+        TitleBubble.ColorHex = item.Color;
         DescriptionText.Text = item.Description;
         ComingInText.Text = item.ComingIn is null ? "Coming soon" : $"Coming in {item.ComingIn}";
         PlansList.ItemsSource = item.Plans ?? [];

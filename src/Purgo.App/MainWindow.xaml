@@ -4,22 +4,23 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:Purgo.App.ViewModels"
+    xmlns:controls="using:Purgo.App.Controls"
     Title="Purgo">
 
-    <Grid x:Name="RootGrid" Background="{ThemeResource OpifexBackgroundBrush}">
+    <Grid x:Name="RootGrid" Background="{ThemeResource PurgoBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="48" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
         <!-- Custom title bar. Windows still draws minimise / maximise / close on the right (keeps Snap Layouts working). -->
-        <Grid x:Name="AppTitleBar" Grid.Row="0" Background="{ThemeResource OpifexBackgroundBrush}">
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Background="{ThemeResource PurgoBackgroundBrush}">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0" Spacing="10">
-                <Image Source="ms-appx:///Assets/Purgo-64.png" Width="20" Height="20" AutomationProperties.AccessibilityView="Raw" />
+                <Image Source="ms-appx:///Assets/Purgo-64.png" Width="22" Height="22" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock Text="Purgo" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"
-                           Foreground="{ThemeResource OpifexCreamBrush}" />
+                           Foreground="{ThemeResource PurgoTextBrush}" />
                 <TextBlock Text="by Opifex Studios" FontSize="12" VerticalAlignment="Center"
-                           Foreground="{ThemeResource OpifexSecondaryTextBrush}" />
+                           Foreground="{ThemeResource PurgoSubtleTextBrush}" />
             </StackPanel>
         </Grid>
 
@@ -43,28 +44,28 @@
                           SelectionChanged="NavList_SelectionChanged"
                           AutomationProperties.Name="Main sections">
                     <ListView.Resources>
-                        <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#15110B" />
-                        <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#1C170F" />
-                        <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#1C170F" />
-                        <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#241D13" />
-                        <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#2E2617" />
-                        <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#F2B544" />
-                        <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOverBrush" Color="#F2B544" />
-                        <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPressedBrush" Color="#F2B544" />
+                        <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#16121F" />
+                        <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#1E1829" />
+                        <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#1E1829" />
+                        <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#251E34" />
+                        <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#2E2541" />
+                        <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#9D85FF" />
+                        <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOverBrush" Color="#9D85FF" />
+                        <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPressedBrush" Color="#9D85FF" />
                     </ListView.Resources>
                     <ListView.ItemContainerStyle>
                         <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
-                            <Setter Property="MinHeight" Value="44" />
+                            <Setter Property="MinHeight" Value="48" />
                             <Setter Property="Margin" Value="0,2" />
-                            <Setter Property="CornerRadius" Value="8" />
+                            <Setter Property="CornerRadius" Value="24" />
                         </Style>
                     </ListView.ItemContainerStyle>
                     <ListView.ItemTemplate>
                         <DataTemplate x:DataType="vm:NavItem">
-                            <StackPanel Orientation="Horizontal" Spacing="14" AutomationProperties.Name="{x:Bind Label}">
-                                <FontIcon Glyph="{x:Bind Glyph}" FontSize="16" Foreground="{ThemeResource OpifexCreamBrush}" />
+                            <StackPanel Orientation="Horizontal" Spacing="12" AutomationProperties.Name="{x:Bind Label}">
+                                <controls:BubbleIcon Glyph="{x:Bind Glyph}" ColorHex="{x:Bind Color}" Size="32" />
                                 <TextBlock Text="{x:Bind Label}" FontSize="14" VerticalAlignment="Center"
-                                           Foreground="{ThemeResource OpifexCreamBrush}" />
+                                           Foreground="{ThemeResource PurgoTextBrush}" />
                             </StackPanel>
                         </DataTemplate>
                     </ListView.ItemTemplate>
@@ -82,24 +83,24 @@
                             AutomationProperties.Name="Join the Opifex Studios Discord">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <Viewbox Width="20" Height="20">
-                                <Path Fill="{ThemeResource OpifexSecondaryTextBrush}" Width="24" Height="24"
+                                <Path Fill="{ThemeResource PurgoSubtleTextBrush}" Width="24" Height="24"
                                       Data="M 20.317 4.3698 a 19.7913 19.7913 0 0 0 -4.8851 -1.5152 a 0.0741 0.0741 0 0 0 -0.0785 0.0371 c -0.211 0.3753 -0.4447 0.8648 -0.6083 1.2495 c -1.8447 -0.2762 -3.68 -0.2762 -5.4868 0 c -0.1636 -0.3933 -0.4058 -0.8742 -0.6177 -1.2495 a 0.077 0.077 0 0 0 -0.0785 -0.037 a 19.7363 19.7363 0 0 0 -4.8852 1.515 a 0.0699 0.0699 0 0 0 -0.0321 0.0277 C 0.5334 9.0458 -0.319 13.5799 0.0992 18.0578 a 0.0824 0.0824 0 0 0 0.0312 0.0561 c 2.0528 1.5076 4.0413 2.4228 5.9929 3.0294 a 0.0777 0.0777 0 0 0 0.0842 -0.0276 c 0.4616 -0.6304 0.8731 -1.2952 1.226 -1.9942 a 0.076 0.076 0 0 0 -0.0416 -0.1057 c -0.6528 -0.2476 -1.2743 -0.5495 -1.8722 -0.8923 a 0.077 0.077 0 0 1 -0.0076 -0.1277 c 0.1258 -0.0943 0.2517 -0.1923 0.3718 -0.2914 a 0.0743 0.0743 0 0 1 0.0776 -0.0105 c 3.9278 1.7933 8.18 1.7933 12.0614 0 a 0.0739 0.0739 0 0 1 0.0785 0.0095 c 0.1202 0.099 0.246 0.1981 0.3728 0.2924 a 0.077 0.077 0 0 1 -0.0066 0.1276 a 12.2986 12.2986 0 0 1 -1.873 0.8914 a 0.0766 0.0766 0 0 0 -0.0407 0.1067 c 0.3604 0.698 0.7719 1.3628 1.225 1.9932 a 0.076 0.076 0 0 0 0.0842 0.0286 c 1.961 -0.6067 3.9495 -1.5219 6.0023 -3.0294 a 0.077 0.077 0 0 0 0.0313 -0.0552 c 0.5004 -5.177 -0.8382 -9.6739 -3.5485 -13.6604 a 0.061 0.061 0 0 0 -0.0312 -0.0286 z M 8.02 15.3312 c -1.1825 0 -2.1569 -1.0857 -2.1569 -2.419 c 0 -1.3332 0.9555 -2.4189 2.157 -2.4189 c 1.2108 0 2.1757 1.0952 2.1568 2.419 c 0 1.3332 -0.9555 2.4189 -2.1569 2.4189 z m 7.9748 0 c -1.1825 0 -2.1569 -1.0857 -2.1569 -2.419 c 0 -1.3332 0.9554 -2.4189 2.1569 -2.4189 c 1.2108 0 2.1757 1.0952 2.1568 2.419 c 0 1.3332 -0.946 2.4189 -2.1568 2.4189 Z" />
                             </Viewbox>
                             <TextBlock Text="Discord" FontSize="13" VerticalAlignment="Center"
-                                       Foreground="{ThemeResource OpifexSecondaryTextBrush}" />
+                                       Foreground="{ThemeResource PurgoSubtleTextBrush}" />
                         </StackPanel>
                     </Button>
                     <TextBlock x:Name="VersionText" FontSize="11" Margin="8,0,0,0"
-                               Foreground="{ThemeResource OpifexSecondaryTextBrush}" />
+                               Foreground="{ThemeResource PurgoSubtleTextBrush}" />
                 </StackPanel>
             </Grid>
 
             <!-- Page area -->
             <Border Grid.Column="1"
-                    Background="{ThemeResource OpifexBackgroundBrush}"
-                    BorderBrush="{ThemeResource OpifexBorderBrush}"
+                    Background="{ThemeResource PurgoBackgroundBrush}"
+                    BorderBrush="{ThemeResource PurgoBorderBrush}"
                     BorderThickness="1,1,0,0"
-                    CornerRadius="12,0,0,0">
+                    CornerRadius="18,0,0,0">
                 <Frame x:Name="ContentFrame" />
             </Border>
         </Grid>

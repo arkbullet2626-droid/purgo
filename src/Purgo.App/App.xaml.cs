@@ -11,6 +11,7 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        SmokeTest.ParseArgs(Environment.GetCommandLineArgs());
         Services = AppServices.Create();
         Services.Log.Info($"Purgo {AppInfo.DisplayVersion} starting.");
 
