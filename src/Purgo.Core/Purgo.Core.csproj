@@ -8,6 +8,7 @@
   <ItemGroup>
     <!-- Catalogs ship inside the app (never downloaded). -->
     <EmbeddedResource Include="..\..\catalog\apps.json" LogicalName="Purgo.Core.catalog.apps.json" />
+    <EmbeddedResource Include="..\..\catalog\tweaks.json" LogicalName="Purgo.Core.catalog.tweaks.json" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Purgo.Tests" />

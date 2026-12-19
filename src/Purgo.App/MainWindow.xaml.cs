@@ -39,12 +39,7 @@ public sealed partial class MainWindow : Window
     [
         new("home", "Home", "\uE80F", "#9D85FF", typeof(HomePage)),
         new("apps", "Apps", "\uE71D", "#2DD4BF", typeof(AppsPage)),
-        new("privacy", "Privacy", "\uE72E", "#7C9CFF", typeof(PlaceholderPage),
-            "Turn off tracking, ads and suggestions built into Windows.", "M3",
-            ["Diagnostic data, advertising ID, tailored experiences",
-             "Start menu ads, lock screen tips, Bing results in Start search",
-             "Activity history, Copilot and Recall where your PC has them",
-             "Every setting can be put back exactly how it was"]),
+        new("privacy", "Privacy", "\uE72E", "#7C9CFF", typeof(PrivacyPage)),
         new("startup", "Startup", "\uE7E8", "#F5A524", typeof(PlaceholderPage),
             "Choose which apps start when you sign in, so your PC starts faster.", "M4",
             ["Lists everything that launches at sign-in",

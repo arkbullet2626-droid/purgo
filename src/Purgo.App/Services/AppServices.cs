@@ -4,6 +4,7 @@ using Purgo.Core.Changes;
 using Purgo.Core.Journal;
 using Purgo.Core.Logging;
 using Purgo.Core.Platform;
+using Purgo.Core.Privacy;
 using Purgo.Core.RestorePoints;
 using Purgo.Core.Settings;
 using Purgo.Core.SystemInfo;
@@ -52,6 +53,14 @@ public sealed class AppServices
             catalog = AppCatalog.Empty;
         }
         AppScanner = new AppScanner(StoreApi, new UninstallRegistryReader(Registry), catalog, log);
+        TweakCatalog tweaks;
+        try { tweaks = TweakCatalog.LoadEmbedded(); }
+        catch (Exception ex)
+        {
+            log.Error("The privacy list inside Purgo couldn't be read.", ex);
+            tweaks = TweakCatalog.Empty;
+        }
+        TweakScanner = new TweakScanner(Registry, tweaks);
         RestorePoints = new RestorePointService(
             new WindowsSystemRestoreApi(Registry),
             Registry,
@@ -84,6 +93,7 @@ public sealed class AppServices
     public Winget Winget { get; }
     public IStorePackageApi StoreApi { get; }
     public AppScanner AppScanner { get; }
+    public TweakScanner TweakScanner { get; }
 
     /// <summary>True if %AppData%\Opifex\Purgo couldn't be created and we fell back to a temp folder.</summary>
     public bool UsingFallbackDataFolder { get; }

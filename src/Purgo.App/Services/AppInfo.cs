@@ -6,7 +6,7 @@ public static class AppInfo
 {
     public const string DiscordUrl = "https://discord.gg/u6D34HzhQx";
     public const string PrivacyPolicyUrl = "https://opifexstudios.ca/privacy/";
-    public const string Milestone = "M2 preview: Apps";
+    public const string Milestone = "M3 preview: Privacy";
 
     public static string Version { get; } =
         typeof(AppInfo).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion?.Split('+')[0]

@@ -1,0 +1,507 @@
+{
+  "$comment": "Purgo privacy catalog. Ships inside Purgo; never downloaded. Each tweak sets fixed registry values (DWORD). Several were informed by Chris Titus Tech's WinUtil (MIT), marked \"source\": \"WinUtil\".",
+  "schemaVersion": 1,
+  "tweaks": [
+    {
+      "id": "advertising-id",
+      "category": "Tracking and diagnostics",
+      "name": "Turn off your advertising ID",
+      "description": "Windows gives you an ID that apps can use to show you personalised ads.",
+      "ifChanged": "Apps still show ads, but they can't link them to you across apps.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "name": "Enabled",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "tailored-experiences",
+      "category": "Tracking and diagnostics",
+      "name": "Turn off tailored experiences",
+      "description": "Microsoft uses your diagnostic data to show you personalised tips, ads and offers.",
+      "ifChanged": "Tips and offers from Microsoft stop being based on how you use your PC.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "diagnostic-data",
+      "category": "Tracking and diagnostics",
+      "name": "Send only required diagnostic data",
+      "description": "Windows sends Microsoft data about how your PC is used. \"Optional\" data includes the websites you visit and how you use apps.",
+      "ifChanged": "Only the basic data Windows needs to stay secure and up to date is sent. Some Insider builds need optional data.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "localMachine",
+          "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+          "name": "AllowTelemetry",
+          "data": 1
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "inking-typing",
+      "category": "Tracking and diagnostics",
+      "name": "Stop sending what you type and write",
+      "description": "Windows collects samples of your typing and handwriting to build a personal dictionary.",
+      "ifChanged": "Typing suggestions still work, but they learn less from you.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Input\\TIPC",
+          "name": "Enabled",
+          "data": 0
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\InputPersonalization",
+          "name": "RestrictImplicitInkCollection",
+          "data": 1
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\InputPersonalization",
+          "name": "RestrictImplicitTextCollection",
+          "data": 1
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "feedback-requests",
+      "category": "Tracking and diagnostics",
+      "name": "Stop feedback pop-ups",
+      "description": "Windows sometimes asks you to rate it or give feedback.",
+      "ifChanged": "Windows stops asking. You can still send feedback yourself.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Siuf\\Rules",
+          "name": "NumberOfSIUFInPeriod",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "language-list",
+      "category": "Tracking and diagnostics",
+      "name": "Don't share your language list with websites",
+      "description": "Websites can see which languages you've added to Windows.",
+      "ifChanged": "Websites show their usual language and you pick yours on the site.",
+      "level": "optional",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Control Panel\\International\\User Profile",
+          "name": "HttpAcceptLanguageOptOut",
+          "data": 1
+        }
+      ]
+    },
+    {
+      "id": "track-app-launches",
+      "category": "Tracking and diagnostics",
+      "name": "Stop tracking which apps you open",
+      "description": "Windows records which apps you open to show \"Most used\" in Start and to improve search.",
+      "ifChanged": "The \"Most used\" list in Start goes away.",
+      "level": "optional",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackProgs",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "id": "start-suggestions",
+      "category": "Ads and suggestions",
+      "name": "Turn off ads and suggestions in Start",
+      "description": "Start can show suggested apps from the Microsoft Store, which are ads.",
+      "ifChanged": "Start only shows your own apps.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338388Enabled",
+          "data": 0
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SystemPaneSuggestionsEnabled",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "start-recommendations",
+      "category": "Ads and suggestions",
+      "name": "Turn off tips and new-app picks in Start",
+      "description": "Windows 11 Start shows recommended tips, shortcuts and new apps.",
+      "ifChanged": "Recommended in Start shows only your recent files.",
+      "level": "recommended",
+      "windows": "11",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_IrisRecommendations",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "id": "start-account-notices",
+      "category": "Ads and suggestions",
+      "name": "Turn off account reminders in Start",
+      "description": "Start shows reminders about your Microsoft account, like backing up or signing in.",
+      "ifChanged": "These reminders stop. Your account works the same.",
+      "level": "recommended",
+      "windows": "11",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_AccountNotifications",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "id": "lock-screen-tips",
+      "category": "Ads and suggestions",
+      "name": "Turn off tips and fun facts on the lock screen",
+      "description": "The lock screen shows tips, facts and ads over the picture.",
+      "ifChanged": "The lock screen shows just your picture and the time.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "RotatingLockScreenOverlayEnabled",
+          "data": 0
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338387Enabled",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "windows-tips",
+      "category": "Ads and suggestions",
+      "name": "Turn off tips while you use Windows",
+      "description": "Windows pops up tips and suggestions as you use your PC.",
+      "ifChanged": "No more tip notifications.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338389Enabled",
+          "data": 0
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SoftLandingEnabled",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "settings-suggestions",
+      "category": "Ads and suggestions",
+      "name": "Turn off suggested content in Settings",
+      "description": "The Settings app shows suggestions and offers.",
+      "ifChanged": "Settings shows only settings.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338393Enabled",
+          "data": 0
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-353694Enabled",
+          "data": 0
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-353696Enabled",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "setup-nags",
+      "category": "Ads and suggestions",
+      "name": "Stop \"finish setting up your PC\" screens",
+      "description": "After updates, Windows shows full-screen pages asking you to set up Microsoft services.",
+      "ifChanged": "Those pages stop. Updates install the same way.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+          "name": "ScoobeSystemSettingEnabled",
+          "data": 0
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-310093Enabled",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "auto-installed-apps",
+      "category": "Ads and suggestions",
+      "name": "Stop Windows installing suggested apps",
+      "description": "Windows can quietly install suggested apps and games from the Store.",
+      "ifChanged": "Windows stops adding apps you didn't ask for. Apps already installed stay; remove them on the Apps page.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SilentInstalledAppsEnabled",
+          "data": 0
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "PreInstalledAppsEnabled",
+          "data": 0
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "OemPreInstalledAppsEnabled",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "explorer-ads",
+      "category": "Ads and suggestions",
+      "name": "Turn off OneDrive and Microsoft 365 notices in File Explorer",
+      "description": "File Explorer shows banners promoting OneDrive and Microsoft 365.",
+      "ifChanged": "The banners stop. OneDrive keeps working if you use it.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowSyncProviderNotifications",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "web-search",
+      "category": "Search",
+      "name": "Keep Start search on your PC (no Bing results)",
+      "description": "When you search in Start, Windows also searches the web with Bing and shows web results.",
+      "ifChanged": "Start search only finds apps, files and settings on your PC. Search the web in your browser instead.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableSearchBoxSuggestions",
+          "data": 1
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "BingSearchEnabled",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil"
+    },
+    {
+      "id": "search-highlights",
+      "category": "Search",
+      "name": "Turn off search highlights",
+      "description": "The search box shows daily pictures, trending searches and news.",
+      "ifChanged": "The search box is plain.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "name": "IsDynamicSearchBoxEnabled",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "id": "cloud-search",
+      "category": "Search",
+      "name": "Don't search your online accounts from Start",
+      "description": "Start search can show results from your Microsoft account, like OneDrive and Outlook.",
+      "ifChanged": "Start search only shows what's on this PC.",
+      "level": "optional",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "name": "IsMSACloudSearchEnabled",
+          "data": 0
+        },
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "name": "IsAADCloudSearchEnabled",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "id": "search-history",
+      "category": "Search",
+      "name": "Don't keep a search history on this PC",
+      "description": "Windows remembers what you search for in Start to improve results.",
+      "ifChanged": "Start search stops suggesting your past searches.",
+      "level": "optional",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "name": "IsDeviceSearchHistoryEnabled",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "id": "activity-history",
+      "category": "Activity and history",
+      "name": "Turn off activity history",
+      "description": "Windows keeps a history of the apps, files and websites you use.",
+      "ifChanged": "Windows stops collecting it. Nothing you use day to day depends on it.",
+      "level": "recommended",
+      "windows": "any",
+      "values": [
+        {
+          "root": "localMachine",
+          "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "PublishUserActivities",
+          "data": 0
+        },
+        {
+          "root": "localMachine",
+          "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "UploadUserActivities",
+          "data": 0
+        }
+      ],
+      "source": "WinUtil",
+      "note": "Settings may show \"Some of these settings are managed by your organization\" for this one. That's normal for this setting."
+    },
+    {
+      "id": "recent-files",
+      "category": "Activity and history",
+      "name": "Stop showing recent files",
+      "description": "Start, File Explorer and taskbar jump lists show files you opened recently.",
+      "ifChanged": "Those recent-file lists are empty. Your files aren't touched.",
+      "level": "yourCall",
+      "windows": "any",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackDocs",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "id": "copilot-button",
+      "category": "Copilot and AI",
+      "name": "Hide the Copilot button on the taskbar",
+      "description": "Some versions of Windows 11 show a Copilot button on the taskbar.",
+      "ifChanged": "The button goes away. You can still open the Copilot app if it's installed.",
+      "level": "optional",
+      "windows": "11",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowCopilotButton",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "category": "Copilot and AI",
+      "name": "Turn off Recall snapshots",
+      "description": "On Copilot+ PCs, Recall saves snapshots of your screen so you can search them later.",
+      "ifChanged": "Windows won't save screen snapshots. On other PCs this does nothing.",
+      "level": "recommended",
+      "windows": "11",
+      "values": [
+        {
+          "root": "currentUser",
+          "key": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableAIDataAnalysis",
+          "data": 1
+        }
+      ]
+    }
+  ]
+}

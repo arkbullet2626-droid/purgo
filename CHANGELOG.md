@@ -2,6 +2,17 @@
 
 All notable changes to Purgo are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.5.0-m3] - 2026-12-19
+
+Privacy: turn off tracking, ads and suggestions.
+
+### Added
+- Privacy page with 24 settings in five groups: tracking and diagnostics, ads and suggestions, search, activity and history, Copilot and AI.
+- Each setting says what it does and what changes if you turn it off, and shows "Already done on this PC" when it's already set.
+- Recommended settings are ticked on every PC, Optional ones on new PCs only, and "Your call" ones never. Settings for Windows 11 only are hidden on Windows 10.
+- Everything goes through the same preview, journal and Undo Center as before. Undo puts back values that didn't exist by deleting them again.
+- CI: the Windows smoke test applies every privacy setting for real, undoes it, and checks every value is back to how it was.
+
 ## [0.4.0-m2] - 2026-12-15
 
 Apps: find and remove preinstalled apps.

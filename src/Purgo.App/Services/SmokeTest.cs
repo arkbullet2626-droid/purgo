@@ -8,6 +8,7 @@ using Purgo.Core.Changes;
 using Purgo.Core.Journal;
 using Purgo.Core.Logging;
 using Purgo.Core.Platform;
+using Purgo.Core.Privacy;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 
@@ -93,6 +94,43 @@ public static class SmokeTest
             else
             {
                 Check("apps page opens", false);
+            }
+
+            // Privacy: apply every tweak for real on this throwaway machine, check, undo, check everything is back.
+            window.NavigateTo("privacy");
+            await Task.Delay(2000);
+            await CaptureAsync(root, "page-privacy-loaded.png");
+            {
+                var build = 0;
+                try { build = services.VersionReader.Read().Build; } catch { }
+                var before = services.TweakScanner.Scan(build);
+                var snapshot = before.SelectMany(t => t.Tweak.Values)
+                    .Select(v => (v, services.Registry.GetValue(v.Root, v.Key, v.Name))).ToList();
+                Check("privacy list loads", before.Count >= 15, $"{before.Count} tweaks for build {build}");
+
+                var plan = before.Where(t => !t.IsDone).SelectMany(t => t.Tweak.Plan()).ToList();
+                var applied = await Task.Run(() => services.Engine.Apply(plan,
+                    new ApplyOptions("Privacy settings (smoke)", false, build, AppInfo.Version), new RestorePointRecord()));
+                Check("privacy tweaks applied", applied.Entries.All(e => e.Status is EntryStatus.Applied or EntryStatus.AlreadySet),
+                    string.Join(", ", applied.Entries.Where(e => e.Status is not (EntryStatus.Applied or EntryStatus.AlreadySet))
+                        .Select(e => $"{e.TargetText}: {e.Status} {e.Error}")));
+                var after = services.TweakScanner.Scan(build);
+                Check("every privacy tweak reads as done", after.All(t => t.IsDone),
+                    string.Join(", ", after.Where(t => !t.IsDone).Select(t => t.Tweak.Id)));
+
+                window.NavigateTo("home");
+                window.NavigateTo("privacy");
+                await Task.Delay(2000);
+                await CaptureAsync(root, "page-privacy-after-apply.png");
+
+                var undone = await Task.Run(() => services.Engine.UndoSession(applied.Id));
+                Check("privacy undo", undone.AllOk, $"undone={undone.Undone} failed={undone.Failed} {string.Join(" ", undone.Problems)}");
+                var restored = snapshot.All(x =>
+                {
+                    var now = services.Registry.GetValue(x.v.Root, x.v.Key, x.v.Name);
+                    return now.Exists == x.Item2.Exists && (!now.Exists || Equals(now.Data?.ToString(), x.Item2.Data?.ToString()));
+                });
+                Check("privacy values back to how they were", restored);
             }
 
             // Real safety test, no dialogs.
