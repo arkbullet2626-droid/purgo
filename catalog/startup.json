@@ -1,0 +1,216 @@
+{
+  "$comment": "Purgo startup hints. Ships inside Purgo; never downloaded. 'match' is a case-insensitive regex tried against the entry name and its command. First match wins, so 'keep' entries come first.",
+  "schemaVersion": 1,
+  "hints": [
+    {
+      "id": "windows-security",
+      "name": "Windows Security",
+      "match": "^SecurityHealth|WindowsDefender|MSASCui",
+      "hint": "Shows the Windows Security shield icon and alerts. Keep it on.",
+      "level": "keep"
+    },
+    {
+      "id": "realtek-audio",
+      "name": "Realtek audio",
+      "match": "Rtk|RtHDVCpl|Realtek",
+      "hint": "Part of your sound driver. Turning it off can break audio jacks or effects.",
+      "level": "keep"
+    },
+    {
+      "id": "touchpad",
+      "name": "Touchpad driver",
+      "match": "Synaptics|SynTP|ETDCtrl|\\bELAN\\b",
+      "hint": "Makes touchpad gestures work.",
+      "level": "keep"
+    },
+    {
+      "id": "ime",
+      "name": "Typing and languages",
+      "match": "^ctfmon|\\bIME\\b",
+      "hint": "Lets you type in other languages and use the touch keyboard.",
+      "level": "keep"
+    },
+    {
+      "id": "bluetooth",
+      "name": "Bluetooth",
+      "match": "Bluetooth|BTTray",
+      "hint": "Helps Bluetooth devices connect.",
+      "level": "keep"
+    },
+    {
+      "id": "nvidia-driver",
+      "name": "NVIDIA driver helper",
+      "match": "^NvBackend|NvCplDaemon|nvtray",
+      "hint": "Part of your NVIDIA graphics driver.",
+      "level": "keep"
+    },
+    {
+      "id": "edge-autolaunch",
+      "name": "Microsoft Edge (pre-loading)",
+      "match": "MicrosoftEdgeAutoLaunch",
+      "hint": "Starts Edge in the background so it opens faster. Edge still works if this is off.",
+      "level": "safe"
+    },
+    {
+      "id": "teams",
+      "name": "Microsoft Teams",
+      "match": "Teams",
+      "hint": "Teams opens by itself when you sign in. You can still open it when you need it.",
+      "level": "safe"
+    },
+    {
+      "id": "skype",
+      "name": "Skype",
+      "match": "Skype",
+      "hint": "Skype opens by itself when you sign in.",
+      "level": "safe"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "match": "Spotify",
+      "hint": "Spotify opens by itself. Music still plays when you open it yourself.",
+      "level": "safe"
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "match": "^Zoom|zoom\\.exe",
+      "hint": "Zoom waits in the background for meetings. Meeting links still open Zoom.",
+      "level": "safe"
+    },
+    {
+      "id": "adobe-updater",
+      "name": "Adobe updaters",
+      "match": "AdobeGCInvoker|Adobe.*(Update|ARM)|AdobeAAMUpdater|CCXProcess",
+      "hint": "Adobe background helpers. Adobe apps still check for updates when you open them.",
+      "level": "safe"
+    },
+    {
+      "id": "java-update",
+      "name": "Java updater",
+      "match": "SunJavaUpdateSched|jusched",
+      "hint": "Checks for Java updates in the background.",
+      "level": "safe"
+    },
+    {
+      "id": "itunes-helper",
+      "name": "iTunes helper",
+      "match": "iTunesHelper",
+      "hint": "Opens iTunes when an iPhone is plugged in.",
+      "level": "safe"
+    },
+    {
+      "id": "ccleaner",
+      "name": "CCleaner",
+      "match": "CCleaner",
+      "hint": "CCleaner's background monitor.",
+      "level": "safe"
+    },
+    {
+      "id": "cortana",
+      "name": "Cortana",
+      "match": "Cortana",
+      "hint": "Cortana has been retired by Microsoft.",
+      "level": "safe"
+    },
+    {
+      "id": "browser-autolaunch",
+      "name": "Browser pre-loading",
+      "match": "(Opera|Brave|Vivaldi).*(Assistant|AutoLaunch|Launcher)|GoogleChromeAutoLaunch",
+      "hint": "Starts a browser in the background so it opens faster.",
+      "level": "safe"
+    },
+    {
+      "id": "epic-games",
+      "name": "Epic Games Launcher",
+      "match": "EpicGamesLauncher",
+      "hint": "Opens the Epic launcher at sign-in. Games still work when you open it.",
+      "level": "optional"
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "match": "^Steam$|steam\\.exe",
+      "hint": "Opens Steam at sign-in. Turn off if you don't game every day.",
+      "level": "optional"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "match": "Discord",
+      "hint": "Opens Discord at sign-in. Turn off if you'd rather open it yourself.",
+      "level": "optional"
+    },
+    {
+      "id": "battlenet",
+      "name": "Battle.net",
+      "match": "Battle\\.net",
+      "hint": "Opens Battle.net at sign-in.",
+      "level": "optional"
+    },
+    {
+      "id": "ea-app",
+      "name": "EA app",
+      "match": "EADesktop|EA app|Origin",
+      "hint": "Opens the EA app at sign-in.",
+      "level": "optional"
+    },
+    {
+      "id": "wallpaper-engine",
+      "name": "Wallpaper Engine",
+      "match": "Wallpaper ?Engine",
+      "hint": "Starts animated wallpapers at sign-in.",
+      "level": "optional"
+    },
+    {
+      "id": "docker",
+      "name": "Docker Desktop",
+      "match": "Docker",
+      "hint": "Starts Docker at sign-in. Uses a lot of memory if you don't need it.",
+      "level": "optional"
+    },
+    {
+      "id": "onedrive",
+      "name": "OneDrive",
+      "match": "OneDrive",
+      "hint": "Syncs your files to the cloud. If it's off, files stop syncing until you open OneDrive.",
+      "level": "yourCall"
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "match": "Dropbox",
+      "hint": "Syncs your files to Dropbox. If it's off, files stop syncing.",
+      "level": "yourCall"
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "match": "Google ?Drive|GoogleDriveFS",
+      "hint": "Syncs your files to Google Drive. If it's off, files stop syncing.",
+      "level": "yourCall"
+    },
+    {
+      "id": "gaming-peripherals",
+      "name": "Mouse, keyboard or headset software",
+      "match": "G HUB|LGHUB|Razer|iCUE|Corsair|SteelSeries|HyperX|Armoury",
+      "hint": "Controls lights, buttons and profiles on your gear. If it's off, those settings may not apply.",
+      "level": "yourCall"
+    },
+    {
+      "id": "antivirus",
+      "name": "Antivirus",
+      "match": "McAfee|Norton|Avast|\\bAVG\\b|Bitdefender|Kaspersky|\\bESET\\b|Malwarebytes",
+      "hint": "Part of your antivirus. If you use it, keep it on.",
+      "level": "keep"
+    },
+    {
+      "id": "vpn",
+      "name": "VPN",
+      "match": "VPN|NordVPN|ExpressVPN|ProtonVPN|Surfshark",
+      "hint": "Your VPN app. If you want it to connect automatically, keep it on.",
+      "level": "yourCall"
+    }
+  ]
+}

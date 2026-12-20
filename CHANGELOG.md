@@ -2,6 +2,17 @@
 
 All notable changes to Purgo are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.6.0-m4] - 2026-12-20
+
+Startup: choose which apps start when you sign in.
+
+### Added
+- Startup page listing everything in the Run keys (your account, all users, 32-bit) and both Startup folders, with an on/off switch for each.
+- Notes for 30 well-known startup apps. Drivers, security, typing and antivirus helpers are marked "Keep on" and can't be switched off.
+- "Use Purgo's suggestions" switches off the Safe ones (and Optional ones on a new PC). Nothing changes until you press Apply.
+- Apps are turned off the same way Task Manager does it (the StartupApproved flag). The app's own entry is never deleted, so Task Manager and Purgo agree, and undo puts the exact old flag back.
+- CI: the smoke test adds a test startup entry, turns it off and on through the engine, and removes it.
+
 ## [0.5.0-m3] - 2026-12-19
 
 Privacy: turn off tracking, ads and suggestions.

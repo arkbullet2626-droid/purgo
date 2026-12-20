@@ -5,6 +5,7 @@ using Purgo.Core.Journal;
 using Purgo.Core.Logging;
 using Purgo.Core.Platform;
 using Purgo.Core.Privacy;
+using Purgo.Core.Startup;
 using Purgo.Core.RestorePoints;
 using Purgo.Core.Settings;
 using Purgo.Core.SystemInfo;
@@ -41,6 +42,7 @@ public sealed class AppServices
                 new RegistryValueHandler(Registry),
                 new StorePackageHandler(StoreApi, Winget),
                 new ProgramHandler(Registry, ProcessRunner, Winget),
+                new StartupApprovedHandler(Registry),
             ]),
             Journal,
             guard: new ProtectedAppsGuard(),
@@ -61,6 +63,13 @@ public sealed class AppServices
             tweaks = TweakCatalog.Empty;
         }
         TweakScanner = new TweakScanner(Registry, tweaks);
+        StartupScanner = new StartupScanner(Registry, new StartupFolders());
+        try { StartupHints = StartupHints.LoadEmbedded(); }
+        catch (Exception ex)
+        {
+            log.Error("The startup list inside Purgo couldn't be read.", ex);
+            StartupHints = StartupHints.Empty;
+        }
         RestorePoints = new RestorePointService(
             new WindowsSystemRestoreApi(Registry),
             Registry,
@@ -94,6 +103,8 @@ public sealed class AppServices
     public IStorePackageApi StoreApi { get; }
     public AppScanner AppScanner { get; }
     public TweakScanner TweakScanner { get; }
+    public StartupScanner StartupScanner { get; }
+    public StartupHints StartupHints { get; }
 
     /// <summary>True if %AppData%\Opifex\Purgo couldn't be created and we fell back to a temp folder.</summary>
     public bool UsingFallbackDataFolder { get; }

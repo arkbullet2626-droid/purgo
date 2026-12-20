@@ -9,6 +9,7 @@ using Purgo.Core.Journal;
 using Purgo.Core.Logging;
 using Purgo.Core.Platform;
 using Purgo.Core.Privacy;
+using Purgo.Core.Startup;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 
@@ -131,6 +132,41 @@ public static class SmokeTest
                     return now.Exists == x.Item2.Exists && (!now.Exists || Equals(now.Data?.ToString(), x.Item2.Data?.ToString()));
                 });
                 Check("privacy values back to how they were", restored);
+            }
+
+            // Startup: add a test Run entry, turn it off and back on through the engine, then remove the test entry.
+            {
+                const string run = @"Software\Microsoft\Windows\CurrentVersion\Run";
+                const string name = "PurgoSmokeTestEntry";
+                services.Registry.SetValue(RegistryRoot.CurrentUser, run, name, RegValueKind.String, @"C:\Windows\System32\notepad.exe");
+                try
+                {
+                    window.NavigateTo("startup");
+                    await Task.Delay(2000);
+                    await CaptureAsync(root, "page-startup.png");
+
+                    var entries = services.StartupScanner.Scan();
+                    var entry = entries.FirstOrDefault(e => e.Name == name);
+                    Check("startup scan finds the test entry", entry is { Enabled: true }, $"{entries.Count} startup entries");
+                    if (entry is not null)
+                    {
+                        var plan = new List<PlannedChange> { new(StartupApprovedHandler.KindName, StartupApprovedHandler.TargetFor(entry),
+                            StartupApprovedHandler.Off(), "Stop starting: test", "test", Group: "Startup") };
+                        var s = await Task.Run(() => services.Engine.Apply(plan,
+                            new ApplyOptions("Startup apps (smoke)", false, 0, AppInfo.Version), new RestorePointRecord()));
+                        Check("startup entry turned off", s.Entries.Single().Status == EntryStatus.Applied
+                            && services.StartupScanner.Scan().Single(e => e.Name == name).Enabled == false);
+                        Check("startup run value untouched",
+                            services.Registry.GetString(RegistryRoot.CurrentUser, run, name) is not null);
+                        var u = await Task.Run(() => services.Engine.UndoSession(s.Id));
+                        Check("startup undo turns it back on", u.AllOk && services.StartupScanner.Scan().Single(e => e.Name == name).Enabled
+                            && !services.Registry.GetValue(RegistryRoot.CurrentUser, StartupScanner.Approved + @"\Run", name).Exists);
+                    }
+                }
+                finally
+                {
+                    services.Registry.DeleteValue(RegistryRoot.CurrentUser, run, name);
+                }
             }
 
             // Real safety test, no dialogs.
