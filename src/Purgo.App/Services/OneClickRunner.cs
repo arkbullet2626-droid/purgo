@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using Purgo.Core.Logging;
 using Purgo.Core.OneClick;
 using Purgo.Core.Settings;
 
