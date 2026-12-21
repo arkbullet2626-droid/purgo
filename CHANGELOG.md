@@ -2,6 +2,17 @@
 
 All notable changes to Purgo are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.0-m5] - 2026-12-21
+
+Fresh PC: install popular free apps in one go.
+
+### Added
+- Fresh PC page with 43 free apps in 9 groups (browsers, chat, gaming, media, tools, documents, security, developer tools, cloud storage).
+- Apps you already have are detected with one `winget export` and marked "Already installed".
+- Installs go through the usual preview, journal and Undo Center, one at a time with progress. Undo uninstalls what Purgo installed; apps you already had are never uninstalled.
+- If winget isn't on the PC, the page says so and links to App Installer in the Microsoft Store.
+- CI: the smoke test installs and uninstalls a tiny app (jq) for real, and every Fresh PC ID is checked with `winget show`.
+
 ## [0.6.0-m4] - 2026-12-20
 
 Startup: choose which apps start when you sign in.

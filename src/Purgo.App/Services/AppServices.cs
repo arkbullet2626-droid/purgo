@@ -6,6 +6,7 @@ using Purgo.Core.Logging;
 using Purgo.Core.Platform;
 using Purgo.Core.Privacy;
 using Purgo.Core.Startup;
+using Purgo.Core.FreshPc;
 using Purgo.Core.RestorePoints;
 using Purgo.Core.Settings;
 using Purgo.Core.SystemInfo;
@@ -43,6 +44,7 @@ public sealed class AppServices
                 new StorePackageHandler(StoreApi, Winget),
                 new ProgramHandler(Registry, ProcessRunner, Winget),
                 new StartupApprovedHandler(Registry),
+                new WingetPackageHandler(Winget),
             ]),
             Journal,
             guard: new ProtectedAppsGuard(),
@@ -64,6 +66,12 @@ public sealed class AppServices
         }
         TweakScanner = new TweakScanner(Registry, tweaks);
         StartupScanner = new StartupScanner(Registry, new StartupFolders());
+        try { FreshPc = FreshPcCatalog.LoadEmbedded(); }
+        catch (Exception ex)
+        {
+            log.Error("The Fresh PC list inside Purgo couldn't be read.", ex);
+            FreshPc = FreshPcCatalog.Empty;
+        }
         try { StartupHints = StartupHints.LoadEmbedded(); }
         catch (Exception ex)
         {
@@ -105,6 +113,7 @@ public sealed class AppServices
     public TweakScanner TweakScanner { get; }
     public StartupScanner StartupScanner { get; }
     public StartupHints StartupHints { get; }
+    public FreshPcCatalog FreshPc { get; }
 
     /// <summary>True if %AppData%\Opifex\Purgo couldn't be created and we fell back to a temp folder.</summary>
     public bool UsingFallbackDataFolder { get; }

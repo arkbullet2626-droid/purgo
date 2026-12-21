@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Purgo.App.Views.FreshPcPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Purgo.App.Controls"
+    xmlns:vm="using:Purgo.App.ViewModels"
+    Background="Transparent">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Padding="40,32,40,24" Spacing="20" MaxWidth="1040" HorizontalAlignment="Stretch">
+                <StackPanel Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                        <controls:BubbleIcon Glyph="&#xE896;" ColorHex="#5EE08A" Size="44" />
+                        <TextBlock Text="Fresh PC" Style="{StaticResource PageTitleTextStyle}" VerticalAlignment="Center"
+                                   AutomationProperties.HeadingLevel="Level1" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap"
+                               Text="Pick popular free apps and Purgo installs them in one go with winget, Microsoft's app installer. Every app comes from its official source, and you can uninstall it again from the Undo Center." />
+                </StackPanel>
+
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="14">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{x:Bind ViewModel.StatusText, Mode=OneWay}" Style="{StaticResource BodyTextStyle}"
+                                       TextWrapping="Wrap" VerticalAlignment="Center" />
+                            <ProgressRing Grid.Column="1" IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Width="20" Height="20"
+                                          AutomationProperties.Name="Checking installed apps" />
+                        </Grid>
+                        <Button Content="Get App Installer from the Microsoft Store" Style="{StaticResource PrimaryButtonStyle}"
+                                Visibility="{x:Bind ViewModel.NoWinget, Mode=OneWay}" Click="GetWinget_Click" />
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox PlaceholderText="Search apps" AutomationProperties.Name="Search apps"
+                                     Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button Grid.Column="1" Content="Untick everything" Style="{StaticResource SecondaryButtonStyle}" Click="SelectNone_Click" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <ItemsControl ItemsSource="{x:Bind ViewModel.Groups}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:FreshGroup">
+                            <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,0,0,12" IsExpanded="True"
+                                      Visibility="{x:Bind IsVisible, Mode=OneWay}"
+                                      Background="{ThemeResource PurgoCardBrush}" BorderBrush="{ThemeResource PurgoBorderBrush}"
+                                      CornerRadius="18" AutomationProperties.Name="{x:Bind Title}">
+                                <Expander.Header>
+                                    <StackPanel Spacing="2" Padding="0,10">
+                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" FontSize="15"
+                                                   AutomationProperties.HeadingLevel="Level2" />
+                                        <TextBlock Text="{x:Bind CountText, Mode=OneWay}" Style="{StaticResource SecondaryTextStyle}" FontSize="12" />
+                                    </StackPanel>
+                                </Expander.Header>
+                                <ItemsControl ItemsSource="{x:Bind Rows}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:FreshRow">
+                                            <Border Style="{StaticResource InnerPanelBorderStyle}" Margin="0,0,0,8" Visibility="{x:Bind IsVisible, Mode=OneWay}">
+                                                <Grid ColumnSpacing="12">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <CheckBox IsChecked="{x:Bind IsSelected, Mode=OneWay}" IsEnabled="{x:Bind CanSelect}"
+                                                              Click="Row_Click" MinWidth="0" VerticalAlignment="Top" Margin="0,2,0,0"
+                                                              AutomationProperties.Name="{x:Bind AutomationName}" />
+                                                    <StackPanel Grid.Column="1" Spacing="3">
+                                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{x:Bind Description}" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" />
+                                                    </StackPanel>
+                                                    <Border Grid.Column="2" VerticalAlignment="Top" CornerRadius="12" Padding="10,3"
+                                                            BorderThickness="1" BorderBrush="{ThemeResource PurgoBorderBrush}"
+                                                            Background="{ThemeResource PurgoPanelBrush}">
+                                                        <TextBlock Text="{x:Bind StatusText}" FontSize="12" Foreground="{ThemeResource PurgoSubtleTextBrush}" />
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Expander>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1" Background="{ThemeResource PurgoPanelBrush}" BorderBrush="{ThemeResource PurgoBorderBrush}"
+                BorderThickness="0,1,0,0" Padding="40,14">
+            <Grid MaxWidth="1040" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Text="{x:Bind ViewModel.SelectionText, Mode=OneWay}" Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" />
+                    <TextBlock Text="Installs need an internet connection and can take a few minutes each." Style="{StaticResource SecondaryTextStyle}" FontSize="12" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="Install picked apps…" Style="{StaticResource PrimaryButtonStyle}"
+                        IsEnabled="{x:Bind ViewModel.CanInstall, Mode=OneWay}" Click="Install_Click" />
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

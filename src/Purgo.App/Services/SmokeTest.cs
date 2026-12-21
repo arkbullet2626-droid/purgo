@@ -10,6 +10,7 @@ using Purgo.Core.Logging;
 using Purgo.Core.Platform;
 using Purgo.Core.Privacy;
 using Purgo.Core.Startup;
+using Purgo.Core.FreshPc;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 
@@ -167,6 +168,34 @@ public static class SmokeTest
                 {
                     services.Registry.DeleteValue(RegistryRoot.CurrentUser, run, name);
                 }
+            }
+
+            // Fresh PC: page loads with installed detection; install a tiny app for real, then undo (uninstall).
+            window.NavigateTo("freshpc");
+            await Task.Delay(1000);
+            if (window.CurrentPage is FreshPcPage fresh)
+            {
+                await fresh.ViewModel.LoadAsync();
+                await Task.Delay(800);
+                await CaptureAsync(root, "page-freshpc.png");
+                Check("fresh pc list loads", fresh.ViewModel.Groups.Count > 0 && !fresh.ViewModel.NoWinget, fresh.ViewModel.StatusText);
+
+                var jq = new FreshApp { Id = "jq", Name = "jq (smoke test)", Category = "Test", Description = "Tiny test app.", WingetId = "jqlang.jq" };
+                var wasInstalled = await Task.Run(() => services.Winget.IsInstalled(jq.Package));
+                var s = await Task.Run(() => services.Engine.Apply([jq.Plan()],
+                    new ApplyOptions("Install apps (smoke)", false, 0, AppInfo.Version), new RestorePointRecord()));
+                var e = s.Entries.Single();
+                Check("winget install", e.Status is EntryStatus.Applied || (wasInstalled && e.Status == EntryStatus.AlreadySet),
+                    $"{e.Status} {e.Error}");
+                if (e.Status == EntryStatus.Applied)
+                {
+                    var u = await Task.Run(() => services.Engine.UndoSession(s.Id));
+                    Check("winget uninstall on undo", u.AllOk && !services.Winget.IsInstalled(jq.Package), string.Join(" ", u.Problems));
+                }
+            }
+            else
+            {
+                Check("fresh pc page opens", false);
             }
 
             // Real safety test, no dialogs.

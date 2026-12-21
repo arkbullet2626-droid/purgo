@@ -1,0 +1,307 @@
+{
+  "$comment": "Purgo Fresh PC list. Ships inside Purgo; never downloaded. Apps are installed with winget from the official winget or Microsoft Store source. IDs are checked by CI (winget show).",
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "category": "Browsers",
+      "description": "Fast, private web browser from Mozilla.",
+      "wingetId": "Mozilla.Firefox"
+    },
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "category": "Browsers",
+      "description": "Google's web browser.",
+      "wingetId": "Google.Chrome"
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "category": "Browsers",
+      "description": "Browser that blocks ads and trackers by default.",
+      "wingetId": "Brave.Brave"
+    },
+    {
+      "id": "opera-gx",
+      "name": "Opera GX",
+      "category": "Browsers",
+      "description": "Browser made for gamers, with limits on CPU and RAM use.",
+      "wingetId": "Opera.OperaGX"
+    },
+    {
+      "id": "vivaldi",
+      "name": "Vivaldi",
+      "category": "Browsers",
+      "description": "Very customisable browser.",
+      "wingetId": "Vivaldi.Vivaldi"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "category": "Chat and calls",
+      "description": "Voice, video and text chat, popular for gaming.",
+      "wingetId": "Discord.Discord"
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "category": "Chat and calls",
+      "description": "Video meetings.",
+      "wingetId": "Zoom.Zoom"
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "category": "Chat and calls",
+      "description": "Fast messaging app.",
+      "wingetId": "Telegram.TelegramDesktop"
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "category": "Chat and calls",
+      "description": "Private, encrypted messaging. Needs Signal on your phone.",
+      "wingetId": "OpenWhisperSystems.Signal"
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "category": "Chat and calls",
+      "description": "WhatsApp on your PC. Needs WhatsApp on your phone.",
+      "storeId": "9NKSQGP7F2NH"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "category": "Chat and calls",
+      "description": "Team chat for work and groups.",
+      "wingetId": "SlackTechnologies.Slack"
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "category": "Gaming",
+      "description": "The biggest PC game store and launcher.",
+      "wingetId": "Valve.Steam"
+    },
+    {
+      "id": "epic",
+      "name": "Epic Games Launcher",
+      "category": "Gaming",
+      "description": "Epic's game store, with free games every week.",
+      "wingetId": "EpicGames.EpicGamesLauncher"
+    },
+    {
+      "id": "ea",
+      "name": "EA app",
+      "category": "Gaming",
+      "description": "Launcher for EA games.",
+      "wingetId": "ElectronicArts.EADesktop"
+    },
+    {
+      "id": "ubisoft",
+      "name": "Ubisoft Connect",
+      "category": "Gaming",
+      "description": "Launcher for Ubisoft games.",
+      "wingetId": "Ubisoft.Connect"
+    },
+    {
+      "id": "gog",
+      "name": "GOG Galaxy",
+      "category": "Gaming",
+      "description": "Launcher for GOG games, which have no copy protection.",
+      "wingetId": "GOG.Galaxy"
+    },
+    {
+      "id": "vlc",
+      "name": "VLC media player",
+      "category": "Music and video",
+      "description": "Plays almost any video or music file.",
+      "wingetId": "VideoLAN.VLC"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "category": "Music and video",
+      "description": "Music streaming.",
+      "storeId": "9NCBCSZSJRSB"
+    },
+    {
+      "id": "obs",
+      "name": "OBS Studio",
+      "category": "Music and video",
+      "description": "Record or stream your screen.",
+      "wingetId": "OBSProject.OBSStudio"
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "category": "Music and video",
+      "description": "Record and edit audio.",
+      "wingetId": "Audacity.Audacity"
+    },
+    {
+      "id": "handbrake",
+      "name": "HandBrake",
+      "category": "Music and video",
+      "description": "Convert and shrink video files.",
+      "wingetId": "HandBrake.HandBrake"
+    },
+    {
+      "id": "7zip",
+      "name": "7-Zip",
+      "category": "Handy tools",
+      "description": "Opens and makes .zip, .7z and .rar files.",
+      "wingetId": "7zip.7zip"
+    },
+    {
+      "id": "notepadpp",
+      "name": "Notepad++",
+      "category": "Handy tools",
+      "description": "A better Notepad.",
+      "wingetId": "Notepad++.Notepad++"
+    },
+    {
+      "id": "powertoys",
+      "name": "PowerToys",
+      "category": "Handy tools",
+      "description": "Free extras for Windows from Microsoft: window layouts, colour picker, quick launcher.",
+      "wingetId": "Microsoft.PowerToys"
+    },
+    {
+      "id": "everything",
+      "name": "Everything",
+      "category": "Handy tools",
+      "description": "Finds any file on your PC instantly.",
+      "wingetId": "voidtools.Everything"
+    },
+    {
+      "id": "sharex",
+      "name": "ShareX",
+      "category": "Handy tools",
+      "description": "Screenshots and screen recordings with lots of options.",
+      "wingetId": "ShareX.ShareX"
+    },
+    {
+      "id": "windirstat",
+      "name": "WinDirStat",
+      "category": "Handy tools",
+      "description": "Shows what's taking up space on your drives.",
+      "wingetId": "WinDirStat.WinDirStat"
+    },
+    {
+      "id": "cpuz",
+      "name": "CPU-Z",
+      "category": "Handy tools",
+      "description": "Shows exactly what hardware is in your PC.",
+      "wingetId": "CPUID.CPU-Z"
+    },
+    {
+      "id": "hwinfo",
+      "name": "HWiNFO",
+      "category": "Handy tools",
+      "description": "Shows temperatures, fan speeds and hardware details.",
+      "wingetId": "REALiX.HWiNFO"
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "category": "Documents and notes",
+      "description": "Free office suite: documents, spreadsheets and slides.",
+      "wingetId": "TheDocumentFoundation.LibreOffice"
+    },
+    {
+      "id": "acrobat-reader",
+      "name": "Adobe Acrobat Reader",
+      "category": "Documents and notes",
+      "description": "Opens and signs PDF files.",
+      "wingetId": "Adobe.Acrobat.Reader.64-bit"
+    },
+    {
+      "id": "sumatra",
+      "name": "SumatraPDF",
+      "category": "Documents and notes",
+      "description": "Small, fast PDF and e-book reader.",
+      "wingetId": "SumatraPDF.SumatraPDF"
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "category": "Documents and notes",
+      "description": "Notes app that keeps your notes as files on your PC.",
+      "wingetId": "Obsidian.Obsidian"
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "category": "Documents and notes",
+      "description": "Notes, to-do lists and wikis in one place.",
+      "wingetId": "Notion.Notion"
+    },
+    {
+      "id": "bitwarden",
+      "name": "Bitwarden",
+      "category": "Security and passwords",
+      "description": "Free password manager that syncs across devices.",
+      "wingetId": "Bitwarden.Bitwarden"
+    },
+    {
+      "id": "keepassxc",
+      "name": "KeePassXC",
+      "category": "Security and passwords",
+      "description": "Password manager that keeps everything offline on your PC.",
+      "wingetId": "KeePassXCTeam.KeePassXC"
+    },
+    {
+      "id": "malwarebytes",
+      "name": "Malwarebytes",
+      "category": "Security and passwords",
+      "description": "Scans for malware. The free version scans when you ask; it doesn't replace Windows Security.",
+      "wingetId": "Malwarebytes.Malwarebytes"
+    },
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code",
+      "category": "For developers",
+      "description": "Code editor from Microsoft.",
+      "wingetId": "Microsoft.VisualStudioCode"
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "For developers",
+      "description": "Version control for code.",
+      "wingetId": "Git.Git"
+    },
+    {
+      "id": "python",
+      "name": "Python 3",
+      "category": "For developers",
+      "description": "The Python programming language.",
+      "wingetId": "Python.Python.3.13"
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js (LTS)",
+      "category": "For developers",
+      "description": "JavaScript runtime.",
+      "wingetId": "OpenJS.NodeJS.LTS"
+    },
+    {
+      "id": "gdrive",
+      "name": "Google Drive",
+      "category": "Cloud storage",
+      "description": "Syncs your Google Drive files to your PC.",
+      "wingetId": "Google.GoogleDrive"
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "category": "Cloud storage",
+      "description": "Syncs your Dropbox files to your PC.",
+      "wingetId": "Dropbox.Dropbox"
+    }
+  ]
+}

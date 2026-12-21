@@ -65,7 +65,7 @@ jobs:
         run: |
           $out = "$PWD\smoke"
           $p = Start-Process -FilePath "out\Purgo\Purgo.exe" -ArgumentList "--smoke-test", "`"$out`"" -PassThru
-          if (-not $p.WaitForExit(240000)) { $p.Kill(); Write-Error "Smoke test timed out" }
+          if (-not $p.WaitForExit(600000)) { $p.Kill(); Write-Error "Smoke test timed out" }
           Get-ChildItem "$env:APPDATA\Opifex\Purgo\logs" -ErrorAction SilentlyContinue | Copy-Item -Destination $out
           if (-not (Test-Path "$out\results.json")) { Write-Error "No results.json"; exit 1 }
           Get-Content "$out\results.json"
@@ -88,6 +88,12 @@ jobs:
               $ok = $LASTEXITCODE -eq 0
               $lines += "{0}`t{1}`t{2}`t{3}" -f ($(if ($ok) {'OK'} else {'MISSING'})), $pair[1], $id, $a.name
             }
+          }
+          $fresh = Get-Content catalog/freshpc.json -Raw | ConvertFrom-Json
+          foreach ($a in $fresh.apps) {
+            $id = $(if ($a.storeId) { $a.storeId } else { $a.wingetId }); $src = $(if ($a.storeId) { 'msstore' } else { 'winget' })
+            winget show --id $id --source $src --exact --accept-source-agreements --disable-interactivity 2>&1 | Out-Null
+            $lines += "{0}`t{1}`t{2}`tFresh PC: {3}" -f ($(if ($LASTEXITCODE -eq 0) {'OK'} else {'MISSING'})), $src, $id, $a.name
           }
           $lines | Set-Content "$out\catalog-check.txt"
           $lines | Where-Object { $_ -like 'MISSING*' } | ForEach-Object { Write-Warning $_ }

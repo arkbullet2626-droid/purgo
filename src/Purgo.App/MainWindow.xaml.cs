@@ -41,11 +41,7 @@ public sealed partial class MainWindow : Window
         new("apps", "Apps", "\uE71D", "#2DD4BF", typeof(AppsPage)),
         new("privacy", "Privacy", "\uE72E", "#7C9CFF", typeof(PrivacyPage)),
         new("startup", "Startup", "\uE7E8", "#F5A524", typeof(StartupPage)),
-        new("freshpc", "Fresh PC", "\uE896", "#5EE08A", typeof(PlaceholderPage),
-            "Install popular free apps in one go on a new PC.", "M5",
-            ["Browsers, chat, game launchers, media and handy utilities",
-             "Installs through Windows Package Manager (winget), Microsoft's own installer",
-             "Shows progress and clear errors for each app"]),
+        new("freshpc", "Fresh PC", "\uE896", "#5EE08A", typeof(FreshPcPage)),
         new("undo", "Undo Center", "\uE7A7", "#FF7A66", typeof(UndoCenterPage)),
         new("settings", "Settings", "\uE713", "#B9B2CC", typeof(SettingsPage)),
     ];

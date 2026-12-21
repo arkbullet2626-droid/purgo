@@ -10,6 +10,7 @@
     <EmbeddedResource Include="..\..\catalog\apps.json" LogicalName="Purgo.Core.catalog.apps.json" />
     <EmbeddedResource Include="..\..\catalog\tweaks.json" LogicalName="Purgo.Core.catalog.tweaks.json" />
     <EmbeddedResource Include="..\..\catalog\startup.json" LogicalName="Purgo.Core.catalog.startup.json" />
+    <EmbeddedResource Include="..\..\catalog\freshpc.json" LogicalName="Purgo.Core.catalog.freshpc.json" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Purgo.Tests" />
