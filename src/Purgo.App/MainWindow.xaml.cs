@@ -135,7 +135,11 @@ public sealed partial class MainWindow : Window
         }
 
         var services = App.Services;
-        if (services.Settings.WelcomeShown) return;
+        if (services.Settings.WelcomeShown)
+        {
+            await AskPresetIfNeededAsync();
+            return;
+        }
 
         try
         {
@@ -147,6 +151,24 @@ public sealed partial class MainWindow : Window
         catch (Exception ex)
         {
             services.Log.Warn("Could not show the welcome note.", ex);
+        }
+        await AskPresetIfNeededAsync();
+    }
+
+    private bool _presetAsked;
+
+    /// <summary>Asks "new PC or used?" once per launch until it's answered.</summary>
+    private async Task AskPresetIfNeededAsync()
+    {
+        if (_presetAsked || App.Services.Settings.DefaultPreset != Purgo.Core.Settings.PcPreset.NotChosen) return;
+        _presetAsked = true;
+        try
+        {
+            await Dialogs.AskPresetAsync(RootGrid.XamlRoot);
+        }
+        catch (Exception ex)
+        {
+            App.Services.Log.Warn("Could not ask the new/used PC question.", ex);
         }
     }
 

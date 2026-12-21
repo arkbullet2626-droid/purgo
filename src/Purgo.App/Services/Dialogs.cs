@@ -34,6 +34,30 @@ public static class Dialogs
         return await dialog.ShowAsync();
     }
 
+    /// <summary>"Is this a new PC or one you've been using?" Saves the answer. Returns null if they chose "Not now".</summary>
+    public static async Task<Purgo.Core.Settings.PcPreset?> AskPresetAsync(XamlRoot root)
+    {
+        var r = await AskAsync(root, "Is this a new PC?",
+            "Purgo cleans a brand-new PC a little harder than one you've been using for a while.\n\n" +
+            "A new PC: Purgo suggests everything that's safe or probably junk.\n" +
+            "A PC you've been using: Purgo only suggests what's safe, so nothing you use goes away.\n\n" +
+            "You can change this any time on the Apps, Privacy or Startup page.",
+            primary: "It's a new PC", secondary: "I've been using it", close: "Not now",
+            defaultButton: ContentDialogButton.Secondary);
+        Purgo.Core.Settings.PcPreset? preset = r switch
+        {
+            ContentDialogResult.Primary => Purgo.Core.Settings.PcPreset.NewPc,
+            ContentDialogResult.Secondary => Purgo.Core.Settings.PcPreset.UsedPc,
+            _ => null,
+        };
+        if (preset is { } p)
+        {
+            App.Services.Settings.DefaultPreset = p;
+            App.Services.SaveSettings();
+        }
+        return preset;
+    }
+
     public static Task TellAsync(XamlRoot root, string title, string message) =>
         AskAsync(root, title, message, "OK", close: null, defaultButton: ContentDialogButton.Primary);
 }

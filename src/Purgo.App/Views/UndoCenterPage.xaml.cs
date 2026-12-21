@@ -20,6 +20,35 @@ public sealed partial class UndoCenterPage : Page
 
     public UndoCenterViewModel ViewModel { get; }
 
+    private async void ExportReport_Click(object sender, RoutedEventArgs e)
+    {
+        var s = App.Services;
+        try
+        {
+            var path = await Task.Run(() => WriteReport(s));
+            ShellLauncher.OpenFolder(Path.GetDirectoryName(path)!, s.Log);
+            await Dialogs.TellAsync(XamlRoot, "Report saved",
+                $"Saved as \"{Path.GetFileName(path)}\" in Purgo's reports folder, which is open now. It lists every change Purgo made, with no personal details.");
+        }
+        catch (Exception ex)
+        {
+            s.Log.Error("Exporting the report failed.", ex);
+            await Dialogs.TellAsync(XamlRoot, "Couldn't save the report", "Details are in the log file.");
+        }
+    }
+
+    /// <summary>Writes the report into the reports folder and returns its path.</summary>
+    public static string WriteReport(AppServices s)
+    {
+        var windows = "Windows";
+        try { var w = s.VersionReader.Read(); windows = $"{w.ProductName} (build {w.FullBuild})"; } catch { }
+        var text = Purgo.Core.OneClick.ReportWriter.Write(s.Journal.LoadAll(), AppInfo.Version, windows, DateTimeOffset.Now);
+        Directory.CreateDirectory(s.Paths.ReportsDirectory);
+        var path = Path.Combine(s.Paths.ReportsDirectory, $"Purgo report {DateTime.Now:yyyy-MM-dd HHmm}.txt");
+        File.WriteAllText(path, text);
+        return path;
+    }
+
     private SessionItem? FindSession(Guid id) => ViewModel.Sessions.FirstOrDefault(s => s.SessionId == id);
 
     private async void UndoEntry_Click(object sender, RoutedEventArgs e)

@@ -28,9 +28,18 @@ public sealed partial class HomeViewModel : ObservableObject
     [ObservableProperty] public partial bool ShowWindowsUpdated { get; set; }
     [ObservableProperty] public partial bool ShowFallbackFolder { get; set; }
     [ObservableProperty] public partial bool HasWarnings { get; set; }
+    [ObservableProperty] public partial string PresetText { get; set; } = "";
+
+    public void RefreshPreset() => PresetText = _services.Settings.DefaultPreset switch
+    {
+        Purgo.Core.Settings.PcPreset.NewPc => "Set up for a new PC",
+        Purgo.Core.Settings.PcPreset.UsedPc => "Set up for a PC in use",
+        _ => "Asks what kind of PC first",
+    };
 
     public async Task LoadAsync()
     {
+        RefreshPreset();
         IsLoading = true;
         SystemSummary summary;
         try

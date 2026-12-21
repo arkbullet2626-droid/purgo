@@ -2,6 +2,17 @@
 
 All notable changes to Purgo are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.8.0-m6] - 2026-12-21
+
+One-click clean.
+
+### Added
+- **Clean my PC** on Home: one preview with the suggested Store apps to remove, privacy settings and startup apps to turn off for this kind of PC, applied as one session you can undo in one go. Regular programs (which open their own uninstallers) stay on the Apps page.
+- First run asks "Is this a new PC?" once; the answer is shared by Home, Apps, Privacy and Startup and can be changed from Home.
+- After a Windows feature update, Home suggests checking again, with a button that runs Clean my PC.
+- Undo Center: **Export report** saves a plain-text list of every change Purgo made (no personal details) and opens the folder.
+- CI: the smoke test builds the one-click plan for new and used PCs, dry-runs it and exports a report.
+
 ## [0.7.0-m5] - 2026-12-21
 
 Fresh PC: install popular free apps in one go.

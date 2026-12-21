@@ -198,6 +198,25 @@ public static class SmokeTest
                 Check("fresh pc page opens", false);
             }
 
+            // One-click clean: build the plan for both kinds of PC and run it as a dry run; export a report.
+            {
+                var newPlan = await Task.Run(() => OneClickRunner.BuildPlan(services, Purgo.Core.Settings.PcPreset.NewPc));
+                var usedPlan = await Task.Run(() => OneClickRunner.BuildPlan(services, Purgo.Core.Settings.PcPreset.UsedPc));
+                Check("one-click plan builds", !newPlan.IsEmpty && usedPlan.Changes.Count <= newPlan.Changes.Count,
+                    $"new: {newPlan.Summary} | used: {usedPlan.Summary}");
+                Check("one-click never includes programs or protected apps",
+                    newPlan.Changes.All(c => c.Kind != Purgo.Core.Apps.ProgramHandler.KindName)
+                    && newPlan.Changes.All(c => new Purgo.Core.Apps.ProtectedAppsGuard().Check(c) is null));
+                var dry = await Task.Run(() => services.Engine.Apply(newPlan.Changes,
+                    new ApplyOptions("Clean my PC (smoke dry run)", true, 0, AppInfo.Version), new RestorePointRecord()));
+                Check("one-click dry run is clean", dry.Entries.All(e => e.Status is EntryStatus.DryRun or EntryStatus.AlreadySet),
+                    string.Join(", ", dry.Entries.GroupBy(e => e.Status).Select(g => $"{g.Key}={g.Count()}")));
+                var report = await Task.Run(() => UndoCenterPage.WriteReport(services));
+                var text = await File.ReadAllTextAsync(report);
+                File.Copy(report, Path.Combine(OutputFolder!, "report.txt"), true);
+                Check("report exports", text.Contains("Purgo report") && text.Contains("Clean my PC (smoke dry run)"));
+            }
+
             // Real safety test, no dialogs.
             var restore = await Task.Run(() => services.RestorePoints.IsProtectionEnabled()
                 ? services.RestorePoints.Create("Purgo: smoke test")

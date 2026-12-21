@@ -25,6 +25,7 @@
                 <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
                     <ProgressRing IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Width="20" Height="20"
                                   AutomationProperties.Name="Loading change history" />
+                    <Button Content="Export report" Style="{StaticResource SecondaryButtonStyle}" Click="ExportReport_Click" />
                     <Button Content="Undo everything Purgo did" Style="{StaticResource SecondaryButtonStyle}"
                             IsEnabled="{x:Bind ViewModel.CanUndoEverything, Mode=OneWay}" Click="UndoEverything_Click" />
                 </StackPanel>

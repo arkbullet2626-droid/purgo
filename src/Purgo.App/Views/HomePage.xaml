@@ -30,8 +30,12 @@
                          Title="This version of Windows isn't fully supported"
                          Message="{x:Bind ViewModel.UnsupportedText, Mode=OneWay}" />
                 <InfoBar IsOpen="{x:Bind ViewModel.ShowWindowsUpdated, Mode=OneWay}" Visibility="{x:Bind ViewModel.ShowWindowsUpdated, Mode=OneWay}" IsClosable="True" Severity="Informational"
-                         Title="Windows updated"
-                         Message="Big Windows updates sometimes bring back apps you removed. Re-scanning for junk arrives in a later preview." />
+                         Title="Windows updated since Purgo last cleaned"
+                         Message="Big Windows updates sometimes bring back apps, ads or startup items. Run Clean my PC again to check.">
+                    <InfoBar.ActionButton>
+                        <Button Content="Check again" Click="Clean_Click" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
                 <InfoBar IsOpen="{x:Bind ViewModel.ShowFallbackFolder, Mode=OneWay}" Visibility="{x:Bind ViewModel.ShowFallbackFolder, Mode=OneWay}" IsClosable="False" Severity="Warning"
                          Title="Purgo couldn't create its data folder"
                          Message="Settings and logs are being kept in a temporary folder for now, so they may be lost. Check Settings to see where." />
@@ -49,13 +53,13 @@
                     <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center">
                         <TextBlock Text="Clean my PC" Style="{StaticResource SectionTitleTextStyle}" FontSize="22" AutomationProperties.HeadingLevel="Level2" />
                         <TextBlock Style="{StaticResource SecondaryTextStyle}"
-                                   Text="Removes apps that are safe to remove, switches on recommended privacy settings and helps you tidy the apps that start with Windows. You'll see a full list of changes first." />
+                                   Text="Removes preinstalled apps, turns off tracking and ads, and stops unneeded apps starting with Windows, all in one go. You'll see the full list first, and it's one session you can undo." />
                     </StackPanel>
                     <StackPanel Grid.Column="2" Spacing="8" VerticalAlignment="Center" HorizontalAlignment="Right">
-                        <Button Content="Clean my PC" Style="{StaticResource HeroButtonStyle}" IsEnabled="False"
-                                AutomationProperties.Name="Clean my PC (not available in this preview)" />
-                        <TextBlock Text="Coming in a later preview" FontSize="12" HorizontalAlignment="Center"
+                        <Button Content="Clean my PC" Style="{StaticResource HeroButtonStyle}" Click="Clean_Click" />
+                        <TextBlock Text="{x:Bind ViewModel.PresetText, Mode=OneWay}" FontSize="12" HorizontalAlignment="Center"
                                    Foreground="{ThemeResource PurgoSubtleTextBrush}" />
+                        <HyperlinkButton Content="Change" FontSize="12" HorizontalAlignment="Center" Padding="4,0" Click="ChangePreset_Click" />
                     </StackPanel>
                 </Grid>
             </Border>
