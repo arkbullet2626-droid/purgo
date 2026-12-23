@@ -1,8 +1,8 @@
 <Project>
   <!-- Shared settings for every Purgo project. Bump the version here for each milestone/release. -->
   <PropertyGroup>
-    <Version>0.8.0</Version>
-    <InformationalVersion>0.8.0-m6</InformationalVersion>
+    <Version>0.8.1</Version>
+    <InformationalVersion>0.8.1-m6</InformationalVersion>
     <Product>Purgo</Product>
     <Company>Opifex Studios</Company>
     <Authors>Opifex Studios</Authors>

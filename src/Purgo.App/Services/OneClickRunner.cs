@@ -52,6 +52,6 @@ public static class OneClickRunner
             return;
         }
         s.Log.Info($"One-click plan: {plan.Summary}.");
-        await ApplyCoordinator.RunAsync(root, "Clean my PC", plan.Changes);
+        await ApplyCoordinator.RunAsync(root, "Clean my PC", plan.Changes, canPick: true);
     }
 }

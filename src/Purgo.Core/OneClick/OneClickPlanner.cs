@@ -86,7 +86,7 @@ public static class ReportWriter
         {
             sb.AppendLine(new string('=', 60));
             sb.AppendLine($"{s.Label}  ({s.StartedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)}){(s.DryRun ? "  [dry run, nothing changed]" : "")}");
-            sb.AppendLine($"Windows build {s.WindowsBuild}, Purgo {s.AppVersion}, restore point: {(s.RestorePoint.Created ? "yes" : "no")}");
+            sb.AppendLine($"Windows build {s.WindowsBuild}, Purgo {s.AppVersion}, restore point: {RestorePointText(s.RestorePoint)}");
             foreach (var g in s.Entries.GroupBy(e => string.IsNullOrEmpty(e.Group) ? "Other" : e.Group))
             {
                 sb.AppendLine($"  {g.Key}");
@@ -100,6 +100,13 @@ public static class ReportWriter
             sb.AppendLine();
         }
         return sb.ToString();
+    }
+
+    /// <summary>"yes", or "no" plus the plain reason (System Protection off, you chose not to, or Windows' error).</summary>
+    public static string RestorePointText(RestorePointRecord r)
+    {
+        if (r.Created) return "yes";
+        return string.IsNullOrWhiteSpace(r.Message) ? "no" : $"no ({r.Message.TrimEnd('.')})";
     }
 
     private static string StatusText(JournalEntry e) => e.Status switch

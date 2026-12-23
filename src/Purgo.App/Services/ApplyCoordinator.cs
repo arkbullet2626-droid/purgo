@@ -9,33 +9,56 @@ namespace Purgo.App.Services;
 
 /// <summary>
 /// The one path every change in Purgo goes through:
-/// preview → quiet restore point (only if System Protection is already on) → apply → summary.
+/// preview (with the restore point choice) → restore point if chosen → apply → summary.
 /// Each step that can go wrong explains itself and lets the person stop.
 /// </summary>
 public static class ApplyCoordinator
 {
-    public static async Task<ChangeSession?> RunAsync(XamlRoot root, string label, IReadOnlyList<PlannedChange> plan)
+    /// <param name="canPick">Show a tick box on every change so the person can leave some out.</param>
+    public static async Task<ChangeSession?> RunAsync(XamlRoot root, string label, IReadOnlyList<PlannedChange> plan, bool canPick = false)
     {
         var services = App.Services;
         var log = services.Log;
         var dryRun = services.Settings.DryRun;
         if (plan.Count == 0) return null;
 
-        // 1. Preview
-        var preview = new PreviewDialog(plan, dryRun) { XamlRoot = root };
+        // 1. Preview. Purgo never turns System Protection on; if it's already on, the person chooses
+        //    whether to make a restore point (ticked by default).
+        var rps = services.RestorePoints;
+        var protectionOn = false;
+        if (!dryRun)
+        {
+            try { protectionOn = await Task.Run(rps.IsProtectionEnabled); }
+            catch (Exception ex) { log.Warn("Couldn't check System Protection: " + ex.Message); }
+        }
+
+        var preview = new PreviewDialog(plan, dryRun, protectionOn, canPick) { XamlRoot = root };
         if (await preview.ShowAsync() != ContentDialogResult.Primary)
         {
             log.Info($"Preview for '{label}' cancelled.");
             return null;
         }
+        var chosen = preview.SelectedPlan;
+        if (chosen.Count == 0) return null;
+        if (chosen.Count < plan.Count)
+            log.Info($"'{label}': {plan.Count - chosen.Count} of {plan.Count} change(s) unticked in the preview.");
+        plan = chosen;
 
-        // 2. Restore point (quiet extra safety net). Purgo never turns System Protection on or asks about it;
-        //    if it's already on, a restore point is made, otherwise Purgo's own journal is the undo.
+        // 2. Restore point, only if the person left it ticked.
         var restorePoint = new RestorePointRecord { Description = "Purgo: " + label };
         if (!dryRun)
         {
-            var rps = services.RestorePoints;
-            if (await Task.Run(rps.IsProtectionEnabled))
+            if (!protectionOn)
+            {
+                restorePoint.Message = "System Protection is off on this PC.";
+                log.Info("System Protection is off; no restore point.");
+            }
+            else if (!preview.MakeRestorePoint)
+            {
+                restorePoint.Message = "You chose not to make one.";
+                log.Info("Restore point unticked in the preview.");
+            }
+            else
             {
                 var busy = new BusyDialog(root, "Getting ready");
                 busy.Show("Saving a Windows restore point first. This can take a minute…");
@@ -43,11 +66,6 @@ public static class ApplyCoordinator
                 await busy.CloseAsync();
                 if (!restorePoint.Created)
                     log.Warn("No restore point this session: " + restorePoint.Message);
-            }
-            else
-            {
-                restorePoint.Message = "System Protection is off on this PC.";
-                log.Info("System Protection is off; skipping the restore point.");
             }
         }
 

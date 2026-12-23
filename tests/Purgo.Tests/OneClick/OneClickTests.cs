@@ -101,3 +101,19 @@ public class OneClickTests
     public void Empty_report_says_nothing_changed() =>
         Assert.Contains("hasn't changed anything", ReportWriter.Write([], "x", "Windows", DateTimeOffset.Now));
 }
+
+public class RestorePointTextTests
+{
+    [Fact]
+    public void Yes_when_created() =>
+        Assert.Equal("yes", Purgo.Core.OneClick.ReportWriter.RestorePointText(new Purgo.Core.Journal.RestorePointRecord { Created = true }));
+
+    [Fact]
+    public void No_gives_the_reason() =>
+        Assert.Equal("no (System Protection is off on this PC)",
+            Purgo.Core.OneClick.ReportWriter.RestorePointText(new Purgo.Core.Journal.RestorePointRecord { Message = "System Protection is off on this PC." }));
+
+    [Fact]
+    public void No_without_reason() =>
+        Assert.Equal("no", Purgo.Core.OneClick.ReportWriter.RestorePointText(new Purgo.Core.Journal.RestorePointRecord()));
+}

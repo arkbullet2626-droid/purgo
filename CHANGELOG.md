@@ -2,6 +2,15 @@
 
 All notable changes to Purgo are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.8.1-m6] - 2026-12-23
+
+Fixes from Rythm's M6 testing.
+
+### Changed
+- **Clean my PC lets you pick.** Every change in its preview has a tick box (plus Tick all / Untick all), so you can keep anything you don't want touched.
+- **Restore points are your choice.** When Windows System Protection is on, every preview has "Make a Windows restore point first (recommended)", ticked by default. When it's off, the preview says so. Purgo still never turns System Protection on.
+- The report now says why there was no restore point (System Protection off, or you chose not to).
+
 ## [0.8.0-m6] - 2026-12-21
 
 One-click clean.

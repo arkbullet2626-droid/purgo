@@ -1,31 +1,24 @@
-# M6 test list (v0.8.0-m6)
+# M6 test list (v0.8.1-m6)
 
-M6 adds **Clean my PC**, the first-run "new PC?" question, the "Windows updated" reminder and report export. Everything is on your main PC and can be undone.
-If anything fails: screenshot, plus the newest log from Settings > Open logs folder.
+Main PC only. Everything here is undoable from the Undo Center.
+Tests 1 to 14 passed on v0.8.0-m6, so this list only checks what changed in v0.8.1.
 
 ## Install
-1. Download `Purgo-Setup-0.8.0-m6-x64.exe` from the builds page and run it over the old version. The footer says `v0.8.0-m6 · M6 preview: One-click clean`.
+1. Download `Purgo-Setup-0.8.1-m6-x64.exe` from the builds page and run it over the old version. The footer says `v0.8.1-m6 · M6 preview: One-click clean`.
+2. Installer check: after you click **Run anyway** on the blue Windows warning, look at the taskbar for a flashing shield or Setup icon before opening the file again. Tell me whether there was one.
 
-## The "new PC?" question
-2. Because you've already picked an option on earlier pages, Purgo doesn't ask on start. Home shows "Set up for a new PC" or "Set up for a PC in use" under **Clean my PC**.
-3. Click **Change** under it: the question appears with "It's a new PC", "I've been using it" and "Not now". Pick **I've been using it**. Home says "Set up for a PC in use". Open Apps/Privacy/Startup: the same option is selected there.
-4. (Optional, to see the first-run version) Close Purgo, delete `%AppData%\Opifex\Purgo\settings.json`, open Purgo: after the welcome note it asks the question. Answer it.
+## Pick what Clean my PC changes
+3. Home > **Clean my PC**. Every change in the preview has a tick box, all ticked. The button says "Make N changes".
+4. Untick two things. The count at the top and on the button both go down by two.
+5. Click **Untick all**: the button greys out and the text says nothing will change. Click **Tick all**: everything is ticked again.
+6. Untick one app and one privacy setting, then confirm. Afterwards check that the unticked app is still in Start and the unticked setting is not "Already done" on Privacy.
 
-## Clean my PC as a dry run (changes nothing)
-5. Settings > Testing > **Dry run** on.
-6. Home > **Clean my PC**. "Looking at your PC" shows for a few seconds, then the preview lists changes grouped as Apps, the privacy groups and Startup.
-7. Check the preview never lists regular programs (things with their own uninstaller), "Your call" apps, or protected things like Windows Security.
-8. Run the dry run. The summary says the changes "would have been made". Nothing on the PC changed. Turn Dry run **off**.
+## Restore point choice
+7. Check whether System Protection is on: press Win+R, type `SystemPropertiesProtection`, press Enter. Your C: drive shows "On" or "Off". Close it without changing anything.
+8. If it's **Off**: every preview (Clean my PC, Apps, Privacy, Startup) says System Protection is off, so there's no restore point. There is no tick box for it.
+9. If it's **On**: every preview has "Make a Windows restore point first (recommended)", ticked. Leave it ticked once (you see "Saving a Windows restore point first"), and untick it once (no restore point step).
+10. Undo Center > **Export report**. Each session's line says `restore point: yes`, or `no` with the reason, for example `no (System Protection is off on this PC)` or `no (You chose not to make one)`.
 
-## Real one-click clean and undo
-9. With **I've been using it** selected, click **Clean my PC** > review the list > confirm. It finishes with "N change(s) made."
-10. Spot-check: an app from the list is gone from Start, a privacy setting from the list says "Already done" on Privacy, and a startup app from the list is Disabled in Task Manager.
-11. Undo Center: one "Clean my PC" session holds all of it. Click **Undo this session**. Removed Store apps get reinstalled where Purgo can (this can take a few minutes), and settings and startup apps go back.
-12. Run **Clean my PC** again right away: if you didn't undo in step 11, it says "Nothing to clean".
-
-## Report
-13. Undo Center > **Export report**. A "Report saved" message shows and a folder opens with `Purgo report <date>.txt`.
-14. Open it: it lists each session with its changes marked [done], [undone], [failed] or [dry run], and has no personal details (no user name or file paths from your folders).
-
-## Windows updated reminder
-15. Can't easily be tested by hand (it needs a Windows feature update). It's covered by the automatic test; skip it.
+## Other pages unchanged
+11. Apps, Privacy and Startup previews still have no tick boxes (you choose on the page itself) and still work as before.
+12. Undo the sessions from this test in the Undo Center.

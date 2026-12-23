@@ -215,6 +215,20 @@ public static class SmokeTest
                 var text = await File.ReadAllTextAsync(report);
                 File.Copy(report, Path.Combine(OutputFolder!, "report.txt"), true);
                 Check("report exports", text.Contains("Purgo report") && text.Contains("Clean my PC (smoke dry run)"));
+
+                // Clean my PC preview: every row can be unticked, and the restore point is a choice.
+                var preview = new PreviewDialog(newPlan.Changes, dryRun: false, protectionOn: true, canPick: true) { XamlRoot = root.XamlRoot };
+                var shown = preview.ShowAsync();
+                await Task.Delay(1500);
+                var all = preview.SelectedPlan.Count;
+                preview.Items[0].IsChecked = false;
+                await Task.Delay(300);
+                await CaptureAsync(preview, "preview-clean-my-pc.png");
+                Check("clean my pc preview lets you untick", all == newPlan.Changes.Count && preview.SelectedPlan.Count == all - 1,
+                    $"{all} -> {preview.SelectedPlan.Count}");
+                Check("restore point is offered and ticked", preview.MakeRestorePoint);
+                preview.Hide();
+                try { await shown; } catch { /* closed */ }
             }
 
             // Real safety test, no dialogs.
