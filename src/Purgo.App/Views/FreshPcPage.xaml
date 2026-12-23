@@ -59,7 +59,7 @@
                                       Background="{ThemeResource PurgoCardBrush}" BorderBrush="{ThemeResource PurgoBorderBrush}"
                                       CornerRadius="18" AutomationProperties.Name="{x:Bind Title}">
                                 <Expander.Header>
-                                    <StackPanel Spacing="2" Padding="0,10">
+                                    <StackPanel Spacing="2" Padding="0,10" AutomationProperties.Name="{x:Bind Title}">
                                         <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" FontSize="15"
                                                    AutomationProperties.HeadingLevel="Level2" />
                                         <TextBlock Text="{x:Bind CountText, Mode=OneWay}" Style="{StaticResource SecondaryTextStyle}" FontSize="12" />

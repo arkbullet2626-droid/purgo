@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Purgo.App.Controls">
+
+    <!-- Every Expander's header button gets the Expander's screen reader name (see ExpanderA11y). -->
+    <Style TargetType="Expander" BasedOn="{StaticResource DefaultExpanderStyle}">
+        <Setter Property="controls:ExpanderA11y.NameHeader" Value="True" />
+    </Style>
 
 
     <Style x:Key="CardBorderStyle" TargetType="Border">

@@ -59,7 +59,7 @@
                                       Background="{ThemeResource PurgoCardBrush}" BorderBrush="{ThemeResource PurgoBorderBrush}"
                                       CornerRadius="18" AutomationProperties.Name="{x:Bind Title}">
                                 <Expander.Header>
-                                    <Grid ColumnSpacing="14" Padding="0,10">
+                                    <Grid ColumnSpacing="14" Padding="0,10" AutomationProperties.Name="{x:Bind Title}">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
