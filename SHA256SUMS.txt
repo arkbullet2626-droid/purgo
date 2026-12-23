@@ -1,0 +1,2 @@
+bd03d2f63b32a7bbdde83c93a80fc11022e35ab343a46aefc5a8c62a7b42f935  Purgo-1.0.0-portable-x64.zip
+10f6c63d1d9dc66b62a652d0b469a576fd234e01f95e279d2e972bcad19561b2  Purgo-Setup-1.0.0-x64.exe
