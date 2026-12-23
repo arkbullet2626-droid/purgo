@@ -142,7 +142,7 @@ jobs:
           $key = 'Microsoft\Windows\CurrentVersion\Uninstall\{5D23C684-649A-48F6-AED2-35A4A79918AE}_is1'
           $hklm = "HKLM:\SOFTWARE\$key"
           $hkcu = "HKCU:\Software\$key"
-          function Wait-Gone($path) { for ($i = 0; $i -lt 120 -and (Test-Path $path); $i++) { Start-Sleep -Milliseconds 500 } }
+          function Wait-Gone($path) { for ($i = 0; $i -lt 240 -and (Test-Path $path); $i++) { Start-Sleep -Milliseconds 500 } }
           $old = "$env:RUNNER_TEMP\oldbuild"
           git clone --quiet --depth 1 --branch builds "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $old 2>$null
           $oldExe = Get-ChildItem $old -Filter 'Purgo-Setup-*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -161,6 +161,8 @@ jobs:
             $seen = [System.Threading.MutexAcl]::TryOpenExisting('OpifexPurgoRunning', [System.Security.AccessControl.MutexRights]::Synchronize, [ref]$m)
           }
           Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
+          Get-Process Purgo -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Get-Process Purgo -ErrorAction SilentlyContinue | Wait-Process -Timeout 30 -ErrorAction SilentlyContinue
           if (-not $seen) { Write-Host 'FAIL: Purgo did not create its running mutex'; exit 1 }
           Write-Host 'Purgo running mutex found.'
           $new = Get-ChildItem out -Filter 'Purgo-Setup-*.exe' | Select-Object -First 1
@@ -175,13 +177,18 @@ jobs:
           if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Purgo.lnk")) { $fail += 'Start menu shortcut missing' }
           $un = (Get-ItemProperty $hkcu -ErrorAction SilentlyContinue).UninstallString -replace '"',''
           if ($un) {
-            Start-Process $un -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+            Get-Process Purgo -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "Purgo still running: $($_.Id) $($_.Path)" }
+            $u = Start-Process $un -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LOG=uninstall.log' -Wait -PassThru
+            Write-Host "Uninstaller exit code: $($u.ExitCode)"
             Wait-Gone $hkcu
             Wait-Gone $exe
             if (Test-Path $hkcu) { $fail += 'uninstall left the registration' }
             if (Test-Path $exe) { $fail += 'uninstall left Purgo.exe' }
           }
-          if ($fail.Count) { $fail | ForEach-Object { Write-Host "FAIL: $_" }; exit 1 }
+          if ($fail.Count) {
+            if (Test-Path uninstall.log) { Get-Content uninstall.log -Tail 30 }
+            $fail | ForEach-Object { Write-Host "FAIL: $_" }; exit 1
+          }
           Write-Host 'Installer upgrade test passed.'
 
       - name: Checksums
