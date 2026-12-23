@@ -9,7 +9,7 @@ namespace Purgo.App.Controls;
 /// <summary>
 /// An Expander's clickable header is a ToggleButton inside its template, and with a custom header layout
 /// screen readers announce it as just "button". This copies the Expander's AutomationProperties.Name onto
-/// that header button. Turned on for every Expander by the implicit style in Styles.xaml.
+/// that header button. Set controls:ExpanderA11y.NameHeader="True" on an Expander to use it.
 /// </summary>
 public static class ExpanderA11y
 {

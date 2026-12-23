@@ -85,7 +85,7 @@
                             <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,0,0,12"
                                       Visibility="{x:Bind IsVisible, Mode=OneWay}" IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
                                       Background="{ThemeResource PurgoCardBrush}" BorderBrush="{ThemeResource PurgoBorderBrush}"
-                                      CornerRadius="18" AutomationProperties.Name="{x:Bind Title}">
+                                      CornerRadius="18" AutomationProperties.Name="{x:Bind Title}" controls:ExpanderA11y.NameHeader="True">
                                 <Expander.Header>
                                     <Grid ColumnSpacing="14" Padding="0,10" AutomationProperties.Name="{x:Bind Title}">
                                         <Grid.ColumnDefinitions>
