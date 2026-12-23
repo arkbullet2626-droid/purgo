@@ -27,6 +27,9 @@ AppPublisherURL=https://discord.gg/u6D34HzhQx
 AppSupportURL=https://discord.gg/u6D34HzhQx
 VersionInfoCompany={#AppPublisher}
 VersionInfoProductName={#AppName}
+; Installs just for the signed-in account (%LocalAppData%\Programs\Opifex\Purgo), so the installer itself
+; never asks for admin rights. Unsigned installers that ask for admin sometimes close silently on their first
+; run after SmartScreen's "Run anyway". Purgo.exe still asks for admin when it starts (its manifest).
 DefaultDirName={autopf}\Opifex\Purgo
 DefaultGroupName=Purgo
 DisableProgramGroupPage=yes
@@ -39,7 +42,8 @@ UninstallDisplayName={#AppName}
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
-PrivilegesRequired=admin
+PrivilegesRequired=lowest
+UsedUserAreasWarning=no
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 ; Windows 10 22H2 (build 19045) or newer
@@ -61,8 +65,8 @@ Name: "{autoprograms}\Purgo"; Filename: "{app}\{#AppExeName}"; Comment: "Clean u
 Name: "{autodesktop}\Purgo"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 
 [Run]
-; Setup already runs as admin, so start Purgo the same way (no second permission prompt).
-Filename: "{app}\{#AppExeName}"; Description: "Open Purgo now"; Flags: nowait postinstall skipifsilent runascurrentuser
+; shellexec: Purgo.exe asks for admin, so it must be started through the shell to get Windows' permission prompt.
+Filename: "{app}\{#AppExeName}"; Description: "Open Purgo now"; Flags: nowait postinstall skipifsilent shellexec
 
 [Code]
 // On uninstall, ask whether to also delete Purgo's data (settings, logs, change history).
@@ -83,4 +87,57 @@ begin
         DelTree(DataDir, True, True, True);
     end;
   end;
+end;
+
+// ---------------------------------------------------------------------------------------------
+// Versions before 1.0 installed for all users in Program Files (needing admin). Remove that copy
+// first so there's only ever one Purgo. Its uninstaller keeps Purgo's data (settings, change history).
+// ---------------------------------------------------------------------------------------------
+const
+  OldUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{5D23C684-649A-48F6-AED2-35A4A79918AE}_is1';
+
+function OldUninstallString(var Value: String): Boolean;
+begin
+  Result := RegQueryStringValue(HKLM64, OldUninstallKey, 'UninstallString', Value)
+         or RegQueryStringValue(HKLM32, OldUninstallKey, 'UninstallString', Value);
+end;
+
+function OldInstallPresent: Boolean;
+begin
+  Result := RegKeyExists(HKLM64, OldUninstallKey) or RegKeyExists(HKLM32, OldUninstallKey);
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Cmd: String;
+  ResultCode, Waited: Integer;
+begin
+  Result := '';
+  if not OldUninstallString(Cmd) then Exit;
+
+  if SuppressibleMsgBox(
+       'An older version of Purgo is installed for all users. Setup will remove it first, then install the new one for your account.' + #13#10 + #13#10 +
+       'Windows will ask for permission once. Your settings and change history are kept.',
+       mbInformation, MB_OKCANCEL, IDOK) <> IDOK then
+  begin
+    Result := 'Setup stopped, so the older version of Purgo is still installed.';
+    Exit;
+  end;
+
+  Cmd := RemoveQuotes(Cmd);
+  if not ShellExec('runas', Cmd, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '', SW_SHOW, ewWaitUntilTerminated, ResultCode) then
+  begin
+    Result := 'The older version of Purgo could not be removed (' + SysErrorMessage(ResultCode) + '). Remove it from Settings > Apps, then run this setup again.';
+    Exit;
+  end;
+
+  // Inno's uninstaller hands off to a temporary copy and returns early, so wait for it to finish.
+  Waited := 0;
+  while OldInstallPresent and (Waited < 120) do
+  begin
+    Sleep(500);
+    Waited := Waited + 1;
+  end;
+  if OldInstallPresent then
+    Result := 'The older version of Purgo is still being removed. Wait a moment, then run this setup again.';
 end;

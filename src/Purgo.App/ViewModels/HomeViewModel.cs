@@ -29,6 +29,24 @@ public sealed partial class HomeViewModel : ObservableObject
     [ObservableProperty] public partial bool ShowFallbackFolder { get; set; }
     [ObservableProperty] public partial bool HasWarnings { get; set; }
     [ObservableProperty] public partial string PresetText { get; set; } = "";
+    [ObservableProperty] public partial bool ShowUpdate { get; set; }
+    [ObservableProperty] public partial string UpdateText { get; set; } = "";
+    public string? UpdateUrl { get; private set; }
+
+    /// <summary>Shows the "newer version" note from the last check, then checks GitHub in the background if it's due.</summary>
+    public async Task RefreshUpdateAsync()
+    {
+        Show(UpdateService.Known(_services));
+        var result = await UpdateService.CheckAsync(_services, force: false);
+        if (result is not null) Show(result.Update);
+
+        void Show(Purgo.Core.Updates.UpdateInfo? u)
+        {
+            ShowUpdate = u is not null;
+            UpdateUrl = u?.Url;
+            UpdateText = u is null ? "" : $"Purgo {u.Version} is out. You have {AppInfo.Version}. Download the new installer from GitHub and run it; your settings and change history are kept.";
+        }
+    }
 
     public void RefreshPreset() => PresetText = _services.Settings.DefaultPreset switch
     {

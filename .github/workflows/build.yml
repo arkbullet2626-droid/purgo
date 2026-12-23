@@ -10,6 +10,11 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Also publish a GitHub Release for this version (tag v<InformationalVersion> is created on this commit)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -38,7 +43,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     permissions:
-      contents: write   # only to publish smoke-test screenshots to the ci-screenshots branch
+      contents: write   # smoke screenshots + builds branches, and GitHub Releases when asked
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-dotnet@v5
@@ -128,6 +133,45 @@ jobs:
           & $iscc "/DAppVersion=${{ steps.version.outputs.label }}" "/DSourceDir=$PWD\out\Purgo" "/DOutputDir=$PWD\out" installer\Purgo.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      # Installs the last published build, then this one over it, then uninstalls: checks the per-user installer
+      # replaces an older all-users install (versions before 1.0) and leaves nothing behind.
+      - name: Installer upgrade test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $key = 'Microsoft\Windows\CurrentVersion\Uninstall\{5D23C684-649A-48F6-AED2-35A4A79918AE}_is1'
+          $hklm = "HKLM:\SOFTWARE\$key"
+          $hkcu = "HKCU:\Software\$key"
+          function Wait-Gone($path) { for ($i = 0; $i -lt 120 -and (Test-Path $path); $i++) { Start-Sleep -Milliseconds 500 } }
+          $old = "$env:RUNNER_TEMP\oldbuild"
+          git clone --quiet --depth 1 --branch builds "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $old 2>$null
+          $oldExe = Get-ChildItem $old -Filter 'Purgo-Setup-*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($oldExe) {
+            Write-Host "Installing previous build $($oldExe.Name)"
+            Start-Process $oldExe.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+            Write-Host "Previous build all-users install: $(Test-Path $hklm), per-user install: $(Test-Path $hkcu)"
+          }
+          $new = Get-ChildItem out -Filter 'Purgo-Setup-*.exe' | Select-Object -First 1
+          Start-Process $new.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          Wait-Gone $hklm
+          $exe = "$env:LOCALAPPDATA\Programs\Opifex\Purgo\Purgo.exe"
+          $fail = @()
+          if (Test-Path $hklm) { $fail += 'old all-users install still registered' }
+          if (Test-Path "$env:ProgramFiles\Opifex\Purgo\Purgo.exe") { $fail += 'old Program Files copy still there' }
+          if (-not (Test-Path $hkcu)) { $fail += 'new per-user install not registered' }
+          if (-not (Test-Path $exe)) { $fail += "Purgo.exe missing at $exe" }
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Purgo.lnk")) { $fail += 'Start menu shortcut missing' }
+          $un = (Get-ItemProperty $hkcu -ErrorAction SilentlyContinue).UninstallString -replace '"',''
+          if ($un) {
+            Start-Process $un -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+            Wait-Gone $hkcu
+            Wait-Gone $exe
+            if (Test-Path $hkcu) { $fail += 'uninstall left the registration' }
+            if (Test-Path $exe) { $fail += 'uninstall left Purgo.exe' }
+          }
+          if ($fail.Count) { $fail | ForEach-Object { Write-Host "FAIL: $_" }; exit 1 }
+          Write-Host 'Installer upgrade test passed.'
+
       - name: Checksums
         shell: pwsh
         run: |
@@ -164,24 +208,26 @@ jobs:
             out/SHA256SUMS.txt
           retention-days: 7
 
-  release:
-    name: GitHub Release
-    needs: windows
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v5
-        with:
-          path: dist
-          merge-multiple: true
-      - name: Create release
+      # Release from the Actions tab: Build > Run workflow > tick "publish release". Also runs for pushed v* tags.
+      # Versions with a suffix (0.9.0-rc1) are marked as pre-releases; the update check only sees full releases.
+      - name: GitHub Release
+        if: (github.event_name == 'workflow_dispatch' && inputs.publish_release) || startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" dist/* \
-            --repo "${GITHUB_REPOSITORY}" \
-            --title "Purgo ${GITHUB_REF_NAME}" \
-            --generate-notes \
-            --prerelease
+          $label = "${{ steps.version.outputs.label }}"
+          $tag = "v$label"
+          $pre = if ($label.Contains('-')) { '--prerelease' } else { '--latest' }
+          $notes = "$env:RUNNER_TEMP\notes.md"
+          # Release notes = this version's CHANGELOG section.
+          $lines = Get-Content CHANGELOG.md
+          $start = ($lines | Select-String -Pattern "^## \[$([regex]::Escape($label))\]" | Select-Object -First 1).LineNumber
+          if ($start) {
+            $rest = $lines[$start..($lines.Length - 1)]
+            $end = ($rest | Select-String -Pattern '^## \[' | Select-Object -First 1).LineNumber
+            $body = if ($end) { $rest[0..($end - 2)] } else { $rest }
+          } else { $body = @("Purgo $label") }
+          $body += '', 'Download **Purgo-Setup-*.exe** below and run it. Check the download against SHA256SUMS.txt if you like.'
+          $body | Set-Content $notes
+          gh release create $tag (Get-ChildItem out -File).FullName --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "Purgo $label" --notes-file $notes $pre

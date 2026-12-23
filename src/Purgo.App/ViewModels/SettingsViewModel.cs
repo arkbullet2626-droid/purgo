@@ -23,7 +23,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// <summary>Saved now; used by the Apps page from M2.</summary>
     [ObservableProperty] public partial bool ShowProtectedItems { get; set; }
 
-    /// <summary>Saved now; the GitHub Releases check itself arrives in a later milestone.</summary>
+    /// <summary>Once-a-day check of GitHub Releases when Purgo opens (see UpdateService).</summary>
     [ObservableProperty] public partial bool CheckForUpdates { get; set; }
 
     /// <summary>Developer setting: record what would happen without changing anything.</summary>
@@ -46,6 +46,17 @@ public sealed partial class SettingsViewModel : ObservableObject
     {
         _services.Settings.CheckForUpdates = value;
         _services.SaveSettings();
+    }
+
+    [ObservableProperty] public partial string UpdateStatus { get; set; } = "";
+
+    [RelayCommand]
+    private async Task CheckNowAsync()
+    {
+        UpdateStatus = "Checking…";
+        var r = await UpdateService.CheckAsync(_services, force: true);
+        UpdateStatus = r?.Update is { } u ? $"Purgo {u.Version} is available. Home has a button to get it."
+            : r?.Problem ?? $"You have the latest version ({AppInfo.Version}).";
     }
 
     [RelayCommand]

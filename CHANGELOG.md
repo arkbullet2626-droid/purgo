@@ -2,6 +2,20 @@
 
 All notable changes to Purgo are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.0-rc1] - 2026-12-23
+
+Release candidate for 1.0.
+
+### Added
+- **Update check.** Once a day when Purgo opens, it asks GitHub's public API for the latest release (Settings > Check for updates, with **Check now**). Home shows a note with a button to the release page. Purgo never downloads or runs anything itself, and the request carries no personal data.
+- Help guide (`docs/help.md`) and an updated README.
+- Release button: Actions > Build > Run workflow > publish release.
+
+### Changed
+- **The installer installs just for your account** and no longer asks for admin rights, which stops it closing silently on its first run after SmartScreen's "Run anyway". Purgo itself still asks for admin when it opens. An older all-users install is removed first (Windows asks once) and your data is kept.
+- Screen readers announce progress, the Clean my PC count and the update check result as they change.
+- The automatic Windows test now also checks every button and switch has a screen reader name, and installs, upgrades and uninstalls Purgo.
+
 ## [0.8.1-m6] - 2026-12-23
 
 Fixes from Rythm's M6 testing.

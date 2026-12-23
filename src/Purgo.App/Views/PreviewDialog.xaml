@@ -15,7 +15,7 @@
                      Title="Dry run is on"
                      Message="Nothing will actually change. Purgo will only record what it would have done." />
 
-            <TextBlock x:Name="IntroText" Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" />
+            <TextBlock x:Name="IntroText" Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
 
             <Border Style="{StaticResource InnerPanelBorderStyle}" Padding="14,10">
                 <StackPanel Spacing="4">

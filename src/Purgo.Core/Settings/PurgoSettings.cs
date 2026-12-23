@@ -25,6 +25,13 @@ public sealed class PurgoSettings
 
     public bool CheckForUpdates { get; set; } = true;
 
+    /// <summary>When Purgo last asked GitHub for a newer version (at most once in 20 hours).</summary>
+    public DateTimeOffset? LastUpdateCheckUtc { get; set; }
+
+    /// <summary>A newer version found by the last check, so Home can mention it until it's installed.</summary>
+    public string? AvailableUpdateVersion { get; set; }
+    public string? AvailableUpdateUrl { get; set; }
+
     /// <summary>Developer setting: log what would happen without changing anything (M1).</summary>
     public bool DryRun { get; set; }
 

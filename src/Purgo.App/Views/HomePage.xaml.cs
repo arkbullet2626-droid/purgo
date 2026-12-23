@@ -20,6 +20,12 @@ public sealed partial class HomePage : Page
     {
         Loaded -= HomePage_Loaded;
         await ViewModel.LoadAsync();
+        await ViewModel.RefreshUpdateAsync();
+    }
+
+    private void GetUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.UpdateUrl is string url) ShellLauncher.OpenUrl(url, App.Services.Log);
     }
 
     private bool _working;

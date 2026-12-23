@@ -29,6 +29,13 @@
                 <InfoBar IsOpen="{x:Bind ViewModel.ShowUnsupported, Mode=OneWay}" Visibility="{x:Bind ViewModel.ShowUnsupported, Mode=OneWay}" IsClosable="False" Severity="Warning"
                          Title="This version of Windows isn't fully supported"
                          Message="{x:Bind ViewModel.UnsupportedText, Mode=OneWay}" />
+                <InfoBar IsOpen="{x:Bind ViewModel.ShowUpdate, Mode=OneWay}" Visibility="{x:Bind ViewModel.ShowUpdate, Mode=OneWay}" IsClosable="True" Severity="Success"
+                         Title="A new version of Purgo is available"
+                         Message="{x:Bind ViewModel.UpdateText, Mode=OneWay}">
+                    <InfoBar.ActionButton>
+                        <Button Content="Open download page" Click="GetUpdate_Click" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
                 <InfoBar IsOpen="{x:Bind ViewModel.ShowWindowsUpdated, Mode=OneWay}" Visibility="{x:Bind ViewModel.ShowWindowsUpdated, Mode=OneWay}" IsClosable="True" Severity="Informational"
                          Title="Windows updated since Purgo last cleaned"
                          Message="Big Windows updates sometimes bring back apps, ads or startup items. Run Clean my PC again to check.">

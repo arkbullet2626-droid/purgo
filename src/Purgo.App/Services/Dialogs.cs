@@ -75,8 +75,12 @@ public sealed class BusyDialog
     public BusyDialog(XamlRoot root, string title)
     {
         _text = new TextBlock { TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["BodyTextStyle"] };
+        // Screen readers announce progress ("3 of 12: Turn off…") as it changes.
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetLiveSetting(_text, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
         var panel = new StackPanel { Spacing = 16, Orientation = Orientation.Horizontal };
-        panel.Children.Add(new ProgressRing { IsActive = true, Width = 28, Height = 28 });
+        var ring = new ProgressRing { IsActive = true, Width = 28, Height = 28 };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(ring, "Working");
+        panel.Children.Add(ring);
         panel.Children.Add(_text);
         _dialog = new ContentDialog
         {

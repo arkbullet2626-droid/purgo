@@ -58,6 +58,8 @@ public static class SmokeTest
                 await Task.Delay(item.Key == "home" ? 2500 : 1200);
                 var file = await CaptureAsync(root, $"page-{item.Key}.png");
                 Check($"page {item.Label} renders", file is not null);
+                var unnamed = UnnamedControls(root);
+                Check($"page {item.Label}: every control has a screen reader name", unnamed.Count == 0, string.Join(", ", unnamed.Take(10)));
             }
 
             // Apps: scan only. Nothing is removed on the CI machine; removal is checked as a dry run.
@@ -270,6 +272,27 @@ public static class SmokeTest
         await File.WriteAllTextAsync(Path.Combine(OutputFolder!, "results.json"), json);
         services.Log.Info($"[smoke] finished, passed={ok}");
         Application.Current.Exit();
+    }
+
+    /// <summary>Buttons, tick boxes and switches a screen reader would announce with no name.</summary>
+    private static List<string> UnnamedControls(DependencyObject root)
+    {
+        var found = new List<string>();
+        void Walk(DependencyObject o)
+        {
+            if (o is Microsoft.UI.Xaml.Controls.Primitives.ButtonBase or Microsoft.UI.Xaml.Controls.ToggleSwitch
+                && o is FrameworkElement fe && fe.Visibility == Visibility.Visible)
+            {
+                var peer = Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer.CreatePeerForElement((UIElement)o);
+                var name = peer?.GetName();
+                if (string.IsNullOrWhiteSpace(name) && peer?.IsOffscreen() != true)
+                    found.Add($"{o.GetType().Name}{(string.IsNullOrEmpty(fe.Name) ? "" : "#" + fe.Name)}");
+            }
+            var n = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(o);
+            for (var i = 0; i < n; i++) Walk(Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(o, i));
+        }
+        Walk(root);
+        return found;
     }
 
     private static async Task<string?> CaptureAsync(UIElement element, string name)
