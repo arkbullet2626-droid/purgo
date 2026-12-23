@@ -157,7 +157,8 @@ jobs:
           for ($i = 0; $i -lt 30 -and -not $seen; $i++) {
             Start-Sleep -Milliseconds 500
             $m = $null
-            $seen = [System.Threading.Mutex]::TryOpenExisting('OpifexPurgoRunning', [ref]$m)
+            # Open with SYNCHRONIZE only, the same right Inno Setup asks for.
+            $seen = [System.Threading.MutexAcl]::TryOpenExisting('OpifexPurgoRunning', [System.Security.AccessControl.MutexRights]::Synchronize, [ref]$m)
           }
           Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
           if (-not $seen) { Write-Host 'FAIL: Purgo did not create its running mutex'; exit 1 }
