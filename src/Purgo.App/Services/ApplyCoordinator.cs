@@ -55,7 +55,7 @@ public static class ApplyCoordinator
             }
             else if (!preview.MakeRestorePoint)
             {
-                restorePoint.Message = "You chose not to make one.";
+                restorePoint.Message = "you chose not to make one.";
                 log.Info("Restore point unticked in the preview.");
             }
             else
