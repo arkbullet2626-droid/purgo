@@ -48,6 +48,9 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 ; Windows 10 22H2 (build 19045) or newer
 MinVersion=10.0.19045
+; Purgo holds this mutex while open (Program.cs). Setup and the uninstaller ask you to close Purgo first,
+; because a per-user Setup can't close an app that's running as admin.
+AppMutex=OpifexPurgoRunning
 CloseApplications=yes
 RestartApplications=no
 

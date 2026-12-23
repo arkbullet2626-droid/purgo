@@ -2,6 +2,11 @@
 
 All notable changes to Purgo are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.0-rc2] - 2026-12-23
+
+### Fixed
+- Installing or uninstalling while Purgo is open no longer fails with "Access is denied" on its files. Setup now asks you to close Purgo first.
+
 ## [1.0.0-rc1] - 2026-12-23
 
 Release candidate for 1.0.

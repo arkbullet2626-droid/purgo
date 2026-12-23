@@ -151,6 +151,17 @@ jobs:
             Start-Process $oldExe.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
             Write-Host "Previous build all-users install: $(Test-Path $hklm), per-user install: $(Test-Path $hkcu)"
           }
+          # Purgo holds a mutex while open, so Setup asks you to close it instead of failing on files in use.
+          $app = Start-Process "out\Purgo\Purgo.exe" -PassThru
+          $seen = $false
+          for ($i = 0; $i -lt 30 -and -not $seen; $i++) {
+            Start-Sleep -Milliseconds 500
+            $m = $null
+            $seen = [System.Threading.Mutex]::TryOpenExisting('OpifexPurgoRunning', [ref]$m)
+          }
+          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
+          if (-not $seen) { Write-Host 'FAIL: Purgo did not create its running mutex'; exit 1 }
+          Write-Host 'Purgo running mutex found.'
           $new = Get-ChildItem out -Filter 'Purgo-Setup-*.exe' | Select-Object -First 1
           Start-Process $new.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
           Wait-Gone $hklm

@@ -13,6 +13,47 @@ public static class Program
 {
     private const string InstanceKey = "OpifexStudios.Purgo.Main";
 
+    /// <summary>
+    /// Named mutex the installer and uninstaller look for (Inno Setup AppMutex), so they ask you to close Purgo
+    /// instead of failing on files in use. Purgo runs as admin and Setup doesn't, so the mutex gets a security
+    /// descriptor that lets a normal process see it (SYNCHRONIZE for everyone, low integrity label).
+    /// </summary>
+    private const string RunningMutexName = "OpifexPurgoRunning";
+    private static IntPtr _runningMutex;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct SecurityAttributes
+    {
+        public int nLength;
+        public IntPtr lpSecurityDescriptor;
+        public int bInheritHandle;
+    }
+
+    [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool ConvertStringSecurityDescriptorToSecurityDescriptorW(string sddl, uint revision, out IntPtr sd, IntPtr size);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern IntPtr CreateMutexW(ref SecurityAttributes sa, bool initialOwner, string name);
+
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr LocalFree(IntPtr mem);
+
+    private static void CreateRunningMutex()
+    {
+        try
+        {
+            if (!ConvertStringSecurityDescriptorToSecurityDescriptorW("D:(A;;0x00100000;;;WD)S:(ML;;NW;;;LW)", 1, out var sd, IntPtr.Zero))
+                return;
+            var sa = new SecurityAttributes { nLength = Marshal.SizeOf<SecurityAttributes>(), lpSecurityDescriptor = sd };
+            _runningMutex = CreateMutexW(ref sa, false, RunningMutexName); // kept open until Purgo exits
+            LocalFree(sd);
+        }
+        catch
+        {
+            // Only a convenience for the installer; Purgo works without it.
+        }
+    }
+
     [DllImport("ole32.dll")]
     private static extern uint CoWaitForMultipleObjects(uint dwFlags, uint dwMilliseconds, ulong nHandles, IntPtr[] pHandles, out uint dwIndex);
 
@@ -23,6 +64,8 @@ public static class Program
 
         if (RedirectToRunningInstance())
             return 0;
+
+        CreateRunningMutex();
 
         Application.Start(_initParams =>
         {
