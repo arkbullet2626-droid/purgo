@@ -1,0 +1,226 @@
+{
+  "passed": true,
+  "version": "1.0.0",
+  "results": [
+    {
+      "name": "page Home renders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page Home: every control has a screen reader name",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "page Apps renders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page Apps: every control has a screen reader name",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "page Privacy renders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page Privacy: every control has a screen reader name",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "page Startup renders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page Startup: every control has a screen reader name",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "page Fresh PC renders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page Fresh PC: every control has a screen reader name",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "page Undo Center renders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page Undo Center: every control has a screen reader name",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "page Settings renders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page Settings: every control has a screen reader name",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "app scan finds apps",
+      "passed": true,
+      "detail": "98 apps; problems: "
+    },
+    {
+      "name": "protected apps are never ticked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "store and settings apps are protected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "removal dry run is clean",
+      "passed": true,
+      "detail": "1 planned: DryRun=1"
+    },
+    {
+      "name": "privacy list loads",
+      "passed": true,
+      "detail": "24 tweaks for build 26100"
+    },
+    {
+      "name": "privacy tweaks applied",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "every privacy tweak reads as done",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "privacy undo",
+      "passed": true,
+      "detail": "undone=37 failed=0 "
+    },
+    {
+      "name": "privacy values back to how they were",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "startup scan finds the test entry",
+      "passed": true,
+      "detail": "4 startup entries"
+    },
+    {
+      "name": "startup entry turned off",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "startup run value untouched",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "startup undo turns it back on",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fresh pc list loads",
+      "passed": true,
+      "detail": "43 free apps. 3 are already on this PC."
+    },
+    {
+      "name": "winget install",
+      "passed": true,
+      "detail": "Applied "
+    },
+    {
+      "name": "winget uninstall on undo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "one-click plan builds",
+      "passed": true,
+      "detail": "new: 1 app to remove, 23 privacy settings | used: 1 app to remove, 18 privacy settings"
+    },
+    {
+      "name": "one-click never includes programs or protected apps",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one-click dry run is clean",
+      "passed": true,
+      "detail": "DryRun=37"
+    },
+    {
+      "name": "report exports",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "clean my pc preview lets you untick",
+      "passed": true,
+      "detail": "37 -\u003E 36"
+    },
+    {
+      "name": "restore point is offered and ticked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "restore point step completes",
+      "passed": true,
+      "detail": "System Protection is off (normal on Windows Server)."
+    },
+    {
+      "name": "safety test applied",
+      "passed": true,
+      "detail": "Applied, Applied"
+    },
+    {
+      "name": "HKCU test value exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "HKLM test value exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "journal saved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "undo session",
+      "passed": true,
+      "detail": "undone=2 failed=0"
+    },
+    {
+      "name": "HKCU test key removed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "HKLM test key removed",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

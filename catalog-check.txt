@@ -1,0 +1,80 @@
+OK	msstore	9WZDNCRFHVFW	Microsoft News
+OK	msstore	9NBLGGH4R32N	Feedback Hub
+OK	msstore	9WZDNCRD29V9	Microsoft 365 (Office) hub
+OK	msstore	9NFTCH6J7FHV	Power Automate
+OK	msstore	9NG1H8B3ZC7M	Mixed Reality Portal
+OK	msstore	9PDJDJS743XF	Microsoft Family Safety
+OK	msstore	9NXQXXLFST89	Disney+
+OK	msstore	9NH2GPH4JZS4	TikTok
+OK	msstore	9WZDNCRFJ4Q7	LinkedIn
+OK	msstore	9NBLGGH5L9XT	Instagram
+OK	msstore	9P6RC76MSMMJ	Prime Video
+OK	msstore	9WZDNCRFJ3Q2	Weather
+OK	msstore	9PKDZBMV1H3T	Get Help
+OK	msstore	9WZDNCRFJ3P2	Movies & TV
+OK	msstore	9NBLGGH5R558	Microsoft To Do
+OK	msstore	9P1J8S7CCWWT	Clipchamp
+OK	msstore	XP8BT8DW290MPQ	Microsoft Teams
+OK	msstore	9NMPJ99VJBWV	Phone Link
+OK	msstore	9NHT9RB2F4HD	Copilot app
+OK	msstore	9NCBCSZSJRSB	Spotify
+OK	msstore	9WZDNCRFJ3TJ	Netflix
+OK	msstore	9WZDNCRFJ3PT	Media Player
+OK	msstore	9NBLGGH4QGHW	Sticky Notes
+OK	msstore	9WZDNCRFJ3PR	Clock
+OK	msstore	9WZDNCRFHWKN	Sound Recorder
+OK	msstore	9WZDNCRFJBBG	Camera
+OK	msstore	9NRX63209R7B	Outlook (new)
+OK	msstore	9P7BP5VNWKX5	Quick Assist
+OK	msstore	9PCFS5B6T72H	Paint
+OK	msstore	9WZDNCRFJBH4	Photos
+OK	msstore	9WZDNCRFHVN5	Calculator
+OK	msstore	9MSMLRH6LZF3	Notepad
+OK	msstore	9MZ95KL8MR0L	Snipping Tool
+OK	msstore	9N0DX20HK701	Terminal
+OK	msstore	9MV0B5HZVK9Z	Xbox app
+OK	msstore	9NZKPSTSNW4P	Xbox Game Bar
+OK	msstore	9MSSGKG348SP	Widgets
+OK	winget	Mozilla.Firefox	Fresh PC: Firefox
+OK	winget	Google.Chrome	Fresh PC: Google Chrome
+OK	winget	Brave.Brave	Fresh PC: Brave
+OK	winget	Opera.OperaGX	Fresh PC: Opera GX
+OK	winget	Vivaldi.Vivaldi	Fresh PC: Vivaldi
+OK	winget	Discord.Discord	Fresh PC: Discord
+OK	winget	Zoom.Zoom	Fresh PC: Zoom
+OK	winget	Telegram.TelegramDesktop	Fresh PC: Telegram
+OK	winget	OpenWhisperSystems.Signal	Fresh PC: Signal
+OK	msstore	9NKSQGP7F2NH	Fresh PC: WhatsApp
+OK	winget	SlackTechnologies.Slack	Fresh PC: Slack
+OK	winget	Valve.Steam	Fresh PC: Steam
+OK	winget	EpicGames.EpicGamesLauncher	Fresh PC: Epic Games Launcher
+OK	winget	ElectronicArts.EADesktop	Fresh PC: EA app
+OK	winget	Ubisoft.Connect	Fresh PC: Ubisoft Connect
+OK	winget	GOG.Galaxy	Fresh PC: GOG Galaxy
+OK	winget	VideoLAN.VLC	Fresh PC: VLC media player
+OK	msstore	9NCBCSZSJRSB	Fresh PC: Spotify
+OK	winget	OBSProject.OBSStudio	Fresh PC: OBS Studio
+OK	winget	Audacity.Audacity	Fresh PC: Audacity
+OK	winget	HandBrake.HandBrake	Fresh PC: HandBrake
+OK	winget	7zip.7zip	Fresh PC: 7-Zip
+OK	winget	Notepad++.Notepad++	Fresh PC: Notepad++
+OK	winget	Microsoft.PowerToys	Fresh PC: PowerToys
+OK	winget	voidtools.Everything	Fresh PC: Everything
+OK	winget	ShareX.ShareX	Fresh PC: ShareX
+OK	winget	WinDirStat.WinDirStat	Fresh PC: WinDirStat
+OK	winget	CPUID.CPU-Z	Fresh PC: CPU-Z
+OK	winget	REALiX.HWiNFO	Fresh PC: HWiNFO
+OK	winget	TheDocumentFoundation.LibreOffice	Fresh PC: LibreOffice
+OK	winget	Adobe.Acrobat.Reader.64-bit	Fresh PC: Adobe Acrobat Reader
+OK	winget	SumatraPDF.SumatraPDF	Fresh PC: SumatraPDF
+OK	winget	Obsidian.Obsidian	Fresh PC: Obsidian
+OK	winget	Notion.Notion	Fresh PC: Notion
+OK	winget	Bitwarden.Bitwarden	Fresh PC: Bitwarden
+OK	winget	KeePassXCTeam.KeePassXC	Fresh PC: KeePassXC
+OK	winget	Malwarebytes.Malwarebytes	Fresh PC: Malwarebytes
+OK	winget	Microsoft.VisualStudioCode	Fresh PC: Visual Studio Code
+OK	winget	Git.Git	Fresh PC: Git
+OK	winget	Python.Python.3.13	Fresh PC: Python 3
+OK	winget	OpenJS.NodeJS.LTS	Fresh PC: Node.js (LTS)
+OK	winget	Google.GoogleDrive	Fresh PC: Google Drive
+OK	winget	Dropbox.Dropbox	Fresh PC: Dropbox

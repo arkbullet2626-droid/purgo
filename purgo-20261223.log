@@ -1,0 +1,184 @@
+﻿2026-12-23 10:24:32.640 +00:00 [INFO] Purgo v1.0.0 starting.
+2026-12-23 10:24:33.361 +00:00 [INFO] System: build 26100.34034, edition ServerDatacenter, supported=True, elevated=True, differentUser=False.
+2026-12-23 10:24:33.794 +00:00 [INFO] Update check: No published release was found on GitHub yet.
+2026-12-23 10:24:37.439 +00:00 [INFO] [smoke] PASS page Home renders 
+2026-12-23 10:24:37.460 +00:00 [INFO] [smoke] PASS page Home: every control has a screen reader name 
+2026-12-23 10:24:38.771 +00:00 [INFO] [smoke] PASS page Apps renders 
+2026-12-23 10:24:38.773 +00:00 [INFO] [smoke] PASS page Apps: every control has a screen reader name 
+2026-12-23 10:24:40.104 +00:00 [INFO] [smoke] PASS page Privacy renders 
+2026-12-23 10:24:40.112 +00:00 [INFO] [smoke] PASS page Privacy: every control has a screen reader name 
+2026-12-23 10:24:41.435 +00:00 [INFO] [smoke] PASS page Startup renders 
+2026-12-23 10:24:41.439 +00:00 [INFO] [smoke] PASS page Startup: every control has a screen reader name 
+2026-12-23 10:24:43.210 +00:00 [INFO] [smoke] PASS page Fresh PC renders 
+2026-12-23 10:24:43.212 +00:00 [INFO] [smoke] PASS page Fresh PC: every control has a screen reader name 
+2026-12-23 10:24:44.495 +00:00 [INFO] [smoke] PASS page Undo Center renders 
+2026-12-23 10:24:44.496 +00:00 [INFO] [smoke] PASS page Undo Center: every control has a screen reader name 
+2026-12-23 10:24:45.796 +00:00 [INFO] [smoke] PASS page Settings renders 
+2026-12-23 10:24:45.798 +00:00 [INFO] [smoke] PASS page Settings: every control has a screen reader name 
+2026-12-23 10:24:47.011 +00:00 [INFO] Scan found 98 apps (2 known, 44 protected).
+2026-12-23 10:24:48.474 +00:00 [INFO] Scan found 98 apps (2 known, 44 protected).
+2026-12-23 10:24:48.475 +00:00 [INFO] [smoke] PASS app scan finds apps 98 apps; problems: 
+2026-12-23 10:24:48.475 +00:00 [INFO] [smoke] PASS protected apps are never ticked 
+2026-12-23 10:24:48.476 +00:00 [INFO] [smoke] PASS store and settings apps are protected 
+2026-12-23 10:24:48.499 +00:00 [INFO] Session 9cd78ea4-ff18-442d-ac5b-c71f9784c0ee started: 1 change(s), dryRun=True, restorePoint=False.
+2026-12-23 10:24:48.512 +00:00 [INFO] [dry run] Would change Store app Microsoft.WindowsFeedbackHub: {"installed":true,"provisioned":true} -> {"installed":false,"provisioned":false}
+2026-12-23 10:24:48.517 +00:00 [INFO] Session 9cd78ea4-ff18-442d-ac5b-c71f9784c0ee finished: Completed.
+2026-12-23 10:24:48.520 +00:00 [INFO] [smoke] PASS removal dry run is clean 1 planned: DryRun=1
+2026-12-23 10:24:50.633 +00:00 [INFO] [smoke] PASS privacy list loads 24 tweaks for build 26100
+2026-12-23 10:24:50.638 +00:00 [INFO] Session e1731028-4343-4766-9064-2a3240049a15 started: 37 change(s), dryRun=False, restorePoint=False.
+2026-12-23 10:24:50.641 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo\Enabled
+2026-12-23 10:24:50.644 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy\TailoredExperiencesWithDiagnosticDataEnabled
+2026-12-23 10:24:50.644 +00:00 [INFO] Changed HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection\AllowTelemetry
+2026-12-23 10:24:50.645 +00:00 [INFO] Changed HKCU\Software\Microsoft\Input\TIPC\Enabled
+2026-12-23 10:24:50.646 +00:00 [INFO] Changed HKCU\Software\Microsoft\InputPersonalization\RestrictImplicitInkCollection
+2026-12-23 10:24:50.647 +00:00 [INFO] Changed HKCU\Software\Microsoft\InputPersonalization\RestrictImplicitTextCollection
+2026-12-23 10:24:50.648 +00:00 [INFO] Changed HKCU\Software\Microsoft\Siuf\Rules\NumberOfSIUFInPeriod
+2026-12-23 10:24:50.649 +00:00 [INFO] Changed HKCU\Control Panel\International\User Profile\HttpAcceptLanguageOptOut
+2026-12-23 10:24:50.653 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackProgs
+2026-12-23 10:24:50.654 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338388Enabled
+2026-12-23 10:24:50.657 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SystemPaneSuggestionsEnabled
+2026-12-23 10:24:50.661 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_IrisRecommendations
+2026-12-23 10:24:50.665 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_AccountNotifications
+2026-12-23 10:24:50.676 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\RotatingLockScreenOverlayEnabled
+2026-12-23 10:24:50.678 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338387Enabled
+2026-12-23 10:24:50.679 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338389Enabled
+2026-12-23 10:24:50.680 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SoftLandingEnabled
+2026-12-23 10:24:50.683 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338393Enabled
+2026-12-23 10:24:50.684 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-353694Enabled
+2026-12-23 10:24:50.686 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-353696Enabled
+2026-12-23 10:24:50.687 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement\ScoobeSystemSettingEnabled
+2026-12-23 10:24:50.688 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-310093Enabled
+2026-12-23 10:24:50.689 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SilentInstalledAppsEnabled
+2026-12-23 10:24:50.691 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\PreInstalledAppsEnabled
+2026-12-23 10:24:50.692 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\OemPreInstalledAppsEnabled
+2026-12-23 10:24:50.696 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowSyncProviderNotifications
+2026-12-23 10:24:50.699 +00:00 [INFO] Changed HKCU\Software\Policies\Microsoft\Windows\Explorer\DisableSearchBoxSuggestions
+2026-12-23 10:24:50.700 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\Search\BingSearchEnabled
+2026-12-23 10:24:50.702 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsDynamicSearchBoxEnabled
+2026-12-23 10:24:50.703 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsMSACloudSearchEnabled
+2026-12-23 10:24:50.704 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsAADCloudSearchEnabled
+2026-12-23 10:24:50.706 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsDeviceSearchHistoryEnabled
+2026-12-23 10:24:50.707 +00:00 [INFO] Changed HKLM\SOFTWARE\Policies\Microsoft\Windows\System\PublishUserActivities
+2026-12-23 10:24:50.708 +00:00 [INFO] Changed HKLM\SOFTWARE\Policies\Microsoft\Windows\System\UploadUserActivities
+2026-12-23 10:24:50.712 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackDocs
+2026-12-23 10:24:50.718 +00:00 [INFO] Changed HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowCopilotButton
+2026-12-23 10:24:50.720 +00:00 [INFO] Changed HKCU\Software\Policies\Microsoft\Windows\WindowsAI\DisableAIDataAnalysis
+2026-12-23 10:24:50.722 +00:00 [INFO] Session e1731028-4343-4766-9064-2a3240049a15 finished: Completed.
+2026-12-23 10:24:50.723 +00:00 [INFO] [smoke] PASS privacy tweaks applied 
+2026-12-23 10:24:50.724 +00:00 [INFO] [smoke] PASS every privacy tweak reads as done 
+2026-12-23 10:24:52.841 +00:00 [INFO] Undid HKCU\Software\Policies\Microsoft\Windows\WindowsAI\DisableAIDataAnalysis
+2026-12-23 10:24:52.844 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowCopilotButton
+2026-12-23 10:24:52.862 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackDocs
+2026-12-23 10:24:52.866 +00:00 [INFO] Undid HKLM\SOFTWARE\Policies\Microsoft\Windows\System\UploadUserActivities
+2026-12-23 10:24:52.867 +00:00 [INFO] Undid HKLM\SOFTWARE\Policies\Microsoft\Windows\System\PublishUserActivities
+2026-12-23 10:24:52.868 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsDeviceSearchHistoryEnabled
+2026-12-23 10:24:52.869 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsAADCloudSearchEnabled
+2026-12-23 10:24:52.870 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsMSACloudSearchEnabled
+2026-12-23 10:24:52.872 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsDynamicSearchBoxEnabled
+2026-12-23 10:24:52.873 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\Search\BingSearchEnabled
+2026-12-23 10:24:52.874 +00:00 [INFO] Undid HKCU\Software\Policies\Microsoft\Windows\Explorer\DisableSearchBoxSuggestions
+2026-12-23 10:24:52.877 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowSyncProviderNotifications
+2026-12-23 10:24:52.881 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\OemPreInstalledAppsEnabled
+2026-12-23 10:24:52.883 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\PreInstalledAppsEnabled
+2026-12-23 10:24:52.884 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SilentInstalledAppsEnabled
+2026-12-23 10:24:52.885 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-310093Enabled
+2026-12-23 10:24:52.887 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement\ScoobeSystemSettingEnabled
+2026-12-23 10:24:52.888 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-353696Enabled
+2026-12-23 10:24:52.889 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-353694Enabled
+2026-12-23 10:24:52.891 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338393Enabled
+2026-12-23 10:24:52.892 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SoftLandingEnabled
+2026-12-23 10:24:52.893 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338389Enabled
+2026-12-23 10:24:52.896 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338387Enabled
+2026-12-23 10:24:52.897 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\RotatingLockScreenOverlayEnabled
+2026-12-23 10:24:52.900 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_AccountNotifications
+2026-12-23 10:24:52.904 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_IrisRecommendations
+2026-12-23 10:24:52.906 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SystemPaneSuggestionsEnabled
+2026-12-23 10:24:52.908 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338388Enabled
+2026-12-23 10:24:52.921 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackProgs
+2026-12-23 10:24:52.923 +00:00 [INFO] Undid HKCU\Control Panel\International\User Profile\HttpAcceptLanguageOptOut
+2026-12-23 10:24:52.924 +00:00 [INFO] Undid HKCU\Software\Microsoft\Siuf\Rules\NumberOfSIUFInPeriod
+2026-12-23 10:24:52.925 +00:00 [INFO] Undid HKCU\Software\Microsoft\InputPersonalization\RestrictImplicitTextCollection
+2026-12-23 10:24:52.927 +00:00 [INFO] Undid HKCU\Software\Microsoft\InputPersonalization\RestrictImplicitInkCollection
+2026-12-23 10:24:52.929 +00:00 [INFO] Undid HKCU\Software\Microsoft\Input\TIPC\Enabled
+2026-12-23 10:24:52.931 +00:00 [INFO] Undid HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection\AllowTelemetry
+2026-12-23 10:24:52.932 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy\TailoredExperiencesWithDiagnosticDataEnabled
+2026-12-23 10:24:52.933 +00:00 [INFO] Undid HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo\Enabled
+2026-12-23 10:24:52.934 +00:00 [INFO] [smoke] PASS privacy undo undone=37 failed=0 
+2026-12-23 10:24:52.936 +00:00 [INFO] [smoke] PASS privacy values back to how they were 
+2026-12-23 10:24:55.015 +00:00 [INFO] [smoke] PASS startup scan finds the test entry 4 startup entries
+2026-12-23 10:24:55.017 +00:00 [INFO] Session 254ef328-2e05-4731-9df6-a16688c6ef3a started: 1 change(s), dryRun=False, restorePoint=False.
+2026-12-23 10:24:55.019 +00:00 [INFO] Changed Startup app PurgoSmokeTestEntry
+2026-12-23 10:24:55.021 +00:00 [INFO] Session 254ef328-2e05-4731-9df6-a16688c6ef3a finished: Completed.
+2026-12-23 10:24:55.021 +00:00 [INFO] [smoke] PASS startup entry turned off 
+2026-12-23 10:24:55.022 +00:00 [INFO] [smoke] PASS startup run value untouched 
+2026-12-23 10:24:55.022 +00:00 [INFO] Undid Startup app PurgoSmokeTestEntry
+2026-12-23 10:24:55.024 +00:00 [INFO] [smoke] PASS startup undo turns it back on 
+2026-12-23 10:24:58.091 +00:00 [INFO] [smoke] PASS fresh pc list loads 43 free apps. 3 are already on this PC.
+2026-12-23 10:24:59.084 +00:00 [INFO] Session 621e6cfd-962f-4183-b170-3b4cee6cd20a started: 1 change(s), dryRun=False, restorePoint=False.
+2026-12-23 10:25:03.142 +00:00 [INFO] Changed App jq (smoke test)
+2026-12-23 10:25:03.144 +00:00 [INFO] Session 621e6cfd-962f-4183-b170-3b4cee6cd20a finished: Completed.
+2026-12-23 10:25:03.145 +00:00 [INFO] [smoke] PASS winget install Applied 
+2026-12-23 10:25:06.007 +00:00 [INFO] Undid App jq (smoke test)
+2026-12-23 10:25:06.929 +00:00 [INFO] [smoke] PASS winget uninstall on undo 
+2026-12-23 10:25:07.097 +00:00 [INFO] Scan found 98 apps (2 known, 44 protected).
+2026-12-23 10:25:07.262 +00:00 [INFO] Scan found 98 apps (2 known, 44 protected).
+2026-12-23 10:25:07.264 +00:00 [INFO] [smoke] PASS one-click plan builds new: 1 app to remove, 23 privacy settings | used: 1 app to remove, 18 privacy settings
+2026-12-23 10:25:07.264 +00:00 [INFO] [smoke] PASS one-click never includes programs or protected apps 
+2026-12-23 10:25:07.265 +00:00 [INFO] Session be778e82-e1ab-406c-b323-cbea0e5ebae2 started: 37 change(s), dryRun=True, restorePoint=False.
+2026-12-23 10:25:07.275 +00:00 [INFO] [dry run] Would change Store app Microsoft.WindowsFeedbackHub: {"installed":true,"provisioned":true} -> {"installed":false,"provisioned":false}
+2026-12-23 10:25:07.276 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo\Enabled: {"exists":false,"keyExists":false} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.277 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy\TailoredExperiencesWithDiagnosticDataEnabled: {"exists":true,"type":"DWord","data":2} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.278 +00:00 [INFO] [dry run] Would change HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection\AllowTelemetry: {"exists":true,"type":"DWord","data":0} -> {"exists":true,"type":"DWord","data":1}
+2026-12-23 10:25:07.278 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Input\TIPC\Enabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.279 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\InputPersonalization\RestrictImplicitInkCollection: {"exists":true,"type":"DWord","data":0} -> {"exists":true,"type":"DWord","data":1}
+2026-12-23 10:25:07.280 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\InputPersonalization\RestrictImplicitTextCollection: {"exists":true,"type":"DWord","data":0} -> {"exists":true,"type":"DWord","data":1}
+2026-12-23 10:25:07.281 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Siuf\Rules\NumberOfSIUFInPeriod: {"exists":false,"keyExists":false} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.281 +00:00 [INFO] [dry run] Would change HKCU\Control Panel\International\User Profile\HttpAcceptLanguageOptOut: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":1}
+2026-12-23 10:25:07.282 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackProgs: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.283 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338388Enabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.283 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SystemPaneSuggestionsEnabled: {"exists":true,"type":"DWord","data":1} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.284 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_IrisRecommendations: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.285 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_AccountNotifications: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.285 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\RotatingLockScreenOverlayEnabled: {"exists":true,"type":"DWord","data":1} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.286 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338387Enabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.287 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338389Enabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.287 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SoftLandingEnabled: {"exists":true,"type":"DWord","data":1} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.288 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338393Enabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.289 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-353694Enabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.290 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-353696Enabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.290 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement\ScoobeSystemSettingEnabled: {"exists":false,"keyExists":false} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.291 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-310093Enabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.292 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SilentInstalledAppsEnabled: {"exists":true,"type":"DWord","data":1} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.292 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\PreInstalledAppsEnabled: {"exists":true,"type":"DWord","data":1} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.293 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\OemPreInstalledAppsEnabled: {"exists":true,"type":"DWord","data":1} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.294 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowSyncProviderNotifications: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.294 +00:00 [INFO] [dry run] Would change HKCU\Software\Policies\Microsoft\Windows\Explorer\DisableSearchBoxSuggestions: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":1}
+2026-12-23 10:25:07.295 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\Search\BingSearchEnabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.296 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsDynamicSearchBoxEnabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.297 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsMSACloudSearchEnabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.297 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsAADCloudSearchEnabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.298 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsDeviceSearchHistoryEnabled: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.299 +00:00 [INFO] [dry run] Would change HKLM\SOFTWARE\Policies\Microsoft\Windows\System\PublishUserActivities: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.299 +00:00 [INFO] [dry run] Would change HKLM\SOFTWARE\Policies\Microsoft\Windows\System\UploadUserActivities: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.300 +00:00 [INFO] [dry run] Would change HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowCopilotButton: {"exists":false,"keyExists":true} -> {"exists":true,"type":"DWord","data":0}
+2026-12-23 10:25:07.301 +00:00 [INFO] [dry run] Would change HKCU\Software\Policies\Microsoft\Windows\WindowsAI\DisableAIDataAnalysis: {"exists":false,"keyExists":false} -> {"exists":true,"type":"DWord","data":1}
+2026-12-23 10:25:07.303 +00:00 [INFO] Session be778e82-e1ab-406c-b323-cbea0e5ebae2 finished: Completed.
+2026-12-23 10:25:07.303 +00:00 [INFO] [smoke] PASS one-click dry run is clean DryRun=37
+2026-12-23 10:25:07.310 +00:00 [INFO] [smoke] PASS report exports 
+2026-12-23 10:25:09.205 +00:00 [INFO] [smoke] PASS clean my pc preview lets you untick 37 -> 36
+2026-12-23 10:25:09.206 +00:00 [INFO] [smoke] PASS restore point is offered and ticked 
+2026-12-23 10:25:09.276 +00:00 [INFO] [smoke] PASS restore point step completes System Protection is off (normal on Windows Server).
+2026-12-23 10:25:09.278 +00:00 [INFO] Session 670e6d02-e6e3-4c38-af6b-9c18c7011dc0 started: 2 change(s), dryRun=False, restorePoint=False.
+2026-12-23 10:25:09.278 +00:00 [INFO] Changed HKCU\Software\Purgo Safety Test\TestValue
+2026-12-23 10:25:09.279 +00:00 [INFO] Changed HKLM\SOFTWARE\Purgo Safety Test\TestValue
+2026-12-23 10:25:09.280 +00:00 [INFO] Session 670e6d02-e6e3-4c38-af6b-9c18c7011dc0 finished: Completed.
+2026-12-23 10:25:09.285 +00:00 [INFO] [smoke] PASS safety test applied Applied, Applied
+2026-12-23 10:25:09.286 +00:00 [INFO] [smoke] PASS HKCU test value exists 
+2026-12-23 10:25:09.286 +00:00 [INFO] [smoke] PASS HKLM test value exists 
+2026-12-23 10:25:09.286 +00:00 [INFO] [smoke] PASS journal saved 
+2026-12-23 10:25:10.896 +00:00 [INFO] Undid HKLM\SOFTWARE\Purgo Safety Test\TestValue
+2026-12-23 10:25:10.898 +00:00 [INFO] Undid HKCU\Software\Purgo Safety Test\TestValue
+2026-12-23 10:25:10.898 +00:00 [INFO] [smoke] PASS undo session undone=2 failed=0
+2026-12-23 10:25:10.899 +00:00 [INFO] [smoke] PASS HKCU test key removed 
+2026-12-23 10:25:10.899 +00:00 [INFO] [smoke] PASS HKLM test key removed 
+2026-12-23 10:25:12.504 +00:00 [INFO] [smoke] finished, passed=True

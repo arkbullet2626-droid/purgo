@@ -1,0 +1,192 @@
+Purgo report
+Made 2026-12-23 10:25 with Purgo 1.0.0 on Windows Server 2025 Datacenter (build 26100.34034)
+5 session(s), 0 change(s) still in place, 39 undone.
+
+============================================================
+Remove apps (smoke dry run)  (2026-12-23 10:24)  [dry run, nothing changed]
+Windows build 0, Purgo 1.0.0, restore point: no
+  Apps
+    [dry run] Remove Feedback Hub
+        Store app Microsoft.WindowsFeedbackHub
+
+============================================================
+Privacy settings (smoke)  (2026-12-23 10:24)
+Windows build 26100, Purgo 1.0.0, restore point: no
+  Tracking and diagnostics
+    [undone] Turn off your advertising ID
+        HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo\Enabled
+    [undone] Turn off tailored experiences
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy\TailoredExperiencesWithDiagnosticDataEnabled
+    [undone] Send only required diagnostic data
+        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection\AllowTelemetry
+    [undone] Stop sending what you type and write (1 of 3)
+        HKCU\Software\Microsoft\Input\TIPC\Enabled
+    [undone] Stop sending what you type and write (2 of 3)
+        HKCU\Software\Microsoft\InputPersonalization\RestrictImplicitInkCollection
+    [undone] Stop sending what you type and write (3 of 3)
+        HKCU\Software\Microsoft\InputPersonalization\RestrictImplicitTextCollection
+    [undone] Stop feedback pop-ups
+        HKCU\Software\Microsoft\Siuf\Rules\NumberOfSIUFInPeriod
+    [undone] Don't share your language list with websites
+        HKCU\Control Panel\International\User Profile\HttpAcceptLanguageOptOut
+    [undone] Stop tracking which apps you open
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackProgs
+  Ads and suggestions
+    [undone] Turn off ads and suggestions in Start (1 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338388Enabled
+    [undone] Turn off ads and suggestions in Start (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SystemPaneSuggestionsEnabled
+    [undone] Turn off tips and new-app picks in Start
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_IrisRecommendations
+    [undone] Turn off account reminders in Start
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_AccountNotifications
+    [undone] Turn off tips and fun facts on the lock screen (1 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\RotatingLockScreenOverlayEnabled
+    [undone] Turn off tips and fun facts on the lock screen (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338387Enabled
+    [undone] Turn off tips while you use Windows (1 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338389Enabled
+    [undone] Turn off tips while you use Windows (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SoftLandingEnabled
+    [undone] Turn off suggested content in Settings (1 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338393Enabled
+    [undone] Turn off suggested content in Settings (2 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-353694Enabled
+    [undone] Turn off suggested content in Settings (3 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-353696Enabled
+    [undone] Stop "finish setting up your PC" screens (1 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement\ScoobeSystemSettingEnabled
+    [undone] Stop "finish setting up your PC" screens (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-310093Enabled
+    [undone] Stop Windows installing suggested apps (1 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SilentInstalledAppsEnabled
+    [undone] Stop Windows installing suggested apps (2 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\PreInstalledAppsEnabled
+    [undone] Stop Windows installing suggested apps (3 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\OemPreInstalledAppsEnabled
+    [undone] Turn off OneDrive and Microsoft 365 notices in File Explorer
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowSyncProviderNotifications
+  Search
+    [undone] Keep Start search on your PC (no Bing results) (1 of 2)
+        HKCU\Software\Policies\Microsoft\Windows\Explorer\DisableSearchBoxSuggestions
+    [undone] Keep Start search on your PC (no Bing results) (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Search\BingSearchEnabled
+    [undone] Turn off search highlights
+        HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsDynamicSearchBoxEnabled
+    [undone] Don't search your online accounts from Start (1 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsMSACloudSearchEnabled
+    [undone] Don't search your online accounts from Start (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsAADCloudSearchEnabled
+    [undone] Don't keep a search history on this PC
+        HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsDeviceSearchHistoryEnabled
+  Activity and history
+    [undone] Turn off activity history (1 of 2)
+        HKLM\SOFTWARE\Policies\Microsoft\Windows\System\PublishUserActivities
+    [undone] Turn off activity history (2 of 2)
+        HKLM\SOFTWARE\Policies\Microsoft\Windows\System\UploadUserActivities
+    [undone] Stop showing recent files
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackDocs
+  Copilot and AI
+    [undone] Hide the Copilot button on the taskbar
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowCopilotButton
+    [undone] Turn off Recall snapshots
+        HKCU\Software\Policies\Microsoft\Windows\WindowsAI\DisableAIDataAnalysis
+
+============================================================
+Startup apps (smoke)  (2026-12-23 10:24)
+Windows build 0, Purgo 1.0.0, restore point: no
+  Startup
+    [undone] Stop starting: test
+        Startup app PurgoSmokeTestEntry
+
+============================================================
+Install apps (smoke)  (2026-12-23 10:24)
+Windows build 0, Purgo 1.0.0, restore point: no
+  Test
+    [undone] Install jq (smoke test)
+        App jq (smoke test)
+
+============================================================
+Clean my PC (smoke dry run)  (2026-12-23 10:25)  [dry run, nothing changed]
+Windows build 0, Purgo 1.0.0, restore point: no
+  Apps
+    [dry run] Remove Feedback Hub
+        Store app Microsoft.WindowsFeedbackHub
+  Tracking and diagnostics
+    [dry run] Turn off your advertising ID
+        HKCU\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo\Enabled
+    [dry run] Turn off tailored experiences
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Privacy\TailoredExperiencesWithDiagnosticDataEnabled
+    [dry run] Send only required diagnostic data
+        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection\AllowTelemetry
+    [dry run] Stop sending what you type and write (1 of 3)
+        HKCU\Software\Microsoft\Input\TIPC\Enabled
+    [dry run] Stop sending what you type and write (2 of 3)
+        HKCU\Software\Microsoft\InputPersonalization\RestrictImplicitInkCollection
+    [dry run] Stop sending what you type and write (3 of 3)
+        HKCU\Software\Microsoft\InputPersonalization\RestrictImplicitTextCollection
+    [dry run] Stop feedback pop-ups
+        HKCU\Software\Microsoft\Siuf\Rules\NumberOfSIUFInPeriod
+    [dry run] Don't share your language list with websites
+        HKCU\Control Panel\International\User Profile\HttpAcceptLanguageOptOut
+    [dry run] Stop tracking which apps you open
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackProgs
+  Ads and suggestions
+    [dry run] Turn off ads and suggestions in Start (1 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338388Enabled
+    [dry run] Turn off ads and suggestions in Start (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SystemPaneSuggestionsEnabled
+    [dry run] Turn off tips and new-app picks in Start
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_IrisRecommendations
+    [dry run] Turn off account reminders in Start
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_AccountNotifications
+    [dry run] Turn off tips and fun facts on the lock screen (1 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\RotatingLockScreenOverlayEnabled
+    [dry run] Turn off tips and fun facts on the lock screen (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338387Enabled
+    [dry run] Turn off tips while you use Windows (1 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338389Enabled
+    [dry run] Turn off tips while you use Windows (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SoftLandingEnabled
+    [dry run] Turn off suggested content in Settings (1 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-338393Enabled
+    [dry run] Turn off suggested content in Settings (2 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-353694Enabled
+    [dry run] Turn off suggested content in Settings (3 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-353696Enabled
+    [dry run] Stop "finish setting up your PC" screens (1 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement\ScoobeSystemSettingEnabled
+    [dry run] Stop "finish setting up your PC" screens (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SubscribedContent-310093Enabled
+    [dry run] Stop Windows installing suggested apps (1 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\SilentInstalledAppsEnabled
+    [dry run] Stop Windows installing suggested apps (2 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\PreInstalledAppsEnabled
+    [dry run] Stop Windows installing suggested apps (3 of 3)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\OemPreInstalledAppsEnabled
+    [dry run] Turn off OneDrive and Microsoft 365 notices in File Explorer
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowSyncProviderNotifications
+  Search
+    [dry run] Keep Start search on your PC (no Bing results) (1 of 2)
+        HKCU\Software\Policies\Microsoft\Windows\Explorer\DisableSearchBoxSuggestions
+    [dry run] Keep Start search on your PC (no Bing results) (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Search\BingSearchEnabled
+    [dry run] Turn off search highlights
+        HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsDynamicSearchBoxEnabled
+    [dry run] Don't search your online accounts from Start (1 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsMSACloudSearchEnabled
+    [dry run] Don't search your online accounts from Start (2 of 2)
+        HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsAADCloudSearchEnabled
+    [dry run] Don't keep a search history on this PC
+        HKCU\Software\Microsoft\Windows\CurrentVersion\SearchSettings\IsDeviceSearchHistoryEnabled
+  Activity and history
+    [dry run] Turn off activity history (1 of 2)
+        HKLM\SOFTWARE\Policies\Microsoft\Windows\System\PublishUserActivities
+    [dry run] Turn off activity history (2 of 2)
+        HKLM\SOFTWARE\Policies\Microsoft\Windows\System\UploadUserActivities
+  Copilot and AI
+    [dry run] Hide the Copilot button on the taskbar
+        HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowCopilotButton
+    [dry run] Turn off Recall snapshots
+        HKCU\Software\Policies\Microsoft\Windows\WindowsAI\DisableAIDataAnalysis
+
