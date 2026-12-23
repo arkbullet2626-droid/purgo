@@ -4,7 +4,7 @@
 It removes preinstalled junk, turns off tracking and ads, tidies startup apps and helps set up a fresh PC,
 all with an undo button.
 
-> **Status: release candidate for 1.0.** Everything below works and has an undo button.
+> **Version 1.0.** Everything below works and has an undo button.
 > New to Purgo? Read the short [help guide](docs/help.md).
 
 ## What it does

@@ -2,7 +2,7 @@
   <!-- Shared settings for every Purgo project. Bump the version here for each milestone/release. -->
   <PropertyGroup>
     <Version>1.0.0</Version>
-    <InformationalVersion>1.0.0-rc2</InformationalVersion>
+    <InformationalVersion>1.0.0</InformationalVersion>
     <Product>Purgo</Product>
     <Company>Opifex Studios</Company>
     <Authors>Opifex Studios</Authors>

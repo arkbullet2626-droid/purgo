@@ -2,6 +2,22 @@
 
 All notable changes to Purgo are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2026-12-23
+
+The first full release of Purgo: a free, open-source app that cleans up Windows for normal people, with a preview before every change and an undo button for (almost) everything.
+
+### Highlights
+- **Clean my PC**: one preview of the suggested apps, privacy settings and startup apps for a new PC or one in use. Untick anything you want to keep, and undo it all in one go.
+- **Apps**: remove preinstalled apps, with plain notes and risk groups. Protected parts of Windows can't be removed.
+- **Privacy**: 24 settings for tracking, ads, suggestions, Bing in Start search, activity history and Copilot.
+- **Startup**: switch off apps that start at sign-in, the same way Task Manager does.
+- **Fresh PC**: install 43 popular free apps in one go with Microsoft's winget.
+- **Undo Center**: put any session back, or export a plain-text report.
+- Optional Windows restore point before changes, a daily update check (never downloads anything itself), no telemetry.
+
+### Install
+Download `Purgo-Setup-1.0.0-x64.exe` below and run it. Windows may say "Windows protected your PC" because Purgo isn't code-signed yet: click **More info**, then **Run anyway**. Purgo asks for admin rights each time it opens because it changes Windows settings.
+
 ## [1.0.0-rc2] - 2026-12-23
 
 ### Fixed
