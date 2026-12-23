@@ -159,6 +159,7 @@ jobs:
             $m = $null
             # Open with SYNCHRONIZE only, the same right Inno Setup asks for.
             $seen = [System.Threading.MutexAcl]::TryOpenExisting('OpifexPurgoRunning', [System.Security.AccessControl.MutexRights]::Synchronize, [ref]$m)
+            if ($m) { $m.Dispose() }   # don't hold it open, or Setup would think Purgo is still running
           }
           Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
           Get-Process Purgo -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
@@ -166,10 +167,13 @@ jobs:
           if (-not $seen) { Write-Host 'FAIL: Purgo did not create its running mutex'; exit 1 }
           Write-Host 'Purgo running mutex found.'
           $new = Get-ChildItem out -Filter 'Purgo-Setup-*.exe' | Select-Object -First 1
-          Start-Process $new.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          $si = Start-Process $new.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/LOG=$env:RUNNER_TEMP\setup.log" -Wait -PassThru
+          Write-Host "Setup exit code: $($si.ExitCode)"
+          if ($si.ExitCode -ne 0) { $fail_setup = $true }
           Wait-Gone $hklm
           $exe = "$env:LOCALAPPDATA\Programs\Opifex\Purgo\Purgo.exe"
           $fail = @()
+          if ($fail_setup) { $fail += 'setup did not finish' }
           if (Test-Path $hklm) { $fail += 'old all-users install still registered' }
           if (Test-Path "$env:ProgramFiles\Opifex\Purgo\Purgo.exe") { $fail += 'old Program Files copy still there' }
           if (-not (Test-Path $hkcu)) { $fail += 'new per-user install not registered' }
@@ -178,7 +182,7 @@ jobs:
           $un = (Get-ItemProperty $hkcu -ErrorAction SilentlyContinue).UninstallString -replace '"',''
           if ($un) {
             Get-Process Purgo -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "Purgo still running: $($_.Id) $($_.Path)" }
-            $u = Start-Process $un -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LOG=uninstall.log' -Wait -PassThru
+            $u = Start-Process $un -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/LOG=$env:RUNNER_TEMP\uninstall.log" -Wait -PassThru
             Write-Host "Uninstaller exit code: $($u.ExitCode)"
             Wait-Gone $hkcu
             Wait-Gone $exe
@@ -186,7 +190,7 @@ jobs:
             if (Test-Path $exe) { $fail += 'uninstall left Purgo.exe' }
           }
           if ($fail.Count) {
-            if (Test-Path uninstall.log) { Get-Content uninstall.log -Tail 30 }
+            foreach ($l in "$env:RUNNER_TEMP\setup.log", "$env:RUNNER_TEMP\uninstall.log") { if (Test-Path $l) { Write-Host "--- $l"; Get-Content $l -Tail 25 } }
             $fail | ForEach-Object { Write-Host "FAIL: $_" }; exit 1
           }
           Write-Host 'Installer upgrade test passed.'
